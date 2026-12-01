@@ -1,6 +1,6 @@
 # Estado del proyecto IoH
 
-Actualizado: **27/11/2026**. Las pruebas históricas se atribuyen a su documentación.
+Actualizado: **01/12/2026**. Las pruebas históricas se atribuyen a su documentación.
 
 ## Objetivo y situación actual
 
@@ -47,6 +47,8 @@ El re-etiquetador permite corregir con el ratón las etiquetas de los CSV de cap
 | [doc/doc_prof/](doc/doc_prof/) | Material metodológico del profesor. |
 | [3d/Correcciones_carcasa.md](3d/Correcciones_carcasa.md) | Cotas, correcciones, referencias y comprobaciones físicas pendientes. |
 | [3d/](3d/) | Base y tapa STL y referencias de montaje. |
+| [Visor 3D del montaje](3d/Visor_IoH_Bauer.html) | HTML autónomo con los STL del proyecto, palo de referencia adaptado y cámara orbital. |
+| [Modelo GLB para web](3d/assets/IoH_Palo_Bauer.glb) | Geometría aprobada del palo y la carcasa con materiales y texturas integrados. Carga verificada en Chromium sin los materiales procedurales del visor. |
 
 ## Comandos y entorno existentes
 
@@ -73,6 +75,8 @@ Dependencias: `numpy>=1.24,<3` y `matplotlib>=3.7,<4`. El menú busca CSV locale
 Firmware: abrir `code/prototipos/01_ble_imu/xiao/` en PlatformIO; configuración en `platformio.ini`, entorno `xiao_nrf52840_sense`. Compilar o cargar desde ese proyecto cuando la tarea lo requiera.
 
 ## Comprobaciones y límites
+
+- **01/12/2026, visor 3D:** la carcasa va sobre la cara rotulada a unos 18 cm del tope. El mango y la pala forman una malla cerrada continua. El perfil se ajustó al contorno de las referencias de Diego y su profundidad se estimó a partir de las vistas oblicuas. Se revisó el modelo de perfil, de canto y por detrás, y se verificaron la órbita, el zoom y las vistas predefinidas en Chromium sin conexión. [Detalle del modelo](3d/assets/Detalle_pala_IoH.png).
 
 - **27/11/2026, prueba física comunicada por Diego:** la XIAO con el firmware nuevo se conectó por BLE y el envío y la recepción de datos funcionaron durante la prueba. La primera prueba manual del re-etiquetador fue favorable. Queda por comprobar el ciclo completo de captura, corrección, guardado y reapertura con un CSV nuevo.
 - **27/11/2026, re-etiquetador:** cuatro pruebas del editor correctas. Se simularon clic, arrastre, zoom, guardado y deshacer en Tk sobre copias de las cuatro capturas etiquetadas del 02. Se verificó que solo cambiaran los campos seleccionados y que la copia inicial coincidiera con el original. No se probó el guardado con el CSV abierto en Excel.
