@@ -1,6 +1,6 @@
 # Estado del proyecto IoH
 
-Actualizado: **01/12/2026**. Las pruebas históricas se atribuyen a su documentación.
+Actualizado: **06/12/2026**. Las pruebas históricas se atribuyen a su documentación.
 
 ## Objetivo y situación actual
 
@@ -12,6 +12,8 @@ Se ha creado `code/prototipos/02_ble_imu/` a partir del prototipo 01, sin regist
 
 El prototipo 03 añade al panel la carga aproximada de la LiPo de 3,7 V y 250 mAh y un aviso al 25 % estimado o menos. El firmware y el receptor se han compilado. El equipo ha comprobado en la XIAO real el envío y la recepción de datos por BLE con el firmware nuevo. Queda por documentar la versión exacta cargada y probar el conjunto alimentado por batería.
 
+El prototipo 04 es la nueva versión del panel de captura: muestra arriba un bloque verde al escribir muestras, rojo cuando no guarda y amarillo si espera la primera muestra o lleva dos segundos sin escribir. Destaca también los errores de archivo y deja el estado detenido al salir. Conserva batería, etiquetas y esquema CSV del 03; el firmware es idéntico. Ejecutable local en `code/prototipos/04_ble_imu/pc/IoH-Captura-04.exe`. Pendiente la captura física de esta versión.
+
 El re-etiquetador permite corregir con el ratón las etiquetas de los CSV de captura. Guarda en la ruta abierta y conserva una copia previa a la primera edición para mantener la trazabilidad.
 
 ## Configuración y decisiones documentadas
@@ -21,6 +23,7 @@ El re-etiquetador permite corregir con el ratón las etiquetas de los CSV de cap
 - El código actual configura **±16 g y ±2000 °/s**. Estos valores no acreditan los rangos usados en capturas anteriores, que no los incluyen como metadatos.
 - Transporte implementado: BLE binario de 18 bytes, formato little-endian `<IH6h`, con tiempo de la XIAO, contador y seis ejes. Receptor y firmware coinciden en el formato. El PC guarda CSV mediante `start` y `stop` en el 01 y Espacio en el 02; este último añade `label` al recibir cada notificación, antes de la cola de visualización.
 - Batería en el 03: ADC fuera de la tarea de la IMU al arrancar y cada 10 s, con una curva de descarga orientativa. El PC consulta Battery Level al conectar y cada 10 s, independientemente de la recepción de muestras. El porcentaje se muestra en el panel y el CSV conserva su esquema.
+- Panel 04: el aviso verde depende de escrituras correctas recientes en el CSV, no solo de tenerlo abierto. Espacio inicia/cierra una sesión y Ctrl+C termina; se distingue el contador del CSV activo del último cerrado. No hace falta recargar la XIAO si ya usa el firmware 03.
 - Sin filtrado ni calibración; la aceleración incluye gravedad. El firmware no usa FIFO de la IMU y el contador no permite detectar conversiones perdidas antes de leerlas.
 - El protocolo plantea etiquetado con teclado, separación por jugador antes de generar ventanas, entrenamiento con Edge Impulse e inferencia Python en PC. Reserva a Diego para test final. Son decisiones de diseño documentadas, pendientes de implementación y validación; la ventana de 2 s es una configuración inicial, no definitiva.
 - La ubicación prevista entre las manos difiere de la colocación inferior usada en el experimento 1. Conservar esta distinción al interpretar resultados.
@@ -35,6 +38,7 @@ El re-etiquetador permite corregir con el ratón las etiquetas de los CSV de cap
 | [code/prototipos/02_ble_imu/](code/prototipos/02_ble_imu/) | Firmware del 01 y receptor con etiquetado por teclas mantenidas en Python. |
 | [code/prototipos/02_ble_imu/pc/compilar.cmd](code/prototipos/02_ble_imu/pc/compilar.cmd) | Genera `IoH-Captura.exe` para abrir el panel de captura por doble clic en Windows. |
 | [code/prototipos/03_ble_imu/](code/prototipos/03_ble_imu/) | Firmware y receptor con la batería en la primera línea del panel. Ejecutable local en `pc/IoH-Captura-03.exe`. |
+| [code/prototipos/04_ble_imu/](code/prototipos/04_ble_imu/README.md) | Nuevo panel con estado de guardado destacado. Ejecutable local `pc/IoH-Captura-04.exe`, compatible con firmware 03. |
 | [code/herramientas/graficar/](code/herramientas/graficar/) | Gráficas de movimiento y frecuencia de recepción, con comparación de tramos etiquetados. |
 | [code/herramientas/re-etiquetador/](code/herramientas/re-etiquetador/) | Editor gráfico de etiquetas. En Windows se abre con `abrir_re_etiquetador.cmd` y usa Python 3 con Tkinter. |
 | [doc/experimental/protocolo-experimental.md](doc/experimental/protocolo-experimental.md) | Diseño previsto y decisiones pendientes del piloto. |
@@ -49,10 +53,11 @@ El re-etiquetador permite corregir con el ratón las etiquetas de los CSV de cap
 | [3d/](3d/) | Base y tapa STL y referencias de montaje. |
 | [Visor 3D del montaje](3d/Visor_IoH_Bauer.html) | HTML autónomo con los STL del proyecto, palo de referencia adaptado y cámara orbital. |
 | [Modelo GLB para web](3d/assets/IoH_Palo_Bauer.glb) | Geometría aprobada del palo y la carcasa con materiales y texturas integrados. Carga verificada en Chromium sin los materiales procedurales del visor. |
+| [Animación orbital](3d/assets/IoH_Palo_Bauer_Orbita.mp4) | Bucle de 14 s con una vuelta completa y acercamiento a la carcasa. MP4 H.264 de 1080 × 1080 a 30 fps. Decodificación completa y continuidad del bucle verificadas. |
 
 ## Comandos y entorno existentes
 
-Los comandos siguientes están documentados; **no se han ejecutado en esta sesión**. No se ha comprobado la instalación local de dependencias ni de PlatformIO.
+Los comandos siguientes están documentados para los prototipos anteriores. Para el 04 se ha usado `C:\Users\diego\AppData\Local\Programs\Python\Python311\python.exe`, que dispone de Bleak, Rich y PyInstaller; el `python` predeterminado de Miniconda no dispone de Bleak. No se ha recompilado el firmware durante el cambio de panel.
 
 Desde `code/prototipos/01_ble_imu/pc/`:
 
@@ -76,6 +81,7 @@ Firmware: abrir `code/prototipos/01_ble_imu/xiao/` en PlatformIO; configuración
 
 ## Comprobaciones y límites
 
+- **06/12/2026, prototipo 04:** once pruebas automáticas correctas: etiquetado, batería, CSV independientes, autorrepetición de Espacio, estados de escritura/espera/interrupción/reanudación/parada, errores de apertura y escritura, y cierre del CSV con panel detenido al interrumpir. Panel renderizado y revisado a 60 y 100 columnas. `IoH-Captura-04.exe` compilado con PyInstaller y vista previa del binario comprobada (salida 0, sin crear registros). Firmware `main.cpp` idéntico por SHA-256 al del 03. No se ha validado BLE ni teclado físicos con el 04.
 - **01/12/2026, visor 3D:** la carcasa va sobre la cara rotulada a unos 18 cm del tope. El mango y la pala forman una malla cerrada continua. El perfil se ajustó al contorno de las referencias de Diego y su profundidad se estimó a partir de las vistas oblicuas. Se revisó el modelo de perfil, de canto y por detrás, y se verificaron la órbita, el zoom y las vistas predefinidas en Chromium sin conexión. [Detalle del modelo](3d/assets/Detalle_pala_IoH.png).
 
 - **27/11/2026, prueba física comunicada por Diego:** la XIAO con el firmware nuevo se conectó por BLE y el envío y la recepción de datos funcionaron durante la prueba. La primera prueba manual del re-etiquetador fue favorable. Queda por comprobar el ciclo completo de captura, corrección, guardado y reapertura con un CSV nuevo.
@@ -100,4 +106,4 @@ Firmware: abrir `code/prototipos/01_ble_imu/xiao/` en PlatformIO; configuración
 2. Comprobar estabilidad del montaje y saturación para los gestos objetivo; verificar físicamente espacio para interruptor/cables, acceso USB y apriete de tornillos según las notas de carcasa.
 3. Validar el etiquetado del prototipo actual con el teclado durante una captura real; concretar jugadores, cantidad de datos, métricas y tratamiento de ventanas mixtas antes de entrenar. Mantener el test de Diego separado del ajuste.
 
-**Siguiente paso:** hacer una captura corta con el 03 alimentado por batería, registrar la versión cargada y comprobar P/R/T/M/Q y los controles de grabación. Corregir un tramo del CSV, guardar, reabrir y comprobar que se conserva la copia original. Comparar tasa recibida, intervalos y saltos frente al 02 y medir el tiempo entre el aviso de batería y el apagado antes del piloto.
+**Siguiente paso:** hacer una captura corta con el panel 04 y la XIAO con firmware 03 alimentada por batería; registrar la versión cargada y comprobar P/R/T/M/Q, inicio/parada y cambio a amarillo al interrumpir las muestras. Corregir un tramo del CSV, guardar, reabrir y comprobar que se conserva la copia original. Comparar tasa recibida, intervalos y saltos frente al 02 y medir el tiempo entre el aviso de batería y el apagado antes del piloto.

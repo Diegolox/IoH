@@ -10,6 +10,7 @@ y generar gráficas para revisar los resultados.
 | `prototipos/01_ble_imu/` | Primer prototipo: firmware XIAO y receptor del PC. |
 | `prototipos/02_ble_imu/` | Adquisición BLE con etiquetado automático por teclas mantenidas en Python (Windows). |
 | [`prototipos/03_ble_imu/`](prototipos/03_ble_imu/README.md) | Panel de captura de Windows `IoH-Captura-03.exe` con nivel estimado de batería y aviso. |
+| [`prototipos/04_ble_imu/`](prototipos/04_ble_imu/README.md) | Panel `IoH-Captura-04.exe` con bloque destacado de guardado, espera, interrupción y errores. Compatible con el firmware 03. |
 | `herramientas/graficar/` | Gráficas de movimiento, comparación de gestos y frecuencia de recepción. |
 | [`herramientas/re-etiquetador/`](herramientas/re-etiquetador/README.md) | Corrección con el ratón de etiquetas por muestra o por tramo, con guardado en el CSV y copia de la captura original. |
 
