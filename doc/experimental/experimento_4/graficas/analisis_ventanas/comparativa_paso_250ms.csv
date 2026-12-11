@@ -1,0 +1,5 @@
+﻿ventana_s;avance_s;solapamiento_pct;tramos;tramos_completos;cobertura_pct;umbral_ocupacion_simulado;ventanas_tiro;ventanas_recepcion
+1;0.25;75.0;324;219;67.5925925925926;0.8;53;66
+1.5;0.25;83.33333333333334;324;307;94.75308641975309;0.8;4;12
+1.75;0.25;85.71428571428572;324;323;99.69135802469135;0.8;0;0
+2;0.25;87.5;324;324;100.0;0.8;0;0

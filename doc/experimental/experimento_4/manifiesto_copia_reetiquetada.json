@@ -1,0 +1,565 @@
+{
+  "fecha_copia_utc": "2026-12-11T12:10:55.788419+00:00",
+  "capturas": 15,
+  "jugadores": {
+    "CARLOS": 4,
+    "CESAR": 7,
+    "LUISMI": 4
+  },
+  "archivos_graficos": 45,
+  "archivos": [
+    {
+      "tipo": "captura_reetiquetada",
+      "origen": "doc/dataset/CARLOS_01_20261207_134900_154386_4ea54ef6.csv",
+      "destino": "muestras reetiquetadas/CARLOS_01_20261207_134900_154386_4ea54ef6.csv",
+      "sha256": "87b58f9f7d187db93b687b1790d1e56af55a0bd58f93e71e2a6194d9434dc338",
+      "bytes": 1310183
+    },
+    {
+      "tipo": "captura_reetiquetada",
+      "origen": "doc/dataset/CARLOS_02_20261207_135323_798566_640f0c9d.csv",
+      "destino": "muestras reetiquetadas/CARLOS_02_20261207_135323_798566_640f0c9d.csv",
+      "sha256": "334cf9e40e1d57a60e2d80977bfcc8d70db84cc86676f3310290f51ea3f395ad",
+      "bytes": 830166
+    },
+    {
+      "tipo": "captura_reetiquetada",
+      "origen": "doc/dataset/CARLOS_03_20261207_135857_668827_c85b65a9.csv",
+      "destino": "muestras reetiquetadas/CARLOS_03_20261207_135857_668827_c85b65a9.csv",
+      "sha256": "139723c5eebca17ae7e926ca4b0d085a4824bf49ea305efb56ca5fb2e7cfc375",
+      "bytes": 1427819
+    },
+    {
+      "tipo": "captura_reetiquetada",
+      "origen": "doc/dataset/CARLOS_04_20261207_140322_602097_b702cc6d.csv",
+      "destino": "muestras reetiquetadas/CARLOS_04_20261207_140322_602097_b702cc6d.csv",
+      "sha256": "de75036425ad51bbab0e37b22e82d3a2c5a466dc1603a2c06e268713e3e95e59",
+      "bytes": 434412
+    },
+    {
+      "tipo": "captura_reetiquetada",
+      "origen": "doc/dataset/CESAR_01_20261207_114111_258292_735d20db.csv",
+      "destino": "muestras reetiquetadas/CESAR_01_20261207_114111_258292_735d20db.csv",
+      "sha256": "0bbf1f7433baefada0ad6d63d484035b6f9b182bad23a7f787bfe03be29dde7f",
+      "bytes": 615904
+    },
+    {
+      "tipo": "captura_reetiquetada",
+      "origen": "doc/dataset/CESAR_02_20261207_133048_407309_2a41b05e.csv",
+      "destino": "muestras reetiquetadas/CESAR_02_20261207_133048_407309_2a41b05e.csv",
+      "sha256": "5475a52389ca850258783d2b8a23b3bf49dea6435880b85515bef7d723a0e47b",
+      "bytes": 739065
+    },
+    {
+      "tipo": "captura_reetiquetada",
+      "origen": "doc/dataset/CESAR_03_20261207_133304_438459_6b09fd0b.csv",
+      "destino": "muestras reetiquetadas/CESAR_03_20261207_133304_438459_6b09fd0b.csv",
+      "sha256": "f13a63b8967d1cd0714dc7e55c37aa649f61238248307f717807f9dff1932804",
+      "bytes": 662369
+    },
+    {
+      "tipo": "captura_reetiquetada",
+      "origen": "doc/dataset/CESAR_04_20261207_133543_850646_a5431fdf.csv",
+      "destino": "muestras reetiquetadas/CESAR_04_20261207_133543_850646_a5431fdf.csv",
+      "sha256": "84397cda743b6f770f15e0dbeaa6e89b4999a968f28c7e81eb94f336d06e746d",
+      "bytes": 1951572
+    },
+    {
+      "tipo": "captura_reetiquetada",
+      "origen": "doc/dataset/CESAR_05_20261207_134014_293711_01ab7606.csv",
+      "destino": "muestras reetiquetadas/CESAR_05_20261207_134014_293711_01ab7606.csv",
+      "sha256": "b469428b0c69d43b79583cf207a1bd74318d6417a30eec25515aab9b6fd7c533",
+      "bytes": 1271257
+    },
+    {
+      "tipo": "captura_reetiquetada",
+      "origen": "doc/dataset/CESAR_06_20261207_140838_194060_6d6ed2cb.csv",
+      "destino": "muestras reetiquetadas/CESAR_06_20261207_140838_194060_6d6ed2cb.csv",
+      "sha256": "39cc2c7a0a7bbab32843bacd98992318c43e36505ceea9e45d0da054247eb99e",
+      "bytes": 956282
+    },
+    {
+      "tipo": "captura_reetiquetada",
+      "origen": "doc/dataset/CESAR_07_20261207_141118_440044_aa1f14ce.csv",
+      "destino": "muestras reetiquetadas/CESAR_07_20261207_141118_440044_aa1f14ce.csv",
+      "sha256": "ccae4b647420d87ba76185f1ac25bed255b1ee75bc2cb8401bb869343371fe0b",
+      "bytes": 572041
+    },
+    {
+      "tipo": "captura_reetiquetada",
+      "origen": "doc/dataset/LUISMI_01_20261207_131113_512555_962de0bd.csv",
+      "destino": "muestras reetiquetadas/LUISMI_01_20261207_131113_512555_962de0bd.csv",
+      "sha256": "55cdf05b229abf6b02c3e9c1a61f9ba297627a7e888de8fb3ba5b90776c2af18",
+      "bytes": 1161954
+    },
+    {
+      "tipo": "captura_reetiquetada",
+      "origen": "doc/dataset/LUISMI_02_20261207_131755_096163_2e16ca28.csv",
+      "destino": "muestras reetiquetadas/LUISMI_02_20261207_131755_096163_2e16ca28.csv",
+      "sha256": "348b5746aed67f2691facbb6e5a4c3f03d86a58addaab648e2b94381b9c25a5f",
+      "bytes": 852665
+    },
+    {
+      "tipo": "captura_reetiquetada",
+      "origen": "doc/dataset/LUISMI_03_20261207_132038_388825_58348e8c.csv",
+      "destino": "muestras reetiquetadas/LUISMI_03_20261207_132038_388825_58348e8c.csv",
+      "sha256": "786ef8ce0f4697698061299af3faf9c7e52af04230ceab832207c42dc31b714d",
+      "bytes": 1384607
+    },
+    {
+      "tipo": "captura_reetiquetada",
+      "origen": "doc/dataset/LUISMI_04_20261207_141721_876465_d9a07b67.csv",
+      "destino": "muestras reetiquetadas/LUISMI_04_20261207_141721_876465_d9a07b67.csv",
+      "sha256": "882006a2fcb2b3b2fabeb14e02d0db5c6004fe2fd3cee995caea889aa221b432",
+      "bytes": 1784558
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/carlos_ventanas_tiempo.png",
+      "destino": "graficas/comparacion_jugadores/carlos_ventanas_tiempo.png",
+      "sha256": "6db783e791eb79646d879c93507656848ab8ac954c9282fb80b2757a27109427",
+      "bytes": 176975
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/cesar_ventanas_tiempo.png",
+      "destino": "graficas/comparacion_jugadores/cesar_ventanas_tiempo.png",
+      "sha256": "455087439d8011c94e1531e4cdf402f7a17321ad2e9a4aa7f397c5500f433419",
+      "bytes": 188003
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/fuentes.json",
+      "destino": "graficas/comparacion_jugadores/fuentes.json",
+      "sha256": "78340a9c13d37d2cd1412404842ec7fa8fc1a85abebcd241c16b648fcd0dd55e",
+      "bytes": 4013
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/gestos_por_jugador.png",
+      "destino": "graficas/comparacion_jugadores/gestos_por_jugador.png",
+      "sha256": "c4dcb276a97a1feefd28d2a1fe412101c96652cf07c64fed7e3f64251ea020e5",
+      "bytes": 2281716
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/gestos_por_jugador.svg",
+      "destino": "graficas/comparacion_jugadores/gestos_por_jugador.svg",
+      "sha256": "c62a44834ef993079929b5d5795b22f4b8903f7dca7e9de55118d93e8cb951cd",
+      "bytes": 2612460
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/luismi_ventanas_tiempo.png",
+      "destino": "graficas/comparacion_jugadores/luismi_ventanas_tiempo.png",
+      "sha256": "3fac329c273e025a3bea944b05db2c32a3bf643a78bd48b54db50f8c1b37a612",
+      "bytes": 174935
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/manejo_alineado_espectro.png",
+      "destino": "graficas/comparacion_jugadores/manejo_alineado_espectro.png",
+      "sha256": "4b308c42c834620f3ba252c7a1df05bbde63a507dc36a16d6842c698925ae50e",
+      "bytes": 517769
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/manejo_alineado_espectro.svg",
+      "destino": "graficas/comparacion_jugadores/manejo_alineado_espectro.svg",
+      "sha256": "fc2daef7adf5bcc9a75dc66ed3c169e0a0de13a8fff0e0047aac6e4b43669eb8",
+      "bytes": 232978
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/manejo_duraciones.png",
+      "destino": "graficas/comparacion_jugadores/manejo_duraciones.png",
+      "sha256": "87a87c9a9af0473ec61bc8056da4dd2e1cf434e0613c3e54e221fe161901a82d",
+      "bytes": 143985
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/manejo_segundos.png",
+      "destino": "graficas/comparacion_jugadores/manejo_segundos.png",
+      "sha256": "5f72137485483e7f5a692ba523a8b2e06ed4959688aa58ac314cbd255d831a70",
+      "bytes": 542016
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/metodo_y_fuentes.json",
+      "destino": "graficas/comparacion_jugadores/metodo_y_fuentes.json",
+      "sha256": "d10997e9e0dcdfa219ceed2712c956e64073c6b9c090c765a4dd47f6152209ed",
+      "bytes": 3343
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/pase_alineado_espectro.png",
+      "destino": "graficas/comparacion_jugadores/pase_alineado_espectro.png",
+      "sha256": "51bb7a234b4ccbe32834e8439649bd2051c532fc47f65028f160a0c55caafd36",
+      "bytes": 340116
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/pase_alineado_espectro.svg",
+      "destino": "graficas/comparacion_jugadores/pase_alineado_espectro.svg",
+      "sha256": "b68093930cfa4fe6786a9976829d61e892899ff59c34cefb8aec1a81aada4cdb",
+      "bytes": 226725
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/pase_duraciones.png",
+      "destino": "graficas/comparacion_jugadores/pase_duraciones.png",
+      "sha256": "1a5e3e5111ad1a4fc2ca6d3cb4530dd0c57492ccb4f06689235475a1543a0767",
+      "bytes": 177846
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/pase_segundos.png",
+      "destino": "graficas/comparacion_jugadores/pase_segundos.png",
+      "sha256": "9513a3817f1755160d17882307f46b0e3d7745c8454379fa33c0272489a4265b",
+      "bytes": 557666
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/README.md",
+      "destino": "graficas/comparacion_jugadores/README.md",
+      "sha256": "bafc31f8210b261c785f1d5afa3e9c599731518e82b623319960de9da8cea502",
+      "bytes": 2956
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/recepcion_alineado_espectro.png",
+      "destino": "graficas/comparacion_jugadores/recepcion_alineado_espectro.png",
+      "sha256": "8a798c267a7a3c18000a79b37256a673d4a1313b71feed5e9959996a895baafb",
+      "bytes": 345039
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/recepcion_alineado_espectro.svg",
+      "destino": "graficas/comparacion_jugadores/recepcion_alineado_espectro.svg",
+      "sha256": "d66b4daf968e8d7e410e270712ac79c897e0ba59495bf419fed2755b93615b0a",
+      "bytes": 207702
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/recepcion_duraciones.png",
+      "destino": "graficas/comparacion_jugadores/recepcion_duraciones.png",
+      "sha256": "33db73a99ea8228444d7ea2c79116d9308a0b22a33752464eac18219d4a3e3fa",
+      "bytes": 196903
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/recepcion_segundos.png",
+      "destino": "graficas/comparacion_jugadores/recepcion_segundos.png",
+      "sha256": "bd5714b670dbf17d9220b80e7fbceaaf83d8b7e1fd2bc2698121a8a388584b0e",
+      "bytes": 526657
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/recortes_espectrales.csv",
+      "destino": "graficas/comparacion_jugadores/recortes_espectrales.csv",
+      "sha256": "8eb8b4d3d323a36b141db2c888f545f66a4a04ecf9119f6def5cf28b141c5d53",
+      "bytes": 49663
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/reposo_alineado_espectro.png",
+      "destino": "graficas/comparacion_jugadores/reposo_alineado_espectro.png",
+      "sha256": "84d4fa3efc71a88d18a4b0724f9cd2c4a7cf05798d7c525b5a10a14b55a066ef",
+      "bytes": 434774
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/reposo_alineado_espectro.svg",
+      "destino": "graficas/comparacion_jugadores/reposo_alineado_espectro.svg",
+      "sha256": "993e1fe3ce0a1193a84c27d13e2b1368e655ca55d88e9bf0d8cbe283311e8a20",
+      "bytes": 244296
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/reposo_duraciones.png",
+      "destino": "graficas/comparacion_jugadores/reposo_duraciones.png",
+      "sha256": "78c80c7af9b1f16f929c4723916e51a698612ccdd80799b127b8ddf07567ea83",
+      "bytes": 146103
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/reposo_segundos.png",
+      "destino": "graficas/comparacion_jugadores/reposo_segundos.png",
+      "sha256": "33aff3b74b305721ac3a8235fae9c05c33a4e09033140d6254dd3b1318cc9ee4",
+      "bytes": 367499
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/resumen_duraciones.csv",
+      "destino": "graficas/comparacion_jugadores/resumen_duraciones.csv",
+      "sha256": "e6b2dedc47803f7469f174ef95253a0f494a2ba987489f0963e58c4d68a23736",
+      "bytes": 2082
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/tiro_alineado_espectro.png",
+      "destino": "graficas/comparacion_jugadores/tiro_alineado_espectro.png",
+      "sha256": "adfd1efaf0b53c8428d67828cc3b1218ac2f10451f60cfc50ecf2fb1aa692a43",
+      "bytes": 365087
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/tiro_alineado_espectro.svg",
+      "destino": "graficas/comparacion_jugadores/tiro_alineado_espectro.svg",
+      "sha256": "811aa751b78809a9b579fbee9587608bc14756170ecb88960c99825b3e206a50",
+      "bytes": 211224
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/tiro_duraciones.png",
+      "destino": "graficas/comparacion_jugadores/tiro_duraciones.png",
+      "sha256": "43c920f286cd1f778b6691dba428cc01410ff5c603640fcd93a85df44048daa7",
+      "bytes": 188943
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/tiro_segundos.png",
+      "destino": "graficas/comparacion_jugadores/tiro_segundos.png",
+      "sha256": "949370de176d620fa3a10045b4b70b0f50237864c441cd03286fcb1cf95f9eea",
+      "bytes": 730263
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/tramos.csv",
+      "destino": "graficas/comparacion_jugadores/tramos.csv",
+      "sha256": "10a574c4fc4986b427720f026bdff01165d5fed175d87a0f3c0dd604fe6d960e",
+      "bytes": 40827
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/comparacion_jugadores/tramos_agrupados.csv",
+      "destino": "graficas/comparacion_jugadores/tramos_agrupados.csv",
+      "sha256": "7983ea48f41887f6a2d91e22be64015957a1812f17135db4b75cae8179d088f0",
+      "bytes": 59697
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/analisis.json",
+      "destino": "graficas/analisis_ventanas/analisis.json",
+      "sha256": "198d8aff48b64d14f2883db2659397c20db7913bc5582a00b2b064dbb87662f3",
+      "bytes": 3303
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/cobertura_actual.csv",
+      "destino": "graficas/analisis_ventanas/cobertura_actual.csv",
+      "sha256": "ff46a198cd3c8938b1b401f72eb6840647104341c74805ea70fc55a0041124b3",
+      "bytes": 561
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/comparativa_ventanas.csv",
+      "destino": "graficas/analisis_ventanas/comparativa_ventanas.csv",
+      "sha256": "279ea6f4cfcd67614358f1f2ab96fb8e992fbb1b1fd8eb9538bf53a5ab199a82",
+      "bytes": 916
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/distribucion_tiro.png",
+      "destino": "graficas/analisis_ventanas/distribucion_tiro.png",
+      "sha256": "62da487b60923e4ab953cd2f2146f2f685cf5d19be887b48bf83bd2e1dafbc48",
+      "bytes": 102258
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/LEEME.txt",
+      "destino": "graficas/analisis_ventanas/LEEME.txt",
+      "sha256": "7446c3effbe61bb9b5f1c27e45217a4b391aaa82eeee1f457fd417240f6203f3",
+      "bytes": 1257
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/carlos_ventanas_tiempo.png",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/carlos_ventanas_tiempo.png",
+      "sha256": "6db783e791eb79646d879c93507656848ab8ac954c9282fb80b2757a27109427",
+      "bytes": 176975
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/cesar_ventanas_tiempo.png",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/cesar_ventanas_tiempo.png",
+      "sha256": "455087439d8011c94e1531e4cdf402f7a17321ad2e9a4aa7f397c5500f433419",
+      "bytes": 188003
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/luismi_ventanas_tiempo.png",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/luismi_ventanas_tiempo.png",
+      "sha256": "3fac329c273e025a3bea944b05db2c32a3bf643a78bd48b54db50f8c1b37a612",
+      "bytes": 174935
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/manejo_alineado_espectro.png",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/manejo_alineado_espectro.png",
+      "sha256": "4b308c42c834620f3ba252c7a1df05bbde63a507dc36a16d6842c698925ae50e",
+      "bytes": 517769
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/manejo_alineado_espectro.svg",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/manejo_alineado_espectro.svg",
+      "sha256": "da28d8c405a8533d89c09769363d88150122e33888ecf05558cc8d61013e3f17",
+      "bytes": 232978
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/manejo_duraciones.png",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/manejo_duraciones.png",
+      "sha256": "87a87c9a9af0473ec61bc8056da4dd2e1cf434e0613c3e54e221fe161901a82d",
+      "bytes": 143985
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/metodo_y_fuentes.json",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/metodo_y_fuentes.json",
+      "sha256": "d10997e9e0dcdfa219ceed2712c956e64073c6b9c090c765a4dd47f6152209ed",
+      "bytes": 3343
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/pase_alineado_espectro.png",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/pase_alineado_espectro.png",
+      "sha256": "51bb7a234b4ccbe32834e8439649bd2051c532fc47f65028f160a0c55caafd36",
+      "bytes": 340116
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/pase_alineado_espectro.svg",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/pase_alineado_espectro.svg",
+      "sha256": "cd8bbdbecf41af110a7b2e89bcc51ae2c908ad2cd6f5c258475a286b8a7c2b43",
+      "bytes": 226725
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/pase_duraciones.png",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/pase_duraciones.png",
+      "sha256": "1a5e3e5111ad1a4fc2ca6d3cb4530dd0c57492ccb4f06689235475a1543a0767",
+      "bytes": 177846
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/README.md",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/README.md",
+      "sha256": "bafc31f8210b261c785f1d5afa3e9c599731518e82b623319960de9da8cea502",
+      "bytes": 2956
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/recepcion_alineado_espectro.png",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/recepcion_alineado_espectro.png",
+      "sha256": "8a798c267a7a3c18000a79b37256a673d4a1313b71feed5e9959996a895baafb",
+      "bytes": 345039
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/recepcion_alineado_espectro.svg",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/recepcion_alineado_espectro.svg",
+      "sha256": "56247b7d567399c627c979849b635a2a3860d2c99969eabb379380b7f6be5d6b",
+      "bytes": 207702
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/recepcion_duraciones.png",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/recepcion_duraciones.png",
+      "sha256": "33db73a99ea8228444d7ea2c79116d9308a0b22a33752464eac18219d4a3e3fa",
+      "bytes": 196903
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/recortes_espectrales.csv",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/recortes_espectrales.csv",
+      "sha256": "8eb8b4d3d323a36b141db2c888f545f66a4a04ecf9119f6def5cf28b141c5d53",
+      "bytes": 49663
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/reposo_alineado_espectro.png",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/reposo_alineado_espectro.png",
+      "sha256": "84d4fa3efc71a88d18a4b0724f9cd2c4a7cf05798d7c525b5a10a14b55a066ef",
+      "bytes": 434774
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/reposo_alineado_espectro.svg",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/reposo_alineado_espectro.svg",
+      "sha256": "06916a40bb3d2eb24253df1537d5686d8fc673b28e6a721df4c38bc4be351611",
+      "bytes": 244296
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/reposo_duraciones.png",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/reposo_duraciones.png",
+      "sha256": "78c80c7af9b1f16f929c4723916e51a698612ccdd80799b127b8ddf07567ea83",
+      "bytes": 146103
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/resumen_duraciones.csv",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/resumen_duraciones.csv",
+      "sha256": "e6b2dedc47803f7469f174ef95253a0f494a2ba987489f0963e58c4d68a23736",
+      "bytes": 2082
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/tiro_alineado_espectro.png",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/tiro_alineado_espectro.png",
+      "sha256": "adfd1efaf0b53c8428d67828cc3b1218ac2f10451f60cfc50ecf2fb1aa692a43",
+      "bytes": 365087
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/tiro_alineado_espectro.svg",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/tiro_alineado_espectro.svg",
+      "sha256": "5ed9dbca3af784bae375917f3650a22a36a85bad48e74070ed842c8e230c2ecc",
+      "bytes": 211224
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/tiro_duraciones.png",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/tiro_duraciones.png",
+      "sha256": "43c920f286cd1f778b6691dba428cc01410ff5c603640fcd93a85df44048daa7",
+      "bytes": 188943
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/movimientos_por_jugador/tramos_agrupados.csv",
+      "destino": "graficas/analisis_ventanas/movimientos_por_jugador/tramos_agrupados.csv",
+      "sha256": "7983ea48f41887f6a2d91e22be64015957a1812f17135db4b75cae8179d088f0",
+      "bytes": 59697
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/resumen_duraciones.csv",
+      "destino": "graficas/analisis_ventanas/resumen_duraciones.csv",
+      "sha256": "e6b2dedc47803f7469f174ef95253a0f494a2ba987489f0963e58c4d68a23736",
+      "bytes": 2082
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/tramo_tiro.png",
+      "destino": "graficas/analisis_ventanas/tramo_tiro.png",
+      "sha256": "f694669ceb485b7b1afb5ac24a3dc6911135811d7ea826a9b724ba03de5463dd",
+      "bytes": 77044
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/tramos.csv",
+      "destino": "graficas/analisis_ventanas/tramos.csv",
+      "sha256": "7983ea48f41887f6a2d91e22be64015957a1812f17135db4b75cae8179d088f0",
+      "bytes": 59697
+    },
+    {
+      "tipo": "resultado_analisis",
+      "origen": "doc/dataset/analisis_ventanas/ventanas_actuales.csv",
+      "destino": "graficas/analisis_ventanas/ventanas_actuales.csv",
+      "sha256": "e7c020ab4851241375ac33d728b40ba61700418c5642088df2f65227207d36eb",
+      "bytes": 206124
+    }
+  ]
+}

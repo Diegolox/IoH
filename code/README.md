@@ -12,6 +12,7 @@ y generar gráficas para revisar los resultados.
 | [`prototipos/03_ble_imu/`](prototipos/03_ble_imu/README.md) | Panel de captura de Windows `IoH-Captura-03.exe` con nivel estimado de batería y aviso. |
 | [`prototipos/04_ble_imu/`](prototipos/04_ble_imu/README.md) | Panel `IoH-Captura-04.exe` con bloque destacado de guardado, espera, interrupción y errores. Compatible con el firmware 03. |
 | `herramientas/graficar/` | Gráficas de movimiento, comparación de gestos y frecuencia de recepción. |
+| [`herramientas/preparar_edge_impulse/`](herramientas/preparar_edge_impulse/README.md) | Dataset del experimento 4 con ventanas de 2 s, contexto variable y separación por jugador para Edge Impulse. |
 | [`herramientas/re-etiquetador/`](herramientas/re-etiquetador/README.md) | Corrección con el ratón de etiquetas por muestra o por tramo, con guardado en el CSV y copia de la captura original. |
 
 Cada prototipo contiene su proyecto PlatformIO en `xiao/`, su programa de PC

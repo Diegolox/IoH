@@ -1,0 +1,16 @@
+﻿player;label;n;fits_pct;contained_pct;accepted_pct;assigned_windows
+CARLOS;pase;17;100.0;100.0;0.0;0
+CARLOS;recepcion;44;100.0;100.0;0.0;0
+CARLOS;tiro;28;100.0;96.42857142857143;0.0;0
+CARLOS;manejo;2;;;;27
+CARLOS;reposo;5;;;;46
+CESAR;pase;40;100.0;67.5;2.5;1
+CESAR;recepcion;61;100.0;98.36065573770492;0.0;0
+CESAR;tiro;30;100.0;93.33333333333333;0.0;0
+CESAR;manejo;4;;;;52
+CESAR;reposo;5;;;;22
+LUISMI;pase;19;100.0;100.0;0.0;0
+LUISMI;recepcion;33;100.0;100.0;0.0;0
+LUISMI;tiro;52;100.0;100.0;0.0;0
+LUISMI;manejo;3;;;;35
+LUISMI;reposo;3;;;;24

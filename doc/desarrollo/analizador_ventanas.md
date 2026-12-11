@@ -25,8 +25,10 @@ Decisión de implementación: aplicación local Python/Tkinter con Matplotlib, c
 
 ## Pasos verificables
 
-1. [ ] Escribir y ejecutar pruebas del núcleo con resultados conocidos; implementar y pasarlas.
-2. [ ] Construir interfaz y lanzador; probar carga del dataset y cambios de controles.
-3. [ ] Abrir desde CMD, revisar las tres pestañas y una selección real con entrada de Windows.
-4. [ ] Exportar análisis del dataset, comprobar hashes/recuentos y revisar resultados numéricos.
-5. [ ] Revisar el cambio, resolver hallazgos y actualizar la memoria del proyecto con comprobaciones y límites.
+1. [x] Escribir y ejecutar pruebas del núcleo con resultados conocidos; implementar y pasarlas.
+2. [x] Construir interfaz y lanzador; probar carga del dataset y cambios de controles.
+3. [x] Abrir desde CMD, revisar las tres pestañas y una selección real con entrada de Windows.
+4. [x] Exportar análisis del dataset, comprobar hashes/recuentos y revisar resultados numéricos.
+5. [x] Revisar el cambio, resolver hallazgos y actualizar la memoria del proyecto con comprobaciones y límites.
+
+Verificación final: trece pruebas correctas; 15 CSV/346 tramos, 1643 ventanas con 2 s/50 %/80 %. Exportación CLI e interfaz probadas; hashes intactos. Se resolvió un hallazgo de revisión sobre estado de filtros cuando la entrada es inválida, con prueba que falla antes y pasa después. La app muestra la última configuración evaluada y la exportación usa ese mismo estado.

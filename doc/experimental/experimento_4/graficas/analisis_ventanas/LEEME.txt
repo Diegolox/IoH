@@ -1,0 +1,14 @@
+ANÁLISIS DE VENTANAS IoH
+
+resumen_duraciones.csv: n, mínimo, media, mediana, P90, P95, máximo y desviación por jugador/gesto. Unidades: segundos.
+tramos.csv: archivo y filas (sin contar cabecera), soporte temporal y picos de señal.
+cobertura_actual.csv: cabe por duración; queda completo en alguna ventana de la rejilla; queda completo y aceptado como su clase.
+comparativa_ventanas.csv: mismos parámetros para varios tamaños. *_macro da igual peso a cada grupo jugador×gesto puntual.
+ventanas_actuales.csv: decisiones y proporciones de tiempo de cada etiqueta. Se incluye undefined.
+analisis.json: configuración, método y SHA-256 de las capturas.
+
+No elegir solo la media ni el máximo: revisar P90/P95, valores extremos, solapamiento y mezcla de etiquetas.
+No se recomienda una longitud final ni se mide precisión. Para un clasificador de ventana fija, evaluar una longitud común antes de conocer la clase.
+Manejo y reposo son actividades continuas; su tramo completo no es una única acción que deba caber en una ventana.
+Una sola muestra puede ser una etiqueta accidental: se conserva y se señala para revisión.
+Las ventanas solapadas no son ejemplos independientes; separar jugadores/capturas antes de entrenar y validar.

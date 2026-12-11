@@ -1,0 +1,151 @@
+{
+  "window_ms": 2000,
+  "interval_ms": 10,
+  "hz": 100,
+  "samples_per_window": 200,
+  "experiment": 4,
+  "test_player": "CESAR",
+  "training_players": [
+    "CARLOS",
+    "LUISMI"
+  ],
+  "training_context_fractions_before": [
+    0.2,
+    0.5,
+    0.8
+  ],
+  "test_augmented": false,
+  "continuous_stride_training_ms": 250,
+  "continuous_stride_testing_ms": 2000,
+  "method": "Linear interpolation in sensor time; no padding, stretching, normalization or calibration; no explicit anti-alias filter.",
+  "inputs": {
+    "CARLOS_01_20261207_134900_154386_4ea54ef6.csv": "87b58f9f7d187db93b687b1790d1e56af55a0bd58f93e71e2a6194d9434dc338",
+    "CARLOS_02_20261207_135323_798566_640f0c9d.csv": "334cf9e40e1d57a60e2d80977bfcc8d70db84cc86676f3310290f51ea3f395ad",
+    "CARLOS_03_20261207_135857_668827_c85b65a9.csv": "139723c5eebca17ae7e926ca4b0d085a4824bf49ea305efb56ca5fb2e7cfc375",
+    "CARLOS_04_20261207_140322_602097_b702cc6d.csv": "de75036425ad51bbab0e37b22e82d3a2c5a466dc1603a2c06e268713e3e95e59",
+    "CESAR_01_20261207_114111_258292_735d20db.csv": "0bbf1f7433baefada0ad6d63d484035b6f9b182bad23a7f787bfe03be29dde7f",
+    "CESAR_02_20261207_133048_407309_2a41b05e.csv": "5475a52389ca850258783d2b8a23b3bf49dea6435880b85515bef7d723a0e47b",
+    "CESAR_03_20261207_133304_438459_6b09fd0b.csv": "f13a63b8967d1cd0714dc7e55c37aa649f61238248307f717807f9dff1932804",
+    "CESAR_04_20261207_133543_850646_a5431fdf.csv": "84397cda743b6f770f15e0dbeaa6e89b4999a968f28c7e81eb94f336d06e746d",
+    "CESAR_05_20261207_134014_293711_01ab7606.csv": "b469428b0c69d43b79583cf207a1bd74318d6417a30eec25515aab9b6fd7c533",
+    "CESAR_06_20261207_140838_194060_6d6ed2cb.csv": "39cc2c7a0a7bbab32843bacd98992318c43e36505ceea9e45d0da054247eb99e",
+    "CESAR_07_20261207_141118_440044_aa1f14ce.csv": "ccae4b647420d87ba76185f1ac25bed255b1ee75bc2cb8401bb869343371fe0b",
+    "LUISMI_01_20261207_131113_512555_962de0bd.csv": "55cdf05b229abf6b02c3e9c1a61f9ba297627a7e888de8fb3ba5b90776c2af18",
+    "LUISMI_02_20261207_131755_096163_2e16ca28.csv": "348b5746aed67f2691facbb6e5a4c3f03d86a58addaab648e2b94381b9c25a5f",
+    "LUISMI_03_20261207_132038_388825_58348e8c.csv": "786ef8ce0f4697698061299af3faf9c7e52af04230ceab832207c42dc31b714d",
+    "LUISMI_04_20261207_141721_876465_d9a07b67.csv": "882006a2fcb2b3b2fabeb14e02d0db5c6004fe2fd3cee995caea889aa221b432"
+  },
+  "raw_rows": 177485,
+  "windows": 1220,
+  "issues": [
+    {
+      "jugador": "LUISMI",
+      "experimento": "4",
+      "muestra": "03",
+      "archivo_origen": "LUISMI_03_20261207_132038_388825_58348e8c.csv",
+      "categoria": "training",
+      "event_id": "b00_e0035",
+      "label": "recepcion",
+      "reason": "single_sample"
+    }
+  ],
+  "counts": [
+    {
+      "category": "testing",
+      "player": "CESAR",
+      "label": "manejo",
+      "windows": 27
+    },
+    {
+      "category": "testing",
+      "player": "CESAR",
+      "label": "pase",
+      "windows": 40
+    },
+    {
+      "category": "testing",
+      "player": "CESAR",
+      "label": "recepcion",
+      "windows": 61
+    },
+    {
+      "category": "testing",
+      "player": "CESAR",
+      "label": "reposo",
+      "windows": 12
+    },
+    {
+      "category": "testing",
+      "player": "CESAR",
+      "label": "tiro",
+      "windows": 30
+    },
+    {
+      "category": "training",
+      "player": "CARLOS",
+      "label": "manejo",
+      "windows": 103
+    },
+    {
+      "category": "training",
+      "player": "CARLOS",
+      "label": "pase",
+      "windows": 46
+    },
+    {
+      "category": "training",
+      "player": "CARLOS",
+      "label": "recepcion",
+      "windows": 124
+    },
+    {
+      "category": "training",
+      "player": "CARLOS",
+      "label": "reposo",
+      "windows": 165
+    },
+    {
+      "category": "training",
+      "player": "CARLOS",
+      "label": "tiro",
+      "windows": 83
+    },
+    {
+      "category": "training",
+      "player": "LUISMI",
+      "label": "manejo",
+      "windows": 134
+    },
+    {
+      "category": "training",
+      "player": "LUISMI",
+      "label": "pase",
+      "windows": 57
+    },
+    {
+      "category": "training",
+      "player": "LUISMI",
+      "label": "recepcion",
+      "windows": 95
+    },
+    {
+      "category": "training",
+      "player": "LUISMI",
+      "label": "reposo",
+      "windows": 88
+    },
+    {
+      "category": "training",
+      "player": "LUISMI",
+      "label": "tiro",
+      "windows": 155
+    }
+  ],
+  "package_sha256": "77ff15dfeb7d7e0d265eebc6f7c0a538b367e6fad748893dc878762048aca54c",
+  "output_sha256": {
+    "todos_los_datos_etiquetados.csv": "1eaca6e1fd1728e663026655ad7c6b09a4f14efba931cf0fc5e6dda67038829c",
+    "ventanas_2s.csv": "09e98a6f08a7d7b0463db8e77526dbe7be9ab56d0cc0212d199b6962cf248cab",
+    "indice_ventanas.csv": "612bf9a2b9b37489bc2051f8a51f72767ec900b51711a4f5fdd351cfbfb90b1c",
+    "info.labels": "4420569fcc1eec4b5c7fecf98d9ec3b388dee090597f19c8367cf30ef000c579"
+  }
+}

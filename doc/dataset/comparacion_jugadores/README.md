@@ -1,38 +1,29 @@
-# Comparación del dataset reetiquetado
+# Movimientos y duraciones por jugador
 
-[Vista superpuesta](gestos_por_jugador.png) · [SVG](gestos_por_jugador.svg)
+Cada figura agrupa todas las capturas de cada jugador. Los originales se conservan. Se distingue la forma temporal del movimiento de su espectro en frecuencias.
 
-Se analizaron 15 CSV y 177,485 muestras, con 346 tramos de gesto/reposo; `undefined` no se representa. Se dibujan 345 tramos y se conserva todo en [tramos.csv](tramos.csv).
+| Movimiento | Señal alineada y espectro | Duraciones por jugador |
+| --- | --- | --- |
+| Pase | [PNG](pase_alineado_espectro.png) · [SVG](pase_alineado_espectro.svg) | [Distribución](pase_duraciones.png) |
+| Recepción | [PNG](recepcion_alineado_espectro.png) · [SVG](recepcion_alineado_espectro.svg) | [Distribución](recepcion_duraciones.png) |
+| Tiro | [PNG](tiro_alineado_espectro.png) · [SVG](tiro_alineado_espectro.svg) | [Distribución](tiro_duraciones.png) |
+| Manejo | [PNG](manejo_alineado_espectro.png) · [SVG](manejo_alineado_espectro.svg) | [Distribución](manejo_duraciones.png) |
+| Reposo | [PNG](reposo_alineado_espectro.png) · [SVG](reposo_alineado_espectro.svg) | [Distribución](reposo_duraciones.png) |
 
-| Gesto | Carlos · iniciado | César · avanzado | Luismi · avanzado |
-| --- | ---: | ---: | ---: |
-| [Pase](pase_segundos.png) | 17 tramos · 0.647 s | 40 tramos · 1.300 s | 19 tramos · 0.639 s |
-| [Recepción](recepcion_segundos.png) | 44 tramos · 0.549 s | 61 tramos · 0.788 s | 33 tramos · 0.582 s |
-| [Tiro de muñeca](tiro_segundos.png) | 28 tramos · 0.783 s | 30 tramos · 0.868 s | 52 tramos · 0.609 s |
-| [Manejo](manejo_segundos.png) | 2 tramos · 14.754 s | 4 tramos · 11.288 s | 3 tramos · 8.811 s |
-| [Reposo](reposo_segundos.png) | 5 tramos · 9.907 s | 5 tramos · 3.697 s | 3 tramos · 9.664 s |
+## Todas las duraciones de cada jugador
 
-Las duraciones de la tabla son medianas de los tramos con al menos dos muestras, desde la primera hasta la última muestra.
+- [Carlos · pase, recepción, tiro, manejo y reposo](carlos_ventanas_tiempo.png)
+- [César · pase, recepción, tiro, manejo y reposo](cesar_ventanas_tiempo.png)
+- [Luismi · pase, recepción, tiro, manejo y reposo](luismi_ventanas_tiempo.png)
 
-## Cómo leer las figuras
+## Lectura
 
-La vista conjunta conserva amplitudes físicas y superpone todos los tramos con líneas finas. El tiempo de cada tramo se transforma a 0–100 % para comparar la forma. Las líneas gruesas son medianas punto a punto tras interpolar cada tramo a 301 puntos; no son una captura real ni una estimación del efecto de la experiencia. Cada tramo pesa igual. La figura SVG permite ampliar. Las cinco vistas en segundos conservan la duración original y usan escalas comunes entre jugadores.
+- Pase/recepción/tiro: pico de giro en t=0, tiempo real en segundos. Línea mediana y banda P25–P75; se dibujan donde al menos la mitad de los tramos del jugador tienen datos. No se estiran ni normalizan las amplitudes.
+- Manejo/reposo: ejemplo temporal representativo de 2 s; son actividades continuas, sin un impacto común que permita alinear sus ciclos.
+- Espectros: mediana/P25/P75 de PSD de los tres ejes con media restada. Los gestos puntuales usan recortes iguales de 0,30 s que incluyen el máximo de giro; resolución real aproximada de 3,23 Hz. Manejo/reposo usan recortes iguales de 2 s, resolución 0,50 Hz. No son tamaños recomendados para un clasificador.
+- Se interpola a 100 Hz para comparar en una rejilla uniforme y se muestra 0–40 Hz. El análisis espectral es exploratorio: no se atribuye más resolución a la interpolación. No se unen finales e inicios de CSV.
+- Las duraciones agrupan los tramos originales por jugador, incluyendo el caso de una sola muestra señalado en la tabla. El máximo no se usa como regla automática para decidir ventanas.
+- Cada tramo puntual pesa igual en su mediana; para manejo/reposo cada recorte de 2 s pesa igual. La aceleración temporal incluye gravedad; restar una media por eje no elimina toda la gravedad debida a cambios de orientación.
+- Carlos iniciado y César/Luismi avanzados según Diego. Con tres jugadores no se aísla la experiencia de la lateralidad o de la sujeción del sensor.
 
-## Alcance y cautelas
-
-- La unidad es un tramo contiguo etiquetado, no una repetición identificada mediante vídeo. Un tramo de manejo contiene múltiples acciones.
-- Hay una recepción de Luismi de una sola muestra: figura en el inventario pero no puede interpolarse ni dibujarse como curva.
-- La aceleración incluye gravedad. Se representan normas de tres ejes, no velocidad lineal; no se filtra ni se normaliza la amplitud.
-- Se confirma Carlos iniciado y César/Luismi avanzados según Diego el 11/12/2026. `CARLOS.txt` dice LUISMI en el nombre: se conserva el original y no se usan sus otros metadatos personales.
-- Luismi figura como LEFT y los otros como RIGHT. Su nota de campo también registra que soltó el sensor varias veces entre 01 y 03. No se pueden separar estos factores de la experiencia.
-- Solo hay un iniciado y dos avanzados, con distinta cantidad de capturas y tramos. No se agrupan como si fueran réplicas independientes de cada nivel.
-- Se incluyen todas las capturas reetiquetadas; las anotaciones subjetivas de calidad de César 01/02 no se usan como filtro.
-- Los CSV y las copias originales no se modifican. `fuentes.json` guarda sus hashes SHA-256 y `tramos.csv` identifica archivo y filas de cada curva.
-
-## Reproducir
-
-Desde la raíz del repositorio:
-
-```powershell
-python code/herramientas/graficar/comparar_jugadores.py --dataset doc/dataset --salida doc/dataset/comparacion_jugadores
-```
+Método: [periodograma de SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.periodogram.html). Detalle y hashes en `metodo_y_fuentes.json`; trazabilidad en `tramos_agrupados.csv` y `recortes_espectrales.csv`.

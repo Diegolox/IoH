@@ -1,0 +1,89 @@
+{
+  "dataset": "C:\\Users\\diego\\Documents\\Universidad\\S9-MASTER\\LAB_SENSORES\\IoH\\IoH\\doc\\dataset",
+  "sha256": {
+    "CARLOS_01_20261207_134900_154386_4ea54ef6.csv": "87b58f9f7d187db93b687b1790d1e56af55a0bd58f93e71e2a6194d9434dc338",
+    "CARLOS_02_20261207_135323_798566_640f0c9d.csv": "334cf9e40e1d57a60e2d80977bfcc8d70db84cc86676f3310290f51ea3f395ad",
+    "CARLOS_03_20261207_135857_668827_c85b65a9.csv": "139723c5eebca17ae7e926ca4b0d085a4824bf49ea305efb56ca5fb2e7cfc375",
+    "CARLOS_04_20261207_140322_602097_b702cc6d.csv": "de75036425ad51bbab0e37b22e82d3a2c5a466dc1603a2c06e268713e3e95e59",
+    "CESAR_01_20261207_114111_258292_735d20db.csv": "0bbf1f7433baefada0ad6d63d484035b6f9b182bad23a7f787bfe03be29dde7f",
+    "CESAR_02_20261207_133048_407309_2a41b05e.csv": "5475a52389ca850258783d2b8a23b3bf49dea6435880b85515bef7d723a0e47b",
+    "CESAR_03_20261207_133304_438459_6b09fd0b.csv": "f13a63b8967d1cd0714dc7e55c37aa649f61238248307f717807f9dff1932804",
+    "CESAR_04_20261207_133543_850646_a5431fdf.csv": "84397cda743b6f770f15e0dbeaa6e89b4999a968f28c7e81eb94f336d06e746d",
+    "CESAR_05_20261207_134014_293711_01ab7606.csv": "b469428b0c69d43b79583cf207a1bd74318d6417a30eec25515aab9b6fd7c533",
+    "CESAR_06_20261207_140838_194060_6d6ed2cb.csv": "39cc2c7a0a7bbab32843bacd98992318c43e36505ceea9e45d0da054247eb99e",
+    "CESAR_07_20261207_141118_440044_aa1f14ce.csv": "ccae4b647420d87ba76185f1ac25bed255b1ee75bc2cb8401bb869343371fe0b",
+    "LUISMI_01_20261207_131113_512555_962de0bd.csv": "55cdf05b229abf6b02c3e9c1a61f9ba297627a7e888de8fb3ba5b90776c2af18",
+    "LUISMI_02_20261207_131755_096163_2e16ca28.csv": "348b5746aed67f2691facbb6e5a4c3f03d86a58addaab648e2b94381b9c25a5f",
+    "LUISMI_03_20261207_132038_388825_58348e8c.csv": "786ef8ce0f4697698061299af3faf9c7e52af04230ceab832207c42dc31b714d",
+    "LUISMI_04_20261207_141721_876465_d9a07b67.csv": "882006a2fcb2b3b2fabeb14e02d0db5c6004fe2fd3cee995caea889aa221b432"
+  },
+  "capturas": {
+    "CARLOS_01_20261207_134900_154386_4ea54ef6.csv": {
+      "player": "CARLOS",
+      "samples": 14847
+    },
+    "CARLOS_02_20261207_135323_798566_640f0c9d.csv": {
+      "player": "CARLOS",
+      "samples": 9252
+    },
+    "CARLOS_03_20261207_135857_668827_c85b65a9.csv": {
+      "player": "CARLOS",
+      "samples": 15893
+    },
+    "CARLOS_04_20261207_140322_602097_b702cc6d.csv": {
+      "player": "CARLOS",
+      "samples": 4972
+    },
+    "CESAR_01_20261207_114111_258292_735d20db.csv": {
+      "player": "CESAR",
+      "samples": 7021
+    },
+    "CESAR_02_20261207_133048_407309_2a41b05e.csv": {
+      "player": "CESAR",
+      "samples": 8302
+    },
+    "CESAR_03_20261207_133304_438459_6b09fd0b.csv": {
+      "player": "CESAR",
+      "samples": 7315
+    },
+    "CESAR_04_20261207_133543_850646_a5431fdf.csv": {
+      "player": "CESAR",
+      "samples": 21495
+    },
+    "CESAR_05_20261207_134014_293711_01ab7606.csv": {
+      "player": "CESAR",
+      "samples": 14202
+    },
+    "CESAR_06_20261207_140838_194060_6d6ed2cb.csv": {
+      "player": "CESAR",
+      "samples": 10812
+    },
+    "CESAR_07_20261207_141118_440044_aa1f14ce.csv": {
+      "player": "CESAR",
+      "samples": 6273
+    },
+    "LUISMI_01_20261207_131113_512555_962de0bd.csv": {
+      "player": "LUISMI",
+      "samples": 12952
+    },
+    "LUISMI_02_20261207_131755_096163_2e16ca28.csv": {
+      "player": "LUISMI",
+      "samples": 9635
+    },
+    "LUISMI_03_20261207_132038_388825_58348e8c.csv": {
+      "player": "LUISMI",
+      "samples": 15092
+    },
+    "LUISMI_04_20261207_141721_876465_d9a07b67.csv": {
+      "player": "LUISMI",
+      "samples": 19422
+    }
+  },
+  "experiencia": {
+    "CARLOS": "iniciado",
+    "CESAR": "avanzado",
+    "LUISMI": "avanzado"
+  },
+  "fuente_experiencia": "Confirmación explícita de Diego en el chat, 11/12/2026",
+  "metodo": "Normas euclídeas; fase 0–100%; interpolación lineal a 301 puntos solo para la mediana; cada tramo pesa igual; sin filtros"
+}
