@@ -1,6 +1,6 @@
 # Estado del proyecto IoH
 
-Actualizado: **06/12/2026**. Las pruebas históricas se atribuyen a su documentación.
+Actualizado: **11/12/2026**. Las pruebas históricas se atribuyen a su documentación.
 
 ## Objetivo y situación actual
 
@@ -14,9 +14,11 @@ El prototipo 03 añade al panel la carga aproximada de la LiPo de 3,7 V y 250 mA
 
 El prototipo 04 es la nueva versión del panel de captura: muestra arriba un bloque verde al escribir muestras, rojo cuando no guarda y amarillo si espera la primera muestra o lleva dos segundos sin escribir. Destaca también los errores de archivo y deja el estado detenido al salir. Conserva batería, etiquetas y esquema CSV del 03; el firmware es idéntico. Ejecutable local en `code/prototipos/04_ble_imu/pc/IoH-Captura-04.exe`. Pendiente la captura física de esta versión.
 
-El re-etiquetador permite corregir con el ratón las etiquetas de los CSV de captura. Guarda en la ruta abierta y conserva una copia previa a la primera edición para mantener la trazabilidad.
+El re-etiquetador permite corregir con el ratón las etiquetas de los CSV de captura. Guarda en la ruta abierta y conserva una copia previa a la primera edición para mantener la trazabilidad. Incluye una barra horizontal bajo las gráficas para recorrer la captura manteniendo el zoom, sincronizada con la rueda, el desplazamiento con botón derecho y «Ver todo». El interruptor «Atajos de etiquetado» está desactivado al abrir la aplicación. Al activarlo, P/R/T/M/Q aplican pase/recepción/tiro/manejo/reposo directamente a la selección; Supr o Retroceso asignan `undefined`, también con foco en el selector o los botones. Los comandos Ctrl+Z/Ctrl+S/Ctrl+O siguen disponibles con el interruptor apagado.
 
 ## Configuración y decisiones documentadas
+
+El dataset en `doc/dataset/` contiene 15 capturas del 07/12/2026 que Diego declara reetiquetadas: Carlos (4), César (7) y Luismi (4). Diego confirmó Carlos iniciado y César/Luismi avanzados; `CARLOS.txt` tiene LUISMI en el nombre, por lo que no se trasladan otros datos de ese archivo. La [comparación por jugador](doc/dataset/comparacion_jugadores/README.md) muestra cinco clases mediante aceleración y giro: superposición con duración normalizada y vistas separadas en segundos. Es descriptiva: un iniciado y dos avanzados no permiten aislar el efecto de la experiencia; las notas de campo registran lateralidad distinta y desprendimientos del sensor de Luismi.
 
 - Etiquetado de reposo en el prototipo 02: mantener Q con el palo quieto guarda `reposo`. Al soltarla, o si se pulsan varias teclas de etiqueta, se guarda `undefined`. La herramienta de gráficas distingue ambas etiquetas. Los CSV anteriores al cambio conservan su etiquetado original.
 - Prototipo actual: acelerómetro y giróscopo a **104 Hz nominales**; firmware Arduino mediante PlatformIO y core Seeed nRF52, sin mbed.
@@ -81,6 +83,8 @@ Firmware: abrir `code/prototipos/01_ble_imu/xiao/` en PlatformIO; configuración
 
 ## Comprobaciones y límites
 
+- **11/12/2026, comparación del dataset:** `comparar_jugadores.py` procesó 15 CSV, 177 485 muestras y 346 tramos de pase/recepción/tiro/manejo/reposo. Se dibujan 345: una recepción de Luismi tiene una sola muestra y queda inventariada sin curva. Figura conjunta PNG/SVG y cinco figuras en segundos en `doc/dataset/comparacion_jugadores/`; `tramos.csv` identifica archivo y filas, y `fuentes.json` guarda hashes y procedencia de la experiencia. Verificados los 15 SHA-256 sin cambios, recuentos y ausencia de recortes de curvas en los 30 paneles en segundos. Revisadas visualmente la figura conjunta y las vistas de tiros y manejo. Las líneas gruesas son medianas sobre 301 puntos de fase, sin normalizar amplitud ni filtrar. El inicio es el de la etiqueta, no un impacto validado.
+- **11/12/2026, re-etiquetador:** doce pruebas correctas con `python -B -m unittest discover -s code/herramientas/re-etiquetador -v`: CSV, trazabilidad, selección, barra horizontal y atajos. Se reprodujo el fallo real al abrir desde `abrir_re_etiquetador.cmd`: las letras llegaban con estado `0x8` (Bloq Num en Tk/Windows) y Supr con `0x40008`; el filtro los confundía con Alt. Corregido usando la máscara Alt de cada sistema (`0x20000` en Windows), con prueba de regresión para P/R/T/M/Q, Supr, Retroceso y Bloq Mayús con Bloq Num. Reiniciada la app desde el mismo `.cmd` con un CSV sintético externo a las capturas: activación mediante clic, selección por arrastre de las muestras 22–40 y P/R/T/M/Q/Supr mediante entrada de teclado de Windows; los seis cambios de etiqueta y color y la conservación de la selección se comprobaron visualmente. Diego confirmó que ya funciona. Los atajos siguen desactivados por defecto; el interruptor, el etiquetado manual y Ctrl+Z se verifican además en las pruebas automáticas.
 - **06/12/2026, prototipo 04:** once pruebas automáticas correctas: etiquetado, batería, CSV independientes, autorrepetición de Espacio, estados de escritura/espera/interrupción/reanudación/parada, errores de apertura y escritura, y cierre del CSV con panel detenido al interrumpir. Panel renderizado y revisado a 60 y 100 columnas. `IoH-Captura-04.exe` compilado con PyInstaller y vista previa del binario comprobada (salida 0, sin crear registros). Firmware `main.cpp` idéntico por SHA-256 al del 03. No se ha validado BLE ni teclado físicos con el 04.
 - **01/12/2026, visor 3D:** la carcasa va sobre la cara rotulada a unos 18 cm del tope. El mango y la pala forman una malla cerrada continua. El perfil se ajustó al contorno de las referencias de Diego y su profundidad se estimó a partir de las vistas oblicuas. Se revisó el modelo de perfil, de canto y por detrás, y se verificaron la órbita, el zoom y las vistas predefinidas en Chromium sin conexión. [Detalle del modelo](3d/assets/Detalle_pala_IoH.png).
 

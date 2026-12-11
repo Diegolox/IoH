@@ -24,6 +24,10 @@ LABELS = {
     "undefined": ("Sin etiqueta", "#e4e8ed"),
 }
 OTHER_LABEL = ("Otra etiqueta", "#dccdbd")
+LABEL_KEYS = {
+    "p": "pase", "r": "recepcion", "t": "tiro", "m": "manejo", "q": "reposo",
+    "delete": "undefined", "backspace": "undefined",
+}
 # Captura la posición de cada campo sin modificar el formato de los otros.
 CSV_FIELD = re.compile(r'(?:^|;)("(?:[^"]|"")*"|[^;\r\n]*)')
 
@@ -166,6 +170,10 @@ class Editor:
         self.filename = tk.StringVar(value="Ningún CSV abierto")
         self.status = tk.StringVar(value="Abre un CSV de captura IoH.")
         self.label = tk.StringVar(value=LABELS["undefined"][0])
+        self.shortcuts_enabled = tk.BooleanVar(value=False)
+        self.shortcuts_text = tk.StringVar(value="Habilitar atajos de etiquetado (desactivados)")
+        # En Tk para Windows, 0x8 es Bloq Num; Alt usa 0x20000.
+        self.alt_mask = 0x20000 if root.tk.call("tk", "windowingsystem") == "win32" else 0x8
 
         root.title("IoH · Re-etiquetador")
         root.geometry("1050x690")
@@ -195,6 +203,13 @@ class Editor:
         self.apply_button = ttk.Button(controls, text="Aplicar a la selección", command=self.apply)
         self.apply_button.pack(side="left")
 
+        shortcuts = ttk.Frame(root, padding=(12, 0, 12, 8))
+        shortcuts.pack(fill="x")
+        self.shortcuts_switch = ttk.Checkbutton(
+            shortcuts, textvariable=self.shortcuts_text, variable=self.shortcuts_enabled,
+            command=self.toggle_shortcuts)
+        self.shortcuts_switch.pack(side="left")
+
         legend = ttk.Frame(root, padding=(12, 0, 12, 6))
         legend.pack(fill="x")
         for name, color in LABELS.values():
@@ -209,10 +224,25 @@ class Editor:
         self.canvas.bind("<MouseWheel>", self.zoom)
         self.canvas.bind("<ButtonPress-3>", self.start_pan)
         self.canvas.bind("<B3-Motion>", self.move_pan)
-        ttk.Label(root, text="Clic para una muestra · Arrastra para un tramo · Rueda para acercar · Arrastra con botón derecho para desplazar",
+        self.scrollbar = ttk.Scrollbar(root, orient="horizontal", command=self.scroll_view)
+        self.scrollbar.pack(fill="x", padx=(74, 32), pady=(4, 0))
+        self.scrollbar.set(0, 1)
+        ttk.Label(root, text="Clic: muestra · Arrastrar: tramo · Rueda: zoom · Barra inferior o botón derecho: desplazar",
                   padding=(12, 6)).pack(anchor="w")
+        ttk.Label(root, text="Con atajos activados: P pase · R recepción · T tiro · M manejo · Q reposo · Supr/Retroceso quitar etiqueta\n"
+                            "Ctrl+Z deshacer · Ctrl+S guardar · Ctrl+O abrir CSV",
+                  padding=(12, 0, 12, 6), wraplength=660).pack(anchor="w")
         ttk.Label(root, textvariable=self.status, padding=(12, 0, 12, 10)).pack(anchor="w")
         self.update_controls()
+        # Se atienden antes que los controles de Tk, que pueden consumir letras
+        # antes de que alcancen el enlace de la ventana (p. ej., el selector).
+        tag = "IoHLabelShortcuts"
+        root.bind_class(tag, "<KeyPress>", self.label_shortcut)
+        widgets = [root]
+        while widgets:
+            widget = widgets.pop()
+            widget.bindtags((tag, *widget.bindtags()))
+            widgets.extend(widget.winfo_children())
 
     def update_controls(self, message=None):
         capture = self.capture
@@ -270,6 +300,25 @@ class Editor:
         self.update_controls()
         self.draw()
 
+    def toggle_shortcuts(self):
+        state = "activados" if self.shortcuts_enabled.get() else "desactivados"
+        self.shortcuts_text.set(f"Habilitar atajos de etiquetado ({state})")
+
+    def label_shortcut(self, event):
+        if not self.shortcuts_enabled.get():
+            return
+        # Ctrl y Alt quedan reservados para los comandos habituales.
+        if event.state & (0x4 | self.alt_mask):
+            return
+        if event.widget.winfo_class() in ("Entry", "TEntry", "Text", "Spinbox", "TSpinbox"):
+            return
+        label = LABEL_KEYS.get(event.keysym.lower())
+        if label is None or self.capture is None or self.selected is None:
+            return
+        self.label.set(LABELS[label][0])
+        self.apply()
+        return "break"
+
     def undo(self):
         if self.capture and self.capture.history:
             self.selected = self.capture.undo()
@@ -301,6 +350,7 @@ class Editor:
 
     def start_selection(self, event):
         if self.capture:
+            self.canvas.focus_set()
             self.anchor = self.time_at(event.x)
             self.move_selection(event)
 
@@ -322,6 +372,17 @@ class Editor:
         left = max(0, min(left, self.total[1] - width))
         self.view = (left, left + width)
         self.draw()
+
+    def scroll_view(self, action, value, units=None):
+        if not self.capture:
+            return
+        left, right = self.view
+        width = right - left
+        if action == "moveto":
+            left = float(value) * self.total[1]
+        elif action == "scroll":
+            left += int(value) * width * (0.9 if units == "pages" else 0.1)
+        self.set_view(left, width)
 
     def zoom(self, event):
         if self.capture:
@@ -347,6 +408,8 @@ class Editor:
     def draw(self):
         canvas = self.canvas
         canvas.delete("all")
+        left, right = self.view
+        self.scrollbar.set(left / self.total[1], right / self.total[1])
         if not self.capture:
             return
         times = self.capture.times
