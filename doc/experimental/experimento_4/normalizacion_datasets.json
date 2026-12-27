@@ -1,0 +1,82 @@
+{
+  "carlos": {
+    "media": {
+      "ax_g": 0.509134,
+      "ay_g": 0.797597,
+      "az_g": -0.139976,
+      "gx_dps": 1.680437,
+      "gy_dps": 0.60196,
+      "gz_dps": 1.097101
+    },
+    "desviacion": {
+      "ax_g": 0.606477,
+      "ay_g": 0.417214,
+      "az_g": 0.548996,
+      "gx_dps": 89.339517,
+      "gy_dps": 86.097015,
+      "gz_dps": 38.759336
+    },
+    "ventanas_training": 362,
+    "ventanas_testing": 33
+  },
+  "cesar": {
+    "media": {
+      "ax_g": 0.606361,
+      "ay_g": 0.7674,
+      "az_g": -0.297537,
+      "gx_dps": 3.731177,
+      "gy_dps": -1.408625,
+      "gz_dps": -6.631297
+    },
+    "desviacion": {
+      "ax_g": 0.539599,
+      "ay_g": 0.722334,
+      "az_g": 0.706271,
+      "gx_dps": 237.134454,
+      "gy_dps": 79.273074,
+      "gz_dps": 60.87911
+    },
+    "ventanas_training": 474,
+    "ventanas_testing": 46
+  },
+  "luismi": {
+    "media": {
+      "ax_g": 0.607265,
+      "ay_g": -0.76382,
+      "az_g": -0.425999,
+      "gx_dps": -3.128615,
+      "gy_dps": 0.153386,
+      "gz_dps": 0.821038
+    },
+    "desviacion": {
+      "ax_g": 0.922501,
+      "ay_g": 1.016416,
+      "az_g": 1.119589,
+      "gx_dps": 216.756674,
+      "gy_dps": 103.977984,
+      "gz_dps": 63.611858
+    },
+    "ventanas_training": 314,
+    "ventanas_testing": 26
+  },
+  "todos": {
+    "media": {
+      "ax_g": 0.55172,
+      "ay_g": 0.09473,
+      "az_g": -0.278061,
+      "gx_dps": -0.02216,
+      "gy_dps": 0.679499,
+      "gz_dps": -0.00953
+    },
+    "desviacion": {
+      "ax_g": 0.77052,
+      "ay_g": 1.080775,
+      "az_g": 0.86943,
+      "gx_dps": 161.96937,
+      "gy_dps": 94.481839,
+      "gz_dps": 52.884891
+    },
+    "ventanas_training": 950,
+    "ventanas_testing": 170
+  }
+}

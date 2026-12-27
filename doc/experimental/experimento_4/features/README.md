@@ -1,64 +1,282 @@
-# Features por jugador
+# Análisis de features por jugador
 
-Comparación del 27/12/2026 entre César, Carlos y Luismi: primero cada jugador por
-separado y después los tres superpuestos en el mismo espacio de features.
+Experimento 4 de IoH: qué features describen cada gesto de hockey, en qué se parecen y se
+diferencian César, Carlos y Luismi, y qué cambia al normalizar.
 
-## Qué se ha analizado
+## Resumen
 
-- **Datos:** las 1.255 ventanas de 2 s a 100 Hz de los tres datasets por jugador
-  (train y test juntos): César 520, Carlos 395 y Luismi 340. Sin `LUISMI_03`.
-- **Features:** 78 por ventana, 13 por cada eje de acelerómetro y giróscopo. Tras restar la
-  media: RMS, asimetría y curtosis; asimetría y curtosis del espectro; y potencia
-  en 8 bandas de 6,25 a 50 Hz (FFT de 16 puntos, tramos solapados al 50 %, máximo
-  entre tramos y log10).
-- **Mapas:** UMAP sobre las features normalizadas, uno por jugador y otro común.
-- **Prueba entre jugadores:** dos clasificadores (SVM y Random Forest) entrenados
-  con dos jugadores y probados con el tercero.
+- **Las features que mejor distinguen los gestos** son la potencia por bandas de frecuencia y el RMS.
+- **Tiro y manejo cambian mucho según el jugador.** Recepción y reposo se parecen entre los tres.
+- **La lateralidad se nota:** en pase, tiro y recepción, la asimetría del giro en X de Luismi,
+  que juega en sentido `LEFT`, tiene el signo contrario a la de los otros dos.
+- **Normalizar ayuda con jugadores nuevos.** El acierto medio de una red neuronal pequeña pasa del
+  69 al 83 % en César, del 58 al 85 % en Carlos y del 82 al 91 % en Luismi.
+- **Normalizar no basta:** siguen fallando los pases de César y los tiros de Carlos.
 
-El cálculo reproduce el bloque Spectral Analysis de Edge Impulse a partir de su
-[documentación](https://docs.edgeimpulse.com/studio/projects/processing-blocks/blocks/spectral-analysis)
-y de [este análisis](https://www.hackster.io/mjrobot/tinyml-under-the-hood-spectral-analysis-94676c).
-No es una exportación de Edge Impulse ni se ha contrastado con ella.
+**Recomendación:** usar los CSV originales, activar **Normalize features** en Edge Impulse y grabar a
+más jugadores, sobre todo pase y tiro.
 
-## Archivos
+## 1. Datos
 
-| Archivo | Contenido |
+| | César | Carlos | Luismi | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Ventanas de 2 s | 520 | 395 | 340 | 1.255 |
+
+Cada ventana tiene 200 puntos (100 Hz) de seis ejes: aceleración (`ax`, `ay`, `az`, en g) y giro
+(`gx`, `gy`, `gz`, en °/s). Hay cinco gestos: manejo, pase, recepción, reposo y tiro. La muestra
+`LUISMI_03` queda fuera porque el sensor se soltaba.
+
+De un mismo gesto puede haber hasta tres ventanas con distinto contexto. En los cálculos de las secciones 3 y
+4.3 se promedian primero las ventanas de cada gesto o tramo, para que cuente una sola vez.
+
+## 2. Cómo se calculan las features
+
+De cada eje salen 13 números. Con seis ejes son **78 features por ventana**. El cálculo sigue
+el bloque Spectral Analysis de Edge Impulse.
+
+Como ejemplo se usa el eje `gx` de un tiro de Carlos (`exp4_CARLOS_01_b00_e0059_centrada`).
+
+### Paso 1. Quitar la media
+
+```math
+x_i = v_i - \bar{v}
+```
+
+Donde $v_i$ es cada uno de los $N = 200$ valores del eje. En el acelerómetro, esto elimina casi toda la gravedad.
+En el ejemplo, la media es 14,2 °/s.
+
+### Paso 2. Describir la señal (3 features)
+
+```math
+\text{RMS} = \sqrt{\frac{1}{N}\sum x_i^2}
+\qquad
+\text{asimetría} = \frac{\frac{1}{N}\sum x_i^3}{\text{RMS}^3}
+\qquad
+\text{curtosis} = \frac{\frac{1}{N}\sum x_i^4}{\text{RMS}^4} - 3
+```
+
+| Feature | Qué mide | Ejemplo |
+| --- | --- | ---: |
+| RMS | Intensidad del movimiento. | 140,2 °/s |
+| Asimetría | Si los picos van más hacia un lado (positiva) o hacia el otro (negativa). | 3,30 |
+| Curtosis | Si hay pocos picos muy marcados (alta) o un movimiento repartido (baja). | 14,5 |
+
+### Paso 3. Pasar a frecuencias (8 features)
+
+1. La señal se corta en 24 tramos de 16 puntos (0,16 s), que se solapan a la mitad.
+2. En cada tramo se calcula la potencia de cada frecuencia con la transformada de Fourier (FFT):
+
+```math
+P_k = \frac{|\text{FFT}(x)_k|^2}{16}
+```
+
+3. Para cada frecuencia se guarda el **máximo** de los 24 tramos. Así, un golpe breve no se diluye.
+4. Se aplica $\log_{10}$, porque las potencias abarcan varios órdenes de magnitud.
+
+La separación entre frecuencias es 100 / 16 = 6,25 Hz. Se descarta la de 0 Hz y quedan ocho:
+6,25, 12,5, 18,75, 25, 31,25, 37,5, 43,75 y 50 Hz. En el ejemplo, la potencia máxima a 6,25 Hz es 613.319, y su
+logaritmo, 5,79.
+
+### Paso 4. Describir el espectro (2 features)
+
+Se calculan la asimetría y la curtosis del paso 2, pero sobre los nueve valores de potencia (con el de 0 Hz y
+antes del logaritmo). Indican si la energía se concentra en pocas frecuencias. En el
+ejemplo valen 1,99 y 2,52.
+
+## 3. Qué features distinguen los gestos
+
+Para cada feature se reparte su variación en tres partes que suman el 100 %:
+
+```math
+\underbrace{\text{Var}_g(\bar{m}_g)}_{\text{gesto}}
++ \underbrace{\text{media}_g\,[\text{Var}_j(m_{gj})]}_{\text{jugador}}
++ \underbrace{\text{media}_{gj}\,[\text{Var}(\text{repeticiones})]}_{\text{resto}}
+```
+
+$m_{gj}$ es la media de la feature en el gesto $g$ y el jugador $j$, y $\bar{m}_g$ la media de los tres
+jugadores en ese gesto. Todas las combinaciones de gesto y jugador pesan igual. Interesa que la parte
+del gesto sea grande y la del jugador, pequeña.
+
+![Reparto de la variación por tipo de feature](8_variacion_por_tipo.png)
+
+| Feature | Gesto | Jugador | Resto |
+| --- | ---: | ---: | ---: |
+| `gy RMS` (la que más depende del gesto) | 88 % | 3 % | 10 % |
+| `az 6.2 Hz` | 85 % | 4 % | 11 % |
+| `gx RMS` | 61 % | 31 % | 8 % |
+| `gx asimetría` (la que más depende del jugador) | 9 % | 47 % | 44 % |
+
+Los porcentajes están redondeados. Los de las 78 features están en [variacion_por_feature.csv](variacion_por_feature.csv).
+
+**La asimetría de `gx` refleja la lateralidad.** Estas son sus medianas por ventana:
+
+| Gesto | César (`RIGHT`) | Carlos (`RIGHT`) | Luismi (`LEFT`) |
+| --- | ---: | ---: | ---: |
+| Pase | 0,09 | 2,66 | −1,07 |
+| Tiro | 2,51 | 3,18 | −1,47 |
+| Recepción | −1,49 | −1,56 | 1,78 |
+
+La gravedad media en `ay` también es positiva en todas las ventanas de César y Carlos y negativa en todas las de Luismi.
+
+**Aun así, conviene mantener las 78.** Con solo RMS y bandas (54 features, normalizadas), la red neuronal de la
+sección 6 queda igual en César (83 %), pero baja del 85 al 67 % en Carlos y del 91 al 85 % en Luismi.
+
+## 4. Comparación entre jugadores
+
+### 4.1 Cómo se hacen los mapas
+
+Cada ventana es un punto con 78 coordenadas. **UMAP** las reduce a dos procurando que las ventanas
+parecidas queden juntas (15 vecinos, distancia mínima 0,1, distancia euclídea). Los ejes no tienen
+unidades: importa qué grupos se tocan o se separan, no la distancia exacta entre ellos.
+
+Los mapas de esta sección usan features normalizadas con todas las ventanas representadas.
+
+### 4.2 Mapas
+
+**Por separado,** los gestos de cada jugador se distinguen bastante bien. Cada panel es un mapa distinto.
+
+![Mapa propio de cada jugador](1_por_jugador.png)
+
+**Superpuestos,** se ve qué gestos hacen parecido y cuáles no.
+
+![Mapa común de los tres jugadores, con color por gesto y por jugador](2_superpuestos.png)
+
+![El mapa común, gesto a gesto](3_por_gesto.png)
+
+| Gesto | Comparación |
 | --- | --- |
-| [features.csv](features.csv) | Una fila por ventana: jugador, gesto, muestra, evento, variante, partición y las 78 features. |
-| [1_por_jugador.png](1_por_jugador.png) | Mapa propio de cada jugador. Las posiciones no son comparables entre paneles. |
-| [2_superpuestos.png](2_superpuestos.png) | Los tres en un mapa común, con color por gesto y por jugador. |
-| [3_por_gesto.png](3_por_gesto.png) | El mapa común, gesto a gesto. |
-| [4_intensidad.png](4_intensidad.png) | Aceleración y giro RMS de cada gesto por jugador. |
-
-## Resultados
-
-Por separado, los gestos de cada jugador se distinguen bastante bien. Al superponerlos:
-
-| Gesto | Resultado |
-| --- | --- |
-| Tiro | Tres grupos, uno por jugador. El de Carlos es más suave (mediana de 1,3 g, frente a 2,4 de César y 2,8 de Luismi) y queda junto a los pases. |
-| Manejo | César va aparte: más giro (unos 350 °/s, frente a 150 de Carlos y 210 de Luismi) y menos aceleración. |
+| Tiro | Tres grupos, uno por jugador. El de Carlos queda junto a los pases. |
+| Manejo | César va aparte; Carlos y Luismi quedan cerca. |
 | Pase | César y Luismi coinciden; Carlos queda al lado, junto a sus tiros. |
 | Recepción | Los tres mezclados, con algunas ventanas cerca de los pases. |
 | Reposo | Los tres mezclados. |
 
-Porcentaje de ventanas reconocidas de un jugador que no estaba en el entrenamiento
-(SVM / Random Forest):
+### 4.3 Intensidad
 
-| Jugador en test | Manejo | Pase | Recepción | Reposo | Tiro |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| César | 100 / 74 | 47 / 70 | 92 / 98 | 100 / 100 | 97 / 100 |
-| Carlos | 81 / 100 | 100 / 100 | 99 / 87 | 100 / 100 | 43 / 8 |
-| Luismi | 100 / 100 | 83 / 88 | 97 / 81 | 93 / 87 | 92 / 100 |
+Se combinan los tres ejes de cada sensor en un solo valor:
 
-Los tiros de Carlos que fallan se clasifican como pase. Los pases de César que
-fallan van sobre todo a manejo con SVM y a recepción con Random Forest.
+```math
+\text{intensidad} = \sqrt{\text{RMS}_x^2 + \text{RMS}_y^2 + \text{RMS}_z^2}
+```
 
-## Límites
+En el tiro de ejemplo: √(0,553² + 0,746² + 0,875²) = 1,28 g.
 
-- Con tres jugadores no se puede separar la técnica de otras causas, como la
-  lateralidad o el montaje del sensor.
-- Hay pocos datos independientes: de 2 a 4 tramos de manejo por jugador y 10 pases
-  de Luismi. Muchas ventanas son recortes del mismo gesto o tramo.
-- En UMAP importa qué grupos se tocan o se separan; la distancia exacta no es una medida.
-- Los clasificadores son una prueba exploratoria, no el modelo final.
+![Aceleración y giro RMS de cada gesto por jugador](4_intensidad.png)
+
+Medianas de aceleración (g) y giro (°/s):
+
+| Gesto | César | Carlos | Luismi |
+| --- | ---: | ---: | ---: |
+| Manejo | 0,83 g · 347 °/s | 1,30 g · 148 °/s | 1,35 g · 209 °/s |
+| Pase | 0,82 g · 181 °/s | 0,66 g · 150 °/s | 0,63 g · 137 °/s |
+| Recepción | 0,58 g · 112 °/s | 0,45 g · 61 °/s | 0,60 g · 102 °/s |
+| Reposo | 0,22 g · 58 °/s | 0,14 g · 30 °/s | 0,16 g · 33 °/s |
+| Tiro | 2,36 g · 378 °/s | 1,28 g · 221 °/s | 2,84 g · 355 °/s |
+
+Carlos tira con cerca de la mitad de aceleración que los otros dos, lo que ayuda a entender que sus tiros se
+confundan con pases. En manejo, César gira más y acelera menos.
+
+## 5. Normalización
+
+### 5.1 Cálculo
+
+Las escalas son muy distintas: el RMS de giro va en cientos y el de aceleración, en unidades. Para
+igualarlas, cada feature se transforma con su media $\mu$ y su desviación típica $\sigma$:
+
+```math
+z = \frac{f - \mu}{\sigma}
+```
+
+$\mu$ y $\sigma$ se calculan **solo con training** y se aplican igual a testing. En
+`features_normalizadas.csv` salen de las 950 ventanas de training del dataset `todos` (Carlos y Luismi).
+
+Con el tiro de ejemplo:
+
+| Feature | Valor | $\mu$ | $\sigma$ | Normalizado |
+| --- | ---: | ---: | ---: | ---: |
+| `gx RMS` | 140,24 | 124,31 | 102,75 | 0,16 |
+| `gx 6.2 Hz` | 5,79 | 4,89 | 1,43 | 0,62 |
+| `gx asimetría` | 3,30 | 0,04 | 2,06 | 1,59 |
+
+Un 1,59 significa 1,59 desviaciones por encima de la media.
+
+### 5.2 Qué cambia en los mapas
+
+![Mapa común sin normalizar y normalizado](6_superpuestos_normalizacion.png)
+
+| | Sin normalizar | Normalizado |
+| --- | --- | --- |
+| Pase y manejo | Mezclados | Separados, salvo alguna ventana suelta |
+| Reposo y recepción | Se tocan y en parte se mezclan | Separados, salvo alguna ventana suelta |
+| Tiro | Dos grupos: César con Luismi, y Carlos aparte | Tres grupos, uno por jugador |
+
+En los mapas individuales, cada jugador se normaliza con su propio training:
+
+![Mapa de cada jugador sin normalizar y normalizado](5_por_jugador_normalizacion.png)
+
+## 6. Acierto con un jugador nuevo
+
+### 6.1 Cálculo
+
+Se entrena con dos jugadores y se prueba con el tercero, y se repite para los tres. La normalización
+sale solo de los dos de entrenamiento. Se usan dos modelos:
+
+- **Red neuronal:** capas de 20 y 10 neuronas y 30 ciclos. Se da la media de 10 entrenamientos, porque cada uno empieza al azar.
+- **SVM:** núcleo RBF, C = 3 y clases compensadas según su número de ventanas.
+
+```math
+\text{acierto de un gesto} = \frac{\text{ventanas de ese gesto bien clasificadas}}{\text{ventanas de ese gesto}}
+```
+
+El **acierto medio** es la media de los cinco gestos, para que los que tienen más ventanas no pesen más.
+
+Ejemplo, SVM normalizado con Carlos en test:
+
+| | Manejo | Pase | Recepción | Reposo | Tiro | Media |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Bien clasificadas | 61 de 75 | 37 de 37 | 96 de 97 | 123 de 123 | 27 de 63 | |
+| Acierto | 81 % | 100 % | 99 % | 100 % | 43 % | **85 %** |
+
+Los 36 tiros que fallan se clasifican como pase.
+
+### 6.2 Resultados
+
+![Acierto medio con y sin normalizar, por jugador y modelo](7_acierto_normalizacion.png)
+
+Acierto por gesto con la red neuronal, sin normalizar → normalizado (%):
+
+| Jugador en test | Manejo | Pase | Recepción | Reposo | Tiro | Media |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| César | 74 → 100 | 22 → 31 | 70 → 87 | 98 → 100 | 82 → 99 | 69 → 83 |
+| Carlos | 18 → 90 | 79 → 89 | 83 → 89 | 100 → 100 | 11 → 54 | 58 → 85 |
+| Luismi | 96 → 100 | 68 → 81 | 89 → 87 | 79 → 91 | 78 → 99 | 82 → 91 |
+
+- **Dataset `todos`** (Carlos y Luismi en training, César en testing): el porcentaje total de ventanas acertadas
+  pasa del 68 al 80 % con la red y del 71 al 82 % con SVM.
+- **Con 200 ciclos** en vez de 30, la ventaja se reduce, pero se mantiene: 84 → 88 % en César, 72 → 87 % en
+  Carlos y 88 → 93 % en Luismi.
+- **No hace falta normalizar dos veces.** Con las features normalizadas, partir de los CSV originales o de
+  unos normalizados con una única escala por eje da el mismo resultado.
+
+La normalización de los propios datasets se explica en [normalizacion.md](../normalizacion.md).
+
+## 7. Límites
+
+- **No es Edge Impulse.** El cálculo reproduce su bloque a partir de la
+  [documentación](https://docs.edgeimpulse.com/studio/projects/processing-blocks/blocks/spectral-analysis) y de
+  [este análisis](https://www.hackster.io/mjrobot/tinyml-under-the-hood-spectral-analysis-94676c). No se ha
+  contrastado con una exportación suya, y los modelos tampoco son los suyos. Falta confirmarlo en **Model testing**.
+- **Solo hay tres jugadores.** No se puede separar la técnica de la lateralidad, la experiencia o el palo.
+- **Hay pocos datos independientes:** de 2 a 4 tramos de manejo por jugador y 10 pases de Luismi. Muchas ventanas son
+  recortes del mismo gesto o tramo.
+
+## 8. Archivos de datos
+
+| Archivo | Contenido |
+| --- | --- |
+| [features.csv](features.csv) | Una fila por ventana: jugador, gesto, muestra, evento, variante, partición y 78 features sin normalizar. |
+| [features_normalizadas.csv](features_normalizadas.csv) | Las mismas filas y columnas, normalizadas. |
+| [parametros_normalizacion.csv](parametros_normalizacion.csv) | Media y desviación de cada feature. |
+| [variacion_por_feature.csv](variacion_por_feature.csv) | Reparto de la variación de cada feature entre gesto, jugador y resto, en %. |
+
+Las bandas se llaman por su frecuencia redondeada a un decimal: `gx 6.2 Hz` es la de 6,25 Hz.

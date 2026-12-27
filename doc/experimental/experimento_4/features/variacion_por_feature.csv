@@ -1,0 +1,79 @@
+feature,gesto,jugador,resto,tipo,sensor
+ax RMS,76.6,16.3,7.1,RMS,acel
+ax asimetría,20.0,5.4,74.7,Asimetría y curtosis,acel
+ax curtosis,30.1,9.9,60.0,Asimetría y curtosis,acel
+ax asim. espectral,28.7,20.1,51.2,Forma del espectro,acel
+ax curt. espectral,29.3,18.1,52.6,Forma del espectro,acel
+ax 6.2 Hz,79.4,4.2,16.3,Bandas,acel
+ax 12.5 Hz,81.0,3.8,15.2,Bandas,acel
+ax 18.8 Hz,79.4,2.7,17.8,Bandas,acel
+ax 25.0 Hz,77.7,3.2,19.1,Bandas,acel
+ax 31.2 Hz,77.8,3.2,18.9,Bandas,acel
+ax 37.5 Hz,77.7,3.2,19.1,Bandas,acel
+ax 43.8 Hz,77.8,3.3,18.8,Bandas,acel
+ax 50.0 Hz,76.9,3.7,19.4,Bandas,acel
+ay RMS,75.3,15.5,9.2,RMS,acel
+ay asimetría,7.6,23.3,69.1,Asimetría y curtosis,acel
+ay curtosis,37.2,12.0,50.9,Asimetría y curtosis,acel
+ay asim. espectral,31.1,17.4,51.6,Forma del espectro,acel
+ay curt. espectral,20.0,16.2,63.7,Forma del espectro,acel
+ay 6.2 Hz,80.5,4.7,14.8,Bandas,acel
+ay 12.5 Hz,83.0,3.9,13.2,Bandas,acel
+ay 18.8 Hz,82.0,4.0,14.0,Bandas,acel
+ay 25.0 Hz,80.9,3.5,15.6,Bandas,acel
+ay 31.2 Hz,79.7,3.4,16.8,Bandas,acel
+ay 37.5 Hz,78.6,3.9,17.5,Bandas,acel
+ay 43.8 Hz,76.9,4.6,18.5,Bandas,acel
+ay 50.0 Hz,76.0,4.7,19.3,Bandas,acel
+az RMS,76.3,13.3,10.4,RMS,acel
+az asimetría,48.9,7.5,43.6,Asimetría y curtosis,acel
+az curtosis,42.3,6.6,51.2,Asimetría y curtosis,acel
+az asim. espectral,24.2,16.9,59.0,Forma del espectro,acel
+az curt. espectral,23.0,18.3,58.6,Forma del espectro,acel
+az 6.2 Hz,85.0,3.7,11.3,Bandas,acel
+az 12.5 Hz,85.0,4.2,10.8,Bandas,acel
+az 18.8 Hz,83.4,4.2,12.4,Bandas,acel
+az 25.0 Hz,81.4,4.7,13.9,Bandas,acel
+az 31.2 Hz,80.3,5.2,14.5,Bandas,acel
+az 37.5 Hz,79.4,5.4,15.2,Bandas,acel
+az 43.8 Hz,80.1,5.3,14.5,Bandas,acel
+az 50.0 Hz,80.1,5.6,14.2,Bandas,acel
+gx RMS,61.1,30.6,8.3,RMS,giro
+gx asimetría,8.6,47.4,44.0,Asimetría y curtosis,giro
+gx curtosis,23.2,11.6,65.2,Asimetría y curtosis,giro
+gx asim. espectral,29.2,26.6,44.2,Forma del espectro,giro
+gx curt. espectral,34.8,23.8,41.4,Forma del espectro,giro
+gx 6.2 Hz,75.7,7.3,17.1,Bandas,giro
+gx 12.5 Hz,77.9,4.9,17.2,Bandas,giro
+gx 18.8 Hz,74.8,6.0,19.2,Bandas,giro
+gx 25.0 Hz,74.1,5.3,20.6,Bandas,giro
+gx 31.2 Hz,71.5,6.6,22.0,Bandas,giro
+gx 37.5 Hz,70.3,7.5,22.2,Bandas,giro
+gx 43.8 Hz,69.5,7.8,22.8,Bandas,giro
+gx 50.0 Hz,69.8,7.9,22.2,Bandas,giro
+gy RMS,87.8,2.7,9.5,RMS,giro
+gy asimetría,36.2,1.3,62.5,Asimetría y curtosis,giro
+gy curtosis,13.3,11.3,75.4,Asimetría y curtosis,giro
+gy asim. espectral,6.8,19.0,74.2,Forma del espectro,giro
+gy curt. espectral,6.3,19.6,74.1,Forma del espectro,giro
+gy 6.2 Hz,83.8,2.4,13.8,Bandas,giro
+gy 12.5 Hz,83.1,2.6,14.3,Bandas,giro
+gy 18.8 Hz,81.7,2.1,16.2,Bandas,giro
+gy 25.0 Hz,79.8,2.4,17.8,Bandas,giro
+gy 31.2 Hz,79.4,2.1,18.5,Bandas,giro
+gy 37.5 Hz,78.9,2.4,18.7,Bandas,giro
+gy 43.8 Hz,79.0,2.3,18.8,Bandas,giro
+gy 50.0 Hz,79.3,2.4,18.3,Bandas,giro
+gz RMS,67.6,10.7,21.7,RMS,giro
+gz asimetría,2.9,27.1,69.9,Asimetría y curtosis,giro
+gz curtosis,9.0,11.9,79.1,Asimetría y curtosis,giro
+gz asim. espectral,30.9,23.8,45.2,Forma del espectro,giro
+gz curt. espectral,36.9,25.8,37.3,Forma del espectro,giro
+gz 6.2 Hz,78.3,2.9,18.8,Bandas,giro
+gz 12.5 Hz,76.2,3.0,20.9,Bandas,giro
+gz 18.8 Hz,74.8,3.5,21.8,Bandas,giro
+gz 25.0 Hz,73.3,3.7,22.9,Bandas,giro
+gz 31.2 Hz,73.2,3.4,23.5,Bandas,giro
+gz 37.5 Hz,72.6,3.3,24.1,Bandas,giro
+gz 43.8 Hz,72.9,3.3,23.8,Bandas,giro
+gz 50.0 Hz,74.2,3.7,22.2,Bandas,giro
