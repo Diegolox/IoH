@@ -1,6 +1,6 @@
 # Normalización de los datos del experimento 4
 
-Se ha creado una versión normalizada de los cuatro datasets de 2 s para Edge Impulse. Los datasets originales no cambian.
+Se ha creado una versión normalizada de los cinco datasets de 2 s para Edge Impulse. Los datasets originales no cambian.
 
 ## Por qué
 
@@ -32,6 +32,7 @@ Media:
 | César | 0,606 | 0,767 | −0,298 | 3,731 | −1,409 | −6,631 |
 | Luismi | 0,607 | −0,764 | −0,426 | −3,129 | 0,153 | 0,821 |
 | Todos | 0,552 | 0,095 | −0,278 | −0,022 | 0,679 | −0,010 |
+| Mezclado | 0,583 | 0,275 | −0,283 | 1,740 | −0,112 | −2,511 |
 
 Desviación:
 
@@ -41,6 +42,7 @@ Desviación:
 | César | 0,540 | 0,722 | 0,706 | 237,134 | 79,273 | 60,879 |
 | Luismi | 0,923 | 1,016 | 1,120 | 216,757 | 103,978 | 63,612 |
 | Todos | 0,771 | 1,081 | 0,869 | 161,969 | 94,482 | 52,885 |
+| Mezclado | 0,655 | 1,042 | 0,808 | 184,173 | 92,506 | 54,538 |
 
 Las tablas están redondeadas. Los valores exactos están en [normalizacion_datasets.json](normalizacion_datasets.json).
 
@@ -75,7 +77,7 @@ En Edge Impulse corresponde a la opción **Normalize features** del bloque [Spec
 - **Recomendación:** empezar con los datasets originales y activar **Normalize features**. Así la normalización forma parte del modelo.
 - **Con los CSV normalizados:** antes de clasificar datos nuevos hay que aplicarles la media y la desviación del dataset con el que se entrenó.
 - No mezclar versiones: `training` y `testing` deben salir de la misma carpeta.
-- No hace falta combinar ambas cosas: si se activa **Normalize features**, partir de los CSV normalizados no debería aportar nada más.
+- Los CSV normalizados no sustituyen a **Normalize features**: conviene activarla también con ellos. Con esa opción activa, partir de unos CSV u otros debería dar resultados casi iguales.
 
 Normalizar las features mejora los resultados en la prueba local. Falta comprobarlo en Edge Impulse, entrenando con y sin **Normalize features** y comparando **Model testing**.
 

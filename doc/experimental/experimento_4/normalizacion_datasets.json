@@ -78,5 +78,25 @@
     },
     "ventanas_training": 950,
     "ventanas_testing": 170
+  },
+  "mezclado": {
+    "media": {
+      "ax_g": 0.583266,
+      "ay_g": 0.27509,
+      "az_g": -0.283052,
+      "gx_dps": 1.739874,
+      "gy_dps": -0.111723,
+      "gz_dps": -2.511246
+    },
+    "desviacion": {
+      "ax_g": 0.65486,
+      "ay_g": 1.042423,
+      "az_g": 0.808433,
+      "gx_dps": 184.172699,
+      "gy_dps": 92.505576,
+      "gz_dps": 54.537682
+    },
+    "ventanas_training": 720,
+    "ventanas_testing": 105
   }
 }

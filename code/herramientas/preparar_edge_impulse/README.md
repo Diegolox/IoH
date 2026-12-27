@@ -13,6 +13,12 @@ La salida debe ser nueva para conservar exportaciones anteriores. Los nombres de
 `preparar_por_jugador.py` crea un dataset por jugador, con entrenamiento y prueba del mismo jugador: `--entrada doc/pre-dataset --salida <carpeta nueva> --excluir LUISMI_03`.
 No sobrescribe carpetas existentes; reparto y recuentos en [paquetes_edge_impulse](../../../doc/pre-dataset/paquetes_edge_impulse/README.md).
 
+`preparar_mezclado.py` crea el dataset `mezclado`, con los tres jugadores en entrenamiento y prueba: `--entrada doc/pre-dataset --salida <carpeta nueva> --excluir LUISMI_03`.
+Entrenamiento: 720 ventanas, 48 por jugador y clase. Prueba: 105, los mismos gestos reservados en los datasets por jugador, sin equilibrar. Ninguna ventana de entrenamiento comparte tiempo con una de prueba.
+Donde hay pocos gestos se toman más encuadres de cada uno (hasta 24 de un mismo tramo de manejo de Carlos), así que equilibra las ventanas, no la variedad.
+
+En el dataset `todos`, en cambio, Carlos y Luismi son el entrenamiento y César la prueba: mide el resultado con una persona no vista.
+
 Parámetros, clases y pasos de importación en el [README del dataset](../../../doc/experimental/experimento_4/edge_impulse_2s/README.md).
 
 ```powershell
