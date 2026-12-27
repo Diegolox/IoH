@@ -13,7 +13,7 @@ from perfiles import export_profiles
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=Path(__file__).resolve().parents[3] / "doc" / "dataset")
+    parser.add_argument("--dataset", type=Path, default=Path(__file__).resolve().parents[3] / "doc" / "pre-dataset")
     parser.add_argument("--salida", type=Path)
     args = parser.parse_args()
     dataset = Dataset.load(args.dataset)

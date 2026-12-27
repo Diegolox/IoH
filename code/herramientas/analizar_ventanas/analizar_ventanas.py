@@ -16,7 +16,7 @@ from perfiles import movement_data, draw_movement, draw_player_durations, export
 
 
 ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_DATASET = ROOT / "doc" / "dataset"
+DEFAULT_DATASET = ROOT / "doc" / "pre-dataset"
 
 
 def number(value, suffix=""):

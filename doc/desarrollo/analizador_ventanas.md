@@ -2,7 +2,7 @@
 
 Objetivo solicitado: decidir conjuntamente el tamaño de las ventanas de clasificación con las duraciones etiquetadas del dataset, separadas por jugador y movimiento.
 
-Decisión de implementación: aplicación local Python/Tkinter con Matplotlib, como las herramientas existentes. Núcleo de cálculo independiente, pruebas con datos sintéticos conocidos, lanzador CMD, carga automática de `doc/dataset`, filtros y exportación reproducible. No modificar capturas ni seleccionar una ventana óptima sin validación del clasificador.
+Decisión de implementación: aplicación local Python/Tkinter con Matplotlib, como las herramientas existentes. Núcleo de cálculo independiente, pruebas con datos sintéticos conocidos, lanzador CMD, carga automática de `doc/pre-dataset`, filtros y exportación reproducible. No modificar capturas ni seleccionar una ventana óptima sin validación del clasificador.
 
 ## Cálculo
 
@@ -21,7 +21,7 @@ Decisión de implementación: aplicación local Python/Tkinter con Matplotlib, c
 - `code/herramientas/analizar_ventanas/analizar_ventanas.py`: interfaz con distribución, simulación y revisión de tramos con señales.
 - `code/herramientas/analizar_ventanas/test_modelo.py`: casos de duración, huecos, límites de archivo, pureza, empates, alineación y conservación de CSV.
 - `abrir_analizador_ventanas.cmd`, `requirements.txt` y `README.md` en la carpeta de la herramienta.
-- Resultados exportados a `doc/dataset/analisis_ventanas/`, con hashes y configuración; sin copiar datos personales adicionales.
+- Resultados exportados a `doc/pre-dataset/analisis_ventanas/`, con hashes y configuración; sin copiar datos personales adicionales.
 
 ## Pasos verificables
 

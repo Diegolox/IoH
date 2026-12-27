@@ -1,7 +1,7 @@
 # Analizador de ventanas IoH
 
 Abre **`abrir_analizador_ventanas.cmd`** con doble clic. Carga automáticamente
-los CSV reetiquetados de `doc/dataset/`. Requiere Python 3 con Tkinter, NumPy y
+los CSV reetiquetados de `doc/pre-dataset/`. Requiere Python 3 con Tkinter, NumPy y
 Matplotlib y SciPy.
 
 ```powershell
@@ -97,7 +97,7 @@ La pestaña **Cómo decidir** explica el procedimiento dentro de la aplicación.
 Desde la raíz del repositorio:
 
 ```powershell
-python code/herramientas/analizar_ventanas/analizar_ventanas.py --exportar doc/dataset/analisis_ventanas --ventana 2 --solapamiento 0.5 --umbral 0.8
+python code/herramientas/analizar_ventanas/analizar_ventanas.py --exportar doc/pre-dataset/analisis_ventanas --ventana 2 --solapamiento 0.5 --umbral 0.8
 python -B -m unittest discover -s code/herramientas/analizar_ventanas -v
 ```
 
