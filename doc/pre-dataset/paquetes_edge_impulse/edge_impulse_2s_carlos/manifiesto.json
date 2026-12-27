@@ -1,0 +1,78 @@
+{
+  "player": "CARLOS",
+  "window_ms": 2000,
+  "hz": 100,
+  "samples_per_window": 200,
+  "test_fraction": 0.25,
+  "inputs": {
+    "CARLOS_01_20261207_134900_154386_4ea54ef6.csv": "87b58f9f7d187db93b687b1790d1e56af55a0bd58f93e71e2a6194d9434dc338",
+    "CARLOS_02_20261207_135323_798566_640f0c9d.csv": "334cf9e40e1d57a60e2d80977bfcc8d70db84cc86676f3310290f51ea3f395ad",
+    "CARLOS_03_20261207_135857_668827_c85b65a9.csv": "139723c5eebca17ae7e926ca4b0d085a4824bf49ea305efb56ca5fb2e7cfc375",
+    "CARLOS_04_20261207_140322_602097_b702cc6d.csv": "de75036425ad51bbab0e37b22e82d3a2c5a466dc1603a2c06e268713e3e95e59"
+  },
+  "excluded_captures": [],
+  "counts": [
+    {
+      "category": "testing",
+      "label": "manejo",
+      "windows": 4,
+      "events": 2
+    },
+    {
+      "category": "testing",
+      "label": "pase",
+      "windows": 5,
+      "events": 5
+    },
+    {
+      "category": "testing",
+      "label": "recepcion",
+      "windows": 11,
+      "events": 11
+    },
+    {
+      "category": "testing",
+      "label": "reposo",
+      "windows": 6,
+      "events": 5
+    },
+    {
+      "category": "testing",
+      "label": "tiro",
+      "windows": 7,
+      "events": 7
+    },
+    {
+      "category": "training",
+      "label": "manejo",
+      "windows": 71,
+      "events": 2
+    },
+    {
+      "category": "training",
+      "label": "pase",
+      "windows": 32,
+      "events": 12
+    },
+    {
+      "category": "training",
+      "label": "recepcion",
+      "windows": 86,
+      "events": 32
+    },
+    {
+      "category": "training",
+      "label": "reposo",
+      "windows": 117,
+      "events": 5
+    },
+    {
+      "category": "training",
+      "label": "tiro",
+      "windows": 56,
+      "events": 20
+    }
+  ],
+  "issues": [],
+  "package_sha256": "955d9d9d9f201eb79c0612526274c091f4e3582b5d1c206cf6128f7f78381c1a"
+}

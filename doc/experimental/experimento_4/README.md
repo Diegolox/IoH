@@ -14,6 +14,7 @@ reetiquetado y de las gráficas y análisis generados a partir de él.
 | [Análisis de ventanas](graficas/analisis_ventanas/LEEME.txt) | Simulación de ventanas, tablas, configuración y figuras exportadas por el analizador. |
 | [Figuras agrupadas del analizador](graficas/analisis_ventanas/movimientos_por_jugador/README.md) | Exportación de movimientos, espectros y duraciones de la aplicación. |
 | [CARLOS](CARLOS/) · [CESAR](CESAR/) · [LUISMI](LUISMI/) | Capturas y notas de campo del experimento. |
+| [Features por jugador](features/README.md) | Features espectrales de César, Carlos y Luismi, por separado y superpuestas (27/12/2026). |
 
 Las gráficas se guardan en sus formatos disponibles PNG y SVG, junto con las
 tablas y la documentación de su análisis. La copia contiene 64 archivos de

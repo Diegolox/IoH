@@ -1,0 +1,81 @@
+{
+  "player": "CESAR",
+  "window_ms": 2000,
+  "hz": 100,
+  "samples_per_window": 200,
+  "test_fraction": 0.25,
+  "inputs": {
+    "CESAR_01_20261207_114111_258292_735d20db.csv": "0bbf1f7433baefada0ad6d63d484035b6f9b182bad23a7f787bfe03be29dde7f",
+    "CESAR_02_20261207_133048_407309_2a41b05e.csv": "5475a52389ca850258783d2b8a23b3bf49dea6435880b85515bef7d723a0e47b",
+    "CESAR_03_20261207_133304_438459_6b09fd0b.csv": "f13a63b8967d1cd0714dc7e55c37aa649f61238248307f717807f9dff1932804",
+    "CESAR_04_20261207_133543_850646_a5431fdf.csv": "84397cda743b6f770f15e0dbeaa6e89b4999a968f28c7e81eb94f336d06e746d",
+    "CESAR_05_20261207_134014_293711_01ab7606.csv": "b469428b0c69d43b79583cf207a1bd74318d6417a30eec25515aab9b6fd7c533",
+    "CESAR_06_20261207_140838_194060_6d6ed2cb.csv": "39cc2c7a0a7bbab32843bacd98992318c43e36505ceea9e45d0da054247eb99e",
+    "CESAR_07_20261207_141118_440044_aa1f14ce.csv": "ccae4b647420d87ba76185f1ac25bed255b1ee75bc2cb8401bb869343371fe0b"
+  },
+  "excluded_captures": [],
+  "counts": [
+    {
+      "category": "testing",
+      "label": "manejo",
+      "windows": 8,
+      "events": 4
+    },
+    {
+      "category": "testing",
+      "label": "pase",
+      "windows": 11,
+      "events": 11
+    },
+    {
+      "category": "testing",
+      "label": "recepcion",
+      "windows": 16,
+      "events": 16
+    },
+    {
+      "category": "testing",
+      "label": "reposo",
+      "windows": 2,
+      "events": 2
+    },
+    {
+      "category": "testing",
+      "label": "tiro",
+      "windows": 9,
+      "events": 9
+    },
+    {
+      "category": "training",
+      "label": "manejo",
+      "windows": 135,
+      "events": 4
+    },
+    {
+      "category": "training",
+      "label": "pase",
+      "windows": 87,
+      "events": 29
+    },
+    {
+      "category": "training",
+      "label": "recepcion",
+      "windows": 128,
+      "events": 45
+    },
+    {
+      "category": "training",
+      "label": "reposo",
+      "windows": 63,
+      "events": 5
+    },
+    {
+      "category": "training",
+      "label": "tiro",
+      "windows": 61,
+      "events": 21
+    }
+  ],
+  "issues": [],
+  "package_sha256": "c59ac6da201b75caaa38ca30796cabd953284a1c1afb28b2dcc748e833147727"
+}

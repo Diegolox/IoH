@@ -10,7 +10,8 @@ con el sensor suelto. Las capturas y los análisis estaban antes en `doc/dataset
   - `dataset_fusionado_15_muestras.zip`: un CSV con todos los registros, jugador, muestra y etiqueta.
   - `edge_impulse_2s_15_muestras.zip`: ventanas de 2 s a 100 Hz, 1.050 de entrenamiento (Carlos y Luismi) y 170 de prueba (César).
   - `indice_ventanas.csv` y `manifiesto.json`: procedencia y hashes.
+- [paquetes_edge_impulse/](paquetes_edge_impulse/README.md): ZIP, índices y manifiestos de los datasets que se suben a Edge Impulse.
 
 No guardar otros CSV directamente en esta carpeta: el analizador de ventanas carga todos los que encuentra en ella.
 
-El dataset a usar está en `../dataset/edge_impulse_2s/`.
+Los datasets a usar están en [doc/dataset/dataset-experimento 4](<../dataset/dataset-experimento 4/>).

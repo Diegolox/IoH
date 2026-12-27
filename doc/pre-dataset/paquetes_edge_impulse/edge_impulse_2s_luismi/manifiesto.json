@@ -1,0 +1,79 @@
+{
+  "player": "LUISMI",
+  "window_ms": 2000,
+  "hz": 100,
+  "samples_per_window": 200,
+  "test_fraction": 0.25,
+  "inputs": {
+    "LUISMI_01_20261207_131113_512555_962de0bd.csv": "55cdf05b229abf6b02c3e9c1a61f9ba297627a7e888de8fb3ba5b90776c2af18",
+    "LUISMI_02_20261207_131755_096163_2e16ca28.csv": "348b5746aed67f2691facbb6e5a4c3f03d86a58addaab648e2b94381b9c25a5f",
+    "LUISMI_04_20261207_141721_876465_d9a07b67.csv": "882006a2fcb2b3b2fabeb14e02d0db5c6004fe2fd3cee995caea889aa221b432"
+  },
+  "excluded_captures": [
+    "LUISMI_03"
+  ],
+  "counts": [
+    {
+      "category": "testing",
+      "label": "manejo",
+      "windows": 4,
+      "events": 2
+    },
+    {
+      "category": "testing",
+      "label": "pase",
+      "windows": 3,
+      "events": 3
+    },
+    {
+      "category": "testing",
+      "label": "recepcion",
+      "windows": 5,
+      "events": 5
+    },
+    {
+      "category": "testing",
+      "label": "reposo",
+      "windows": 3,
+      "events": 3
+    },
+    {
+      "category": "testing",
+      "label": "tiro",
+      "windows": 11,
+      "events": 11
+    },
+    {
+      "category": "training",
+      "label": "manejo",
+      "windows": 102,
+      "events": 3
+    },
+    {
+      "category": "training",
+      "label": "pase",
+      "windows": 21,
+      "events": 7
+    },
+    {
+      "category": "training",
+      "label": "recepcion",
+      "windows": 32,
+      "events": 11
+    },
+    {
+      "category": "training",
+      "label": "reposo",
+      "windows": 64,
+      "events": 3
+    },
+    {
+      "category": "training",
+      "label": "tiro",
+      "windows": 95,
+      "events": 32
+    }
+  ],
+  "issues": [],
+  "package_sha256": "dd031826b6ff895e76410cec2e17026b85d857820beb13e4075081d4b1421b93"
+}

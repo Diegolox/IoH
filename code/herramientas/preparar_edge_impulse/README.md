@@ -10,6 +10,9 @@ python -B code/herramientas/preparar_edge_impulse/preparar_edge_impulse.py --ent
 
 La salida debe ser nueva para conservar exportaciones anteriores. Los nombres de entrada deben identificar jugador y toma (`CARLOS_01_…csv`); el experimento es explícitamente el 4. Reutiliza el lector y la detección de bloques del analizador. Las variantes de contexto solo se aplican al entrenamiento; prueba se separa por jugador antes de generar recortes. No aplica mayoría de etiqueta, relleno ni normalización. El ZIP contiene únicamente los datos importables y su anotación.
 
+`preparar_por_jugador.py` crea un dataset por jugador, con entrenamiento y prueba del mismo jugador: `--entrada doc/pre-dataset --salida <carpeta nueva> --excluir LUISMI_03`.
+No sobrescribe carpetas existentes; reparto y recuentos en [paquetes_edge_impulse](../../../doc/pre-dataset/paquetes_edge_impulse/README.md).
+
 Parámetros, clases y pasos de importación en el [README del dataset](../../../doc/experimental/experimento_4/edge_impulse_2s/README.md).
 
 ```powershell
