@@ -72,6 +72,8 @@ El conjunto de `doc/pre-dataset/` contiene 15 capturas del 07/12/2026 que Diego 
 | [3d/](3d/) | Base y tapa STL y referencias de montaje. |
 | [Visor 3D del montaje](3d/Visor_IoH_Bauer.html) | HTML autónomo con los STL del proyecto, palo de referencia adaptado y cámara orbital. |
 | [Modelo GLB para web](3d/assets/IoH_Palo_Bauer.glb) | Geometría aprobada del palo y la carcasa con materiales y texturas integrados. Carga verificada en Chromium sin los materiales procedurales del visor. |
+| [Visor v2](3d/Visor_IoH_Bauer_v2.html) y [GLB v2](3d/assets/IoH_Palo_Bauer_v2.glb) | Versión aprobada por Diego el 28-12-2026: pala con curva de unos 10 mm (antes 2,8 mm), cantos suavizados y puntera redondeada. Caña y carcasa sin cambios. Ambos cargan en Chromium; [comparación](3d/assets/Comparacion_curva_pala_v2.png). |
+| [Animación orbital v2](3d/assets/IoH_Palo_Bauer_Orbita_v2.mp4) | Mismo recorrido y formato que la original (14 s, 1080 × 1080, 30 fps, H.264), con la pala v2. Decodificación completa y continuidad del bucle verificadas. |
 | [Animación orbital](3d/assets/IoH_Palo_Bauer_Orbita.mp4) | Bucle de 14 s con una vuelta completa y acercamiento a la carcasa. MP4 H.264 de 1080 × 1080 a 30 fps. Decodificación completa y continuidad del bucle verificadas. |
 
 ## Comandos y entorno existentes

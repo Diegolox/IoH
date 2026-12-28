@@ -22,19 +22,20 @@ La pregunta de investigación es qué configuraciones de sensores con aceleróme
 
 ## Búsqueda y selección documental
 
-La búsqueda documentada combina IEEE Xplore, PubMed y referencias procedentes de Consensus y Elicit. Las cadenas, sus filtros y los motivos de exclusión constan en el [cribado de IA](cribado-de-papers-ia.md). Las decisiones personales posteriores constan en el [cribado de Diego](cribado-de-papers.md).
+La búsqueda documentada combina IEEE Xplore, PubMed y referencias procedentes de Consensus y Elicit. El 28 de diciembre de 2026 se repitieron dos consultas y se amplió la búsqueda. Las cadenas y los motivos de exclusión constan en el [cribado de IA](cribado-de-papers-ia.md), las decisiones personales en el [cribado de Diego](cribado-de-papers.md) y las últimas búsquedas, con todos los recuentos, en [búsquedas y recuentos para PRISMA](busquedas-y-recuentos-prisma.md).
 
 | Fuente o fase | Resultados documentados | Cobertura y pendientes |
 | --- | --- | --- |
-| IEEE Xplore, consulta 1 | 24 resultados, 20 de congresos y 4 de revistas. Se aportaron 3 PDF. | Quedan 21 registros por identificar y cotejar. |
-| IEEE Xplore, consulta 2 | 12 resultados y 12 PDF, con 4 publicaciones ya presentes en el corpus. | Las dos descargas de IEEE suman 12 publicaciones distintas. |
-| PubMed | 36 resultados con Full text en la consulta amplia y 5 en la refinada. | Los 5 tienen PDF local. La consulta refinada emitió avisos de frases. El recuento de la variante corregida está pendiente. |
+| IEEE Xplore, consulta 1 | 24 resultados, 20 de congresos y 4 de revistas. Se aportaron 3 PDF. | Repetida el 28 de diciembre con el mismo total. Los 24 registros están cribados. |
+| IEEE Xplore, consulta 2 | 12 resultados y 12 PDF, con 4 publicaciones ya presentes en el corpus. | Los 12 registros son del 13 de noviembre y están cribados. Entre las dos consultas hay 36 registros y 30 publicaciones distintas. |
+| PubMed | 36 resultados con el filtro Free full text en la consulta amplia de noviembre y 5 en la refinada. El 28 de diciembre, la amplia devolvió 87 sin filtro. | Los 5 de la refinada tienen PDF local y volvieron a aparecer al repetirla. De los 87 solo se revisaron los títulos. |
 | Consensus y Elicit | Lista de Consensus con 20 DOI distintos y PDF previamente archivados desde Elicit. | El total mostrado por las interfaces no está registrado. |
-| Corpus organizado | 37 publicaciones y 36 PDF locales. | El recuento corresponde al corpus recuperado y organizado. |
-| Cribado original de IA | 4 publicaciones incluidas y 33 excluidas. | Decisiones basadas en el PICOS original. |
-| Revisión personal iniciada | 7 publicaciones retenidas provisionalmente y 30 excluidas provisionalmente. | Diego confirmó 3 inclusiones adicionales. Las otras 34 decisiones conservan el criterio de IA y están pendientes de su revisión. |
+| Ampliación del 28 de diciembre | 46 resultados en OpenAlex, además de la consulta amplia de PubMed y búsquedas web. | Se registraron cinco candidatos y Diego los descartó. No se consultó Scopus. |
+| Corpus cribado | 60 publicaciones y 36 PDF locales. | 76 registros menos 16 duplicados. |
+| Cribado original de IA | 4 publicaciones incluidas y 51 excluidas. | Decisiones basadas en el PICOS original. Los cinco candidatos posteriores no forman parte de este recuento. |
+| Selección final | 7 publicaciones incluidas y 53 excluidas: 45 por título y resumen (32 WF, 8 NR-1 y 5 SER) y 8 de las 15 evaluadas a texto completo (7 NR-2 y 1 LR-1). | La etapa y el código de cada exclusión son una propuesta de la IA, pendiente de revisión por Diego. Diego revisó 8 decisiones: 3 inclusiones adicionales y los 5 candidatos descartados. Las otras 52 conservan el criterio de IA y no constan como revisadas por él. |
 
-La ampliación incorpora Léger 2022 por los parámetros de los tiros y Shahar 2020 y 2025 por la clasificación, ubicación y frecuencia de muestreo. La búsqueda conserva pendientes de cobertura y verificación que deben resolverse antes de presentar un flujo PRISMA cerrado o afirmar exhaustividad. Las siete publicaciones pueden compartir líneas de investigación o datos. Su número expresa publicaciones retenidas y la independencia de sus cohortes requiere comprobación.
+La revisión personal incorpora Léger 2022 por los parámetros de los tiros y Shahar 2020 y 2025 por la clasificación, ubicación y frecuencia de muestreo. Diego cerró el corpus en siete publicaciones por falta de bibliografía. La guía del profesor pide al menos diez en la tabla comparativa, por lo que queda pendiente consultárselo. La búsqueda no puede considerarse exhaustiva. Las siete publicaciones pueden compartir líneas de investigación o datos. Su número expresa publicaciones retenidas y la independencia de sus cohortes requiere comprobación.
 
 ## Evidencia seleccionada
 
@@ -117,7 +118,7 @@ La prioridad del proyecto requiere observar simultáneamente precisión por gest
 | Muestras y generalización | Hay montajes con pocos jugadores y protocolos controlados. La independencia de cohortes entre publicaciones necesita cotejo. |
 | Transparencia del método | Algunos detalles de particiones, resolución, tiempos y procesamiento propietario siguen pendientes. |
 | Extracción asistida | NotebookLM mezcló resultados de K-NN y MLP en P3, cifras de ubicaciones en P6 y paginaciones ajenas a los PDF locales. Las correcciones constan en la matriz. |
-| Cobertura de la revisión | Quedan registros de IEEE Xplore por identificar y decisiones personales de cribado por completar. El uso de Full text en PubMed puede condicionar qué documentos se recuperan. |
+| Cobertura de la revisión | El corpus se cierra con siete publicaciones, no con las diez que pide la guía. No se consultó Scopus, en las consultas ampliadas se revisaron sobre todo los títulos y 52 decisiones de cribado no constan como revisadas por Diego. |
 
 ## Conclusiones
 
@@ -133,7 +134,7 @@ La prioridad del proyecto requiere observar simultáneamente precisión por gest
 
 6. **El muestreo y la ablación de sensores deben compararse dentro del mismo experimento.** El intervalo de 100 a 240 Hz sirve como referencia bibliográfica. La elección final requiere medir el efecto de frecuencia, resolución, ubicación y señales disponibles sobre los datos propios, incluido su coste de procesamiento.
 
-Estas conclusiones orientan el diseño experimental y conservan el alcance de la evidencia recuperada. La revisión completa de las fuentes y el cierre del cribado permitirán consolidar la versión académica del estado del arte.
+Estas conclusiones orientan el diseño experimental y conservan el alcance de la evidencia recuperada. La revisión completa de las fuentes y de las decisiones de cribado permitirá consolidar la versión académica del estado del arte.
 
 ## Referencias
 
@@ -156,5 +157,6 @@ Estas conclusiones orientan el diseño experimental y conservan el alcance de la
 - [Marco PICOS y pregunta de investigación](README.md).
 - [Cribado personal y motivos de selección](cribado-de-papers.md).
 - [Cribado de IA y cadenas de búsqueda](cribado-de-papers-ia.md).
+- [Búsquedas del 28 de diciembre y recuentos para PRISMA](busquedas-y-recuentos-prisma.md).
 - [Extracción completa, resultados y comprobaciones](entregable-paso-3.md).
 - [Matriz de evidencia con niveles de verificación](matriz-de-evidencia-hockey-inercial.xlsx).
