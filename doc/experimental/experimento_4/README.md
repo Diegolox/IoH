@@ -15,6 +15,7 @@ reetiquetado y de las gráficas y análisis generados a partir de él.
 | [Figuras agrupadas del analizador](graficas/analisis_ventanas/movimientos_por_jugador/README.md) | Exportación de movimientos, espectros y duraciones de la aplicación. |
 | [CARLOS](CARLOS/) · [CESAR](CESAR/) · [LUISMI](LUISMI/) | Capturas y notas de campo del experimento. |
 | [Features por jugador](features/README.md) | Features espectrales de César, Carlos y Luismi, por separado y superpuestas (27/12/2026). |
+| [Resultados de Edge Impulse](resultados_edge_impulse.md) | Acierto en test de `todos` y `mezclado`, matrices de confusión, conclusiones y límites (28/12/2026). |
 | [Normalización de los datasets](normalizacion.md) | Método, valores usados, comprobaciones y límites (27/12/2026). |
 
 Las gráficas se guardan en sus formatos disponibles PNG y SVG, junto con las
