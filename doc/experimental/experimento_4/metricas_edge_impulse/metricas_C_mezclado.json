@@ -1,0 +1,1381 @@
+{
+  "version": 6,
+  "validation": {
+    "int8": {
+      "confusion_matrix": [
+        [
+          21,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          22,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          37,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          31
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 1,
+          "recall": 1,
+          "f1-score": 1,
+          "support": 21
+        },
+        "1": {
+          "precision": 1,
+          "recall": 1,
+          "f1-score": 1,
+          "support": 22
+        },
+        "2": {
+          "precision": 0.9696969696969697,
+          "recall": 1,
+          "f1-score": 0.9846153846153847,
+          "support": 32
+        },
+        "3": {
+          "precision": 1,
+          "recall": 0.9736842105263158,
+          "f1-score": 0.9866666666666667,
+          "support": 38
+        },
+        "4": {
+          "precision": 1,
+          "recall": 1,
+          "f1-score": 1,
+          "support": 31
+        },
+        "accuracy": 0.9930555555555556,
+        "macro avg": {
+          "precision": 0.9939393939393939,
+          "recall": 0.9947368421052631,
+          "f1-score": 0.9942564102564102,
+          "support": 144
+        },
+        "weighted avg": {
+          "precision": 0.9932659932659933,
+          "recall": 0.9930555555555556,
+          "f1-score": 0.9930626780626781,
+          "support": 144
+        }
+      },
+      "roc_auc": 0.9998387404241736,
+      "loss": 0.137610978347933,
+      "support": 144,
+      "weighted_average": {
+        "precision": 0.9932659932659933,
+        "recall": 0.9930555555555556,
+        "f1-score": 0.9930626780626781
+      },
+      "subgroup_metrics": {
+        "facetted": null,
+        "per_key": {
+          "class_name": {
+            "per_group": {
+              "manejo": {
+                "confusion_matrix": [
+                  [
+                    21,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "classification_report": {
+                  "0": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 21
+                  },
+                  "accuracy": 1,
+                  "macro avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 21
+                  },
+                  "weighted avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 21
+                  }
+                },
+                "roc_auc": null,
+                "loss": 0.11939440192645073,
+                "support": 21,
+                "weighted_average": {
+                  "precision": 1,
+                  "recall": 1,
+                  "f1-score": 1
+                }
+              },
+              "pase": {
+                "confusion_matrix": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    22,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "classification_report": {
+                  "1": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 22
+                  },
+                  "accuracy": 1,
+                  "macro avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 22
+                  },
+                  "weighted avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 22
+                  }
+                },
+                "roc_auc": null,
+                "loss": 0.17562843131729425,
+                "support": 22,
+                "weighted_average": {
+                  "precision": 1,
+                  "recall": 1,
+                  "f1-score": 1
+                }
+              },
+              "recepcion": {
+                "confusion_matrix": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    32,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "classification_report": {
+                  "2": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 32
+                  },
+                  "accuracy": 1,
+                  "macro avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 32
+                  },
+                  "weighted avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 32
+                  }
+                },
+                "roc_auc": null,
+                "loss": 0.18507815194564103,
+                "support": 32,
+                "weighted_average": {
+                  "precision": 1,
+                  "recall": 1,
+                  "f1-score": 1
+                }
+              },
+              "reposo": {
+                "confusion_matrix": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1,
+                    37,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "classification_report": {
+                  "2": {
+                    "precision": 0,
+                    "recall": 0,
+                    "f1-score": 0,
+                    "support": 0
+                  },
+                  "3": {
+                    "precision": 1,
+                    "recall": 0.9736842105263158,
+                    "f1-score": 0.9866666666666667,
+                    "support": 38
+                  },
+                  "accuracy": 0.9736842105263158,
+                  "macro avg": {
+                    "precision": 0.5,
+                    "recall": 0.4868421052631579,
+                    "f1-score": 0.49333333333333335,
+                    "support": 38
+                  },
+                  "weighted avg": {
+                    "precision": 1,
+                    "recall": 0.9736842105263158,
+                    "f1-score": 0.9866666666666667,
+                    "support": 38
+                  }
+                },
+                "roc_auc": null,
+                "loss": 0.0981407773918597,
+                "support": 38,
+                "weighted_average": {
+                  "precision": 1,
+                  "recall": 0.9736842105263158,
+                  "f1-score": 0.9866666666666667
+                }
+              },
+              "tiro": {
+                "confusion_matrix": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    31
+                  ]
+                ],
+                "classification_report": {
+                  "4": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 31
+                  },
+                  "accuracy": 1,
+                  "macro avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 31
+                  },
+                  "weighted avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 31
+                  }
+                },
+                "roc_auc": null,
+                "loss": 0.12235556611339445,
+                "support": 31,
+                "weighted_average": {
+                  "precision": 1,
+                  "recall": 1,
+                  "f1-score": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "class_names": [
+        "manejo",
+        "pase",
+        "recepcion",
+        "reposo",
+        "tiro"
+      ]
+    },
+    "float32": {
+      "confusion_matrix": [
+        [
+          21,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          22,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          37,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          31
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 1,
+          "recall": 1,
+          "f1-score": 1,
+          "support": 21
+        },
+        "1": {
+          "precision": 1,
+          "recall": 1,
+          "f1-score": 1,
+          "support": 22
+        },
+        "2": {
+          "precision": 0.9696969696969697,
+          "recall": 1,
+          "f1-score": 0.9846153846153847,
+          "support": 32
+        },
+        "3": {
+          "precision": 1,
+          "recall": 0.9736842105263158,
+          "f1-score": 0.9866666666666667,
+          "support": 38
+        },
+        "4": {
+          "precision": 1,
+          "recall": 1,
+          "f1-score": 1,
+          "support": 31
+        },
+        "accuracy": 0.9930555555555556,
+        "macro avg": {
+          "precision": 0.9939393939393939,
+          "recall": 0.9947368421052631,
+          "f1-score": 0.9942564102564102,
+          "support": 144
+        },
+        "weighted avg": {
+          "precision": 0.9932659932659933,
+          "recall": 0.9930555555555556,
+          "f1-score": 0.9930626780626781,
+          "support": 144
+        }
+      },
+      "roc_auc": 0.9998387404241736,
+      "loss": 0.13799063462855207,
+      "support": 144,
+      "weighted_average": {
+        "precision": 0.9932659932659933,
+        "recall": 0.9930555555555556,
+        "f1-score": 0.9930626780626781
+      },
+      "subgroup_metrics": {
+        "facetted": null,
+        "per_key": {
+          "class_name": {
+            "per_group": {
+              "manejo": {
+                "confusion_matrix": [
+                  [
+                    21,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "classification_report": {
+                  "0": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 21
+                  },
+                  "accuracy": 1,
+                  "macro avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 21
+                  },
+                  "weighted avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 21
+                  }
+                },
+                "roc_auc": null,
+                "loss": 0.11802432170006683,
+                "support": 21,
+                "weighted_average": {
+                  "precision": 1,
+                  "recall": 1,
+                  "f1-score": 1
+                }
+              },
+              "pase": {
+                "confusion_matrix": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    22,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "classification_report": {
+                  "1": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 22
+                  },
+                  "accuracy": 1,
+                  "macro avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 22
+                  },
+                  "weighted avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 22
+                  }
+                },
+                "roc_auc": null,
+                "loss": 0.17189475085278222,
+                "support": 22,
+                "weighted_average": {
+                  "precision": 1,
+                  "recall": 1,
+                  "f1-score": 1
+                }
+              },
+              "recepcion": {
+                "confusion_matrix": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    32,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "classification_report": {
+                  "2": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 32
+                  },
+                  "accuracy": 1,
+                  "macro avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 32
+                  },
+                  "weighted avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 32
+                  }
+                },
+                "roc_auc": null,
+                "loss": 0.19032733310280475,
+                "support": 32,
+                "weighted_average": {
+                  "precision": 1,
+                  "recall": 1,
+                  "f1-score": 1
+                }
+              },
+              "reposo": {
+                "confusion_matrix": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1,
+                    37,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "classification_report": {
+                  "2": {
+                    "precision": 0,
+                    "recall": 0,
+                    "f1-score": 0,
+                    "support": 0
+                  },
+                  "3": {
+                    "precision": 1,
+                    "recall": 0.9736842105263158,
+                    "f1-score": 0.9866666666666667,
+                    "support": 38
+                  },
+                  "accuracy": 0.9736842105263158,
+                  "macro avg": {
+                    "precision": 0.5,
+                    "recall": 0.4868421052631579,
+                    "f1-score": 0.49333333333333335,
+                    "support": 38
+                  },
+                  "weighted avg": {
+                    "precision": 1,
+                    "recall": 0.9736842105263158,
+                    "f1-score": 0.9866666666666667,
+                    "support": 38
+                  }
+                },
+                "roc_auc": null,
+                "loss": 0.09768378990267647,
+                "support": 38,
+                "weighted_average": {
+                  "precision": 1,
+                  "recall": 0.9736842105263158,
+                  "f1-score": 0.9866666666666667
+                }
+              },
+              "tiro": {
+                "confusion_matrix": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    31
+                  ]
+                ],
+                "classification_report": {
+                  "4": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 31
+                  },
+                  "accuracy": 1,
+                  "macro avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 31
+                  },
+                  "weighted avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 31
+                  }
+                },
+                "roc_auc": null,
+                "loss": 0.12283862698249767,
+                "support": 31,
+                "weighted_average": {
+                  "precision": 1,
+                  "recall": 1,
+                  "f1-score": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "class_names": [
+        "manejo",
+        "pase",
+        "recepcion",
+        "reposo",
+        "tiro"
+      ]
+    }
+  },
+  "test": {
+    "float32": {
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          19,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          28,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          26
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 1,
+          "recall": 1,
+          "f1-score": 1,
+          "support": 16
+        },
+        "1": {
+          "precision": 0.8260869565217391,
+          "recall": 1,
+          "f1-score": 0.9047619047619048,
+          "support": 19
+        },
+        "2": {
+          "precision": 1,
+          "recall": 0.875,
+          "f1-score": 0.9333333333333333,
+          "support": 32
+        },
+        "3": {
+          "precision": 0.9166666666666666,
+          "recall": 1,
+          "f1-score": 0.9565217391304348,
+          "support": 11
+        },
+        "4": {
+          "precision": 1,
+          "recall": 0.9629629629629629,
+          "f1-score": 0.9811320754716981,
+          "support": 27
+        },
+        "accuracy": 0.9523809523809523,
+        "macro avg": {
+          "precision": 0.9485507246376812,
+          "recall": 0.9675925925925926,
+          "f1-score": 0.955149810539474,
+          "support": 105
+        },
+        "weighted avg": {
+          "precision": 0.959799861973775,
+          "recall": 0.9523809523809523,
+          "f1-score": 0.9530423621458428,
+          "support": 105
+        }
+      },
+      "roc_auc": 1,
+      "loss": 0.18084521786506444,
+      "support": 105,
+      "weighted_average": {
+        "precision": 0.959799861973775,
+        "recall": 0.9523809523809523,
+        "f1-score": 0.9530423621458428
+      },
+      "subgroup_metrics": {
+        "facetted": null,
+        "per_key": {
+          "class_name": {
+            "per_group": {
+              "manejo": {
+                "confusion_matrix": [
+                  [
+                    16,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "classification_report": {
+                  "0": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 16
+                  },
+                  "accuracy": 1,
+                  "macro avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 16
+                  },
+                  "weighted avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 16
+                  }
+                },
+                "roc_auc": null,
+                "loss": 0.191950712976402,
+                "support": 16,
+                "weighted_average": {
+                  "precision": 1,
+                  "recall": 1,
+                  "f1-score": 1
+                }
+              },
+              "pase": {
+                "confusion_matrix": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    19,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "classification_report": {
+                  "1": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 19
+                  },
+                  "accuracy": 1,
+                  "macro avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 19
+                  },
+                  "weighted avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 19
+                  }
+                },
+                "roc_auc": null,
+                "loss": 0.2221079909602412,
+                "support": 19,
+                "weighted_average": {
+                  "precision": 1,
+                  "recall": 1,
+                  "f1-score": 1
+                }
+              },
+              "recepcion": {
+                "confusion_matrix": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    3,
+                    28,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "classification_report": {
+                  "1": {
+                    "precision": 0,
+                    "recall": 0,
+                    "f1-score": 0,
+                    "support": 0
+                  },
+                  "2": {
+                    "precision": 1,
+                    "recall": 0.875,
+                    "f1-score": 0.9333333333333333,
+                    "support": 32
+                  },
+                  "3": {
+                    "precision": 0,
+                    "recall": 0,
+                    "f1-score": 0,
+                    "support": 0
+                  },
+                  "accuracy": 0.875,
+                  "macro avg": {
+                    "precision": 0.3333333333333333,
+                    "recall": 0.2916666666666667,
+                    "f1-score": 0.3111111111111111,
+                    "support": 32
+                  },
+                  "weighted avg": {
+                    "precision": 1,
+                    "recall": 0.875,
+                    "f1-score": 0.9333333333333333,
+                    "support": 32
+                  }
+                },
+                "roc_auc": null,
+                "loss": 0.25831094037354163,
+                "support": 32,
+                "weighted_average": {
+                  "precision": 1,
+                  "recall": 0.875,
+                  "f1-score": 0.9333333333333333
+                }
+              },
+              "reposo": {
+                "confusion_matrix": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    11,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "classification_report": {
+                  "3": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 11
+                  },
+                  "accuracy": 1,
+                  "macro avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 11
+                  },
+                  "weighted avg": {
+                    "precision": 1,
+                    "recall": 1,
+                    "f1-score": 1,
+                    "support": 11
+                  }
+                },
+                "roc_auc": null,
+                "loss": 0.0012548309584960355,
+                "support": 11,
+                "weighted_average": {
+                  "precision": 1,
+                  "recall": 1,
+                  "f1-score": 1
+                }
+              },
+              "tiro": {
+                "confusion_matrix": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    26
+                  ]
+                ],
+                "classification_report": {
+                  "1": {
+                    "precision": 0,
+                    "recall": 0,
+                    "f1-score": 0,
+                    "support": 0
+                  },
+                  "4": {
+                    "precision": 1,
+                    "recall": 0.9629629629629629,
+                    "f1-score": 0.9811320754716981,
+                    "support": 27
+                  },
+                  "accuracy": 0.9629629629629629,
+                  "macro avg": {
+                    "precision": 0.5,
+                    "recall": 0.48148148148148145,
+                    "f1-score": 0.49056603773584906,
+                    "support": 27
+                  },
+                  "weighted avg": {
+                    "precision": 1,
+                    "recall": 0.9629629629629629,
+                    "f1-score": 0.9811320754716981,
+                    "support": 27
+                  }
+                },
+                "roc_auc": null,
+                "loss": 0.12658264472103553,
+                "support": 27,
+                "weighted_average": {
+                  "precision": 1,
+                  "recall": 0.9629629629629629,
+                  "f1-score": 0.9811320754716981
+                }
+              }
+            }
+          }
+        }
+      },
+      "class_names": [
+        "manejo",
+        "pase",
+        "recepcion",
+        "reposo",
+        "tiro"
+      ]
+    }
+  }
+}
