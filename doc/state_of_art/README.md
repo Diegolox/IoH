@@ -24,12 +24,12 @@ Esta carpeta reúne la revisión bibliográfica del proyecto: qué se buscó, qu
 | [cribado-de-papers.md](cribado-de-papers.md) | **Decisiones de Diego** sobre cada artículo. Las que aún no ha revisado conservan la propuesta de la IA y están marcadas como pendientes. | 2 | Vigente |
 | [cribado-de-papers.csv](cribado-de-papers.csv) | Las mismas decisiones en tabla, con autores, DOI y origen. | 2 | Vigente |
 | [cribado-de-papers-ia.md](cribado-de-papers-ia.md) | **Propuesta de la IA**, criterio a criterio, con las cadenas de búsqueda y los resultados de cada base de datos. | 2 | Apoyo |
-| [busquedas-y-recuentos-prisma.md](busquedas-y-recuentos-prisma.md) | Búsquedas del 28 de diciembre, recuentos para el diagrama PRISMA y motivo por el que la selección se cierra en siete publicaciones. La etapa y el código de cada exclusión son una propuesta de la IA, pendiente de revisión por Diego. | 2 | Vigente |
+| [busquedas-y-recuentos-prisma.md](busquedas-y-recuentos-prisma.md) | Búsquedas del 28 de diciembre, recuentos para el diagrama PRISMA y motivo por el que la selección se cierra en nueve publicaciones. Tres de ellas, Shahar 2024 y los dos trabajos de 2025, comparten datos de los mismos jugadores. La etapa y el código de cada exclusión son una propuesta de la IA, pendiente de revisión por Diego. | 2 | Vigente |
 | [matriz-de-evidencia-hockey-inercial.xlsx](matriz-de-evidencia-hockey-inercial.xlsx) | Datos extraídos de los artículos. La hoja «Calidad y sesgo» es el **entregable 4**. | 3 y 4 | Vigente |
-| [entregable-paso-3.md](entregable-paso-3.md) | Informe de extracción. Repite en texto casi todo el Excel, salvo la hoja «Calidad y sesgo». | 3 | Apoyo |
+| [entregable-paso-3.md](entregable-paso-3.md) | Informe de extracción. Repite en texto casi todo el Excel, salvo la hoja «Calidad y sesgo» y los dos últimos estudios añadidos, P8 y P9. | 3 | Apoyo |
 | [estado-del-arte.md](estado-del-arte.md) | Síntesis, gráficas, conclusiones y referencias. | Sin número | Vigente |
-| [comparacion-ubicacion-sensores.md](comparacion-ubicacion-sensores.md) | Qué dicen los artículos sobre dónde colocar los sensores. | Sin número | Apoyo |
-| [comparacion-resolucion-datos.md](comparacion-resolucion-datos.md) | Qué dicen sobre frecuencia de muestreo, bits y decimales. | Sin número | Apoyo |
+| [comparacion-ubicacion-sensores.md](comparacion-ubicacion-sensores.md) | Qué dicen los siete primeros artículos (P1 a P7) sobre dónde colocar los sensores. | Sin número | Apoyo |
+| [comparacion-resolucion-datos.md](comparacion-resolucion-datos.md) | Qué dicen esos mismos siete sobre frecuencia de muestreo, bits y decimales. | Sin número | Apoyo |
 | [borrador-articulo-ieee.md](borrador-articulo-ieee.md) | Borrador antiguo del artículo. Ahora se escribe en [plantilla-paper-ioh.docx](../paper/plantilla-paper-ioh.docx). | 5 | Histórico |
 | [papers/](papers/) | PDF de los artículos, separados en `utiles` y `descartados`, y el CSV exportado de PubMed. | 2 | Apoyo |
 | [figuras/](figuras/) | Imágenes que usan los documentos de esta carpeta. | Sin número | Apoyo |

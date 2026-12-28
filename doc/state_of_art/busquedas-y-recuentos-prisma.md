@@ -1,10 +1,10 @@
 # Búsquedas del 28 de diciembre y recuentos para PRISMA
 
-28 de diciembre de 2026. Búsquedas y recuentos hechos por IA. Diego cerró la selección sin los cinco candidatos nuevos e incorporó Shahar 2025, *Ensemble Fusion*. Queda en ocho publicaciones.
+28 de diciembre de 2026. Búsquedas y recuentos hechos por IA. Diego cerró la selección sin los cinco candidatos nuevos e incorporó Shahar 2025, *Ensemble Fusion*. Shahar 2024 se incluyó a partir de su commit c958944, pendiente de su confirmación. Quedan nueve publicaciones.
 
-## Por qué ocho estudios y no diez
+## Por qué nueve estudios y no diez
 
-> El 28 de diciembre de 2026 se repitieron la primera consulta de IEEE Xplore y la consulta refinada de PubMed y se amplió la búsqueda con una consulta más general en PubMed, OpenAlex y búsquedas web. Ninguno de los registros examinados aportó un estudio nuevo de hockey sobre hielo o en línea que detectara los gestos objetivo con acelerometría, y los cinco candidatos más próximos se descartaron por tratar otra población o no detectar esos gestos. Al revisar las exclusiones previas se incorporó por interés metodológico un trabajo de hockey sobre hierba que clasifica pase, recepción y regate y separa a los jugadores en la validación. La selección quedó así en ocho publicaciones en lugar de las diez recomendadas. Dos de ellas comparten datos, de modo que aportan como máximo siete muestras independientes. La búsqueda no puede considerarse exhaustiva, ya que no se consultó Scopus y en las consultas ampliadas solo se revisaron los títulos.
+> El 28 de diciembre de 2026 se repitieron la primera consulta de IEEE Xplore y la consulta refinada de PubMed y se amplió la búsqueda con una consulta más general en PubMed, OpenAlex y búsquedas web. Ninguno de los registros examinados aportó un estudio nuevo de hockey sobre hielo o en línea que detectara los gestos objetivo con acelerometría, y los cinco candidatos más próximos se descartaron por tratar otra población o no detectar esos gestos. Al revisar las exclusiones previas se incorporaron por interés metodológico dos trabajos de hockey sobre hierba que clasifican pase, recepción y regate. La selección quedó así en nueve publicaciones en lugar de las diez recomendadas. Tres de ellas comparten datos, de modo que aportan como máximo siete muestras independientes. La búsqueda no puede considerarse exhaustiva, ya que no se consultó Scopus y en las consultas ampliadas solo se revisaron los títulos.
 
 ## Búsquedas
 
@@ -31,26 +31,26 @@ La consulta 2 de IEEE Xplore no se repitió. Sus 12 resultados son del 13 de nov
 | Publicaciones cribadas | 60 | |
 | Excluidas por título y resumen | 45 | 32 WF, 8 NR-1 y 5 SER |
 | Evaluadas a texto completo | 15 | |
-| Excluidas a texto completo | 7 | 6 NR-2 y 1 LR-1 |
-| **Incluidas** | **8** | 4 cumplen el PICOS y 4 entraron por interés parcial o metodológico |
+| Excluidas a texto completo | 6 | 5 NR-2 y 1 LR-1 |
+| **Incluidas** | **9** | 4 cumplen el PICOS y 5 entraron por interés parcial o metodológico |
 
-En total hay 52 excluidas. El reparto por etapa y código incluye la propuesta de IA para las 29 exclusiones de noviembre que se mantienen, pendiente de revisión por Diego.
+En total hay 51 excluidas. El reparto por etapa y código incluye la propuesta de IA para las 28 exclusiones de noviembre que se mantienen, pendiente de revisión por Diego.
 
 ## Los cuatro trabajos de Shahar
 
 | Fila | Trabajo | Datos | Decisión |
 | ---: | --- | --- | --- |
 | 5 | 2020, *Wearable Inertial Sensor* | 11 jugadores, Physilog 4 a 200 Hz | Incluido |
-| 27 | 2024, *RNCA* | 43 jugadores, Physilog 5 a 128 Hz | Excluido |
+| 27 | 2024, *RNCA* | 43 jugadores, Physilog 5 a 128 Hz | Incluido, pendiente de confirmar |
 | 6 | 2025, *Hybrid Feature Selection* | Los de 2024 | Incluido |
 | 29 | 2025, *Ensemble Fusion* | Los de 2024, sin indicar el número de jugadores | Incluido |
 
 - **Muestras.** Son dos captaciones, no cuatro. El artículo de *Hybrid Feature Selection* dice que sus datos proceden del trabajo de 2024. *Ensemble Fusion* dice que los suyos proceden de trabajos previos y parte de los mismos conjuntos de características. No hay que sumar sus jugadores ni contarlos como resultados independientes. Los PDF no aclaran si algún jugador de 2020 repitió en la captación de 43.
-- **Shahar 2024.** Diego lo incluía si trataba dónde colocar el sensor. El PDF enumera las cuatro posiciones, pecho, cintura y ambas muñecas, y compara dos, tres y cuatro sensores (93,5 %, 93,7 % y 94,5 % de exactitud). No dice qué posiciones forman las combinaciones de dos y de tres, así que no permite saber dónde conviene colocarlos. La comparación por ubicación está en el de 2020. Si Diego prefiere incluirlo, serían 9 incluidas y 6 excluidas a texto completo.
+- **Shahar 2024.** El PDF enumera las cuatro posiciones, pecho, cintura y ambas muñecas, y compara dos, tres y cuatro sensores (93,5 %, 93,7 % y 94,5 % de exactitud). No dice qué posiciones forman las combinaciones de dos y de tres, así que no permite saber dónde conviene colocarlos. La comparación por ubicación está en el de 2020. Diego lo incluía si trataba ese punto, pero su commit c958944 indica después usar todos los trabajos de Shahar. Si no lo confirma, serían 8 incluidas y 7 excluidas a texto completo.
 
 ## Lo que conviene revisar
 
-- **Códigos y etapas de las 29 exclusiones de noviembre.** Los propuso la IA el 28 de diciembre según el motivo registrado. En noviembre no se anotó la etapa, así que es la probable, no un dato.
+- **Códigos y etapas de las 28 exclusiones de noviembre.** Los propuso la IA el 28 de diciembre según el motivo registrado. En noviembre no se anotó la etapa, así que es la probable, no un dato.
 - **Cuatro casos dudosos.** Si se cambia el código de los tres primeros a WF, pasan a título y resumen.
 
 | Fila | Publicación | Propuesta | Alternativa |
@@ -65,10 +65,10 @@ En total hay 52 excluidas. El reparto por etapa y código incluye la propuesta d
 | WF | 13–20, 23, 25, 28, 30–35 y 37 | 18 |
 | NR-1 | 26 y 36 | 2 |
 | SER | 7–11 | 5 |
-| NR-2 | 12, 24 y 27 | 3 |
+| NR-2 | 12 y 24 | 2 |
 | LR-1 | 22 | 1 |
 
-- **Calidad de *Ensemble Fusion*.** La IA propone 5,5 sobre 8 en la [matriz](matriz-de-evidencia-hockey-inercial.xlsx), hoja «Calidad y sesgo». Falta la revisión de Diego.
+- **Calidad.** La IA propone 5,5 sobre 8 para *Ensemble Fusion* y 4,5 para Shahar 2024 en la [matriz](matriz-de-evidencia-hockey-inercial.xlsx), hoja «Calidad y sesgo». Falta la revisión de Diego.
 - **Consensus y Elicit.** Se cuentan las publicaciones aportadas, no el total de resultados, que no consta.
 - **Consultas ampliadas.** De los 87 resultados de PubMed, los 46 de OpenAlex y la web solo se cuentan los cinco candidatos registrados.
 - **Lectura.** Iizuka y Thiel se valoraron por el resumen. Leddy y Stoeve se leyeron con ayuda de IA.
