@@ -7,6 +7,7 @@ y generar gráficas para revisar los resultados.
 
 | Carpeta | Contenido |
 | --- | --- |
+| [`apps/`](apps/README.md) | Los `.exe` de Windows de todas las aplicaciones y el script que los compila. |
 | `prototipos/01_ble_imu/` | Primer prototipo: firmware XIAO y receptor del PC. |
 | `prototipos/02_ble_imu/` | Adquisición BLE con etiquetado automático por teclas mantenidas en Python (Windows). |
 | [`prototipos/03_ble_imu/`](prototipos/03_ble_imu/README.md) | Panel de captura de Windows `IoH-Captura-03.exe` con nivel estimado de batería y aviso. |
@@ -14,6 +15,7 @@ y generar gráficas para revisar los resultados.
 | `herramientas/graficar/` | Gráficas de movimiento, comparación de gestos y frecuencia de recepción. |
 | [`herramientas/preparar_edge_impulse/`](herramientas/preparar_edge_impulse/README.md) | Dataset del experimento 4 con ventanas de 2 s, contexto variable y separación por jugador para Edge Impulse. |
 | [`herramientas/re-etiquetador/`](herramientas/re-etiquetador/README.md) | Corrección con el ratón de etiquetas por muestra o por tramo, con guardado en el CSV y copia de la captura original. |
+| [`herramientas/video_gestos/`](herramientas/video_gestos/README.md) | Vídeo en directo de la webcam con los gestos que envía la placa, etiquetado por teclado y guardado con un mismo reloj. Incluye modo simulado. |
 
 Cada prototipo contiene su proyecto PlatformIO en `xiao/`, su programa de PC
 en `pc/` y un README breve. Para una nueva prueba que cambie el funcionamiento,

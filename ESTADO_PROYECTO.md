@@ -1,6 +1,6 @@
 # Estado del proyecto IoH
 
-Actualizado: **28/12/2026**. Las pruebas históricas se atribuyen a su documentación.
+Actualizado: **29/12/2026**. Las pruebas históricas se atribuyen a su documentación.
 
 ## Objetivo y situación actual
 
@@ -15,6 +15,10 @@ El prototipo 03 añade al panel la carga aproximada de la LiPo de 3,7 V y 250 mA
 El prototipo 04 es la nueva versión del panel de captura: muestra arriba un bloque verde al escribir muestras, rojo cuando no guarda y amarillo si espera la primera muestra o lleva dos segundos sin escribir. Destaca también los errores de archivo y deja el estado detenido al salir. Conserva batería, etiquetas y esquema CSV del 03; el firmware es idéntico. Ejecutable local en `code/prototipos/04_ble_imu/pc/IoH-Captura-04.exe`. Pendiente la captura física de esta versión.
 
 El re-etiquetador permite corregir con el ratón las etiquetas de los CSV de captura. Guarda en la ruta abierta y conserva una copia previa a la primera edición para mantener la trazabilidad. Incluye una barra horizontal bajo las gráficas para recorrer la captura manteniendo el zoom, sincronizada con la rueda, el desplazamiento con botón derecho y «Ver todo». El interruptor «Atajos de etiquetado» está desactivado al abrir la aplicación. Al activarlo, P/R/T/M/Q aplican pase/recepción/tiro/manejo/reposo directamente a la selección; Supr o Retroceso asignan `undefined`, también con foco en el selector o los botones. Los comandos Ctrl+Z/Ctrl+S/Ctrl+O siguen disponibles con el interruptor apagado.
+
+**Vídeo y gestos (29/12/2026):** nueva app de escritorio en [code/herramientas/video_gestos/](code/herramientas/video_gestos/README.md). Muestra la webcam con el último gesto recibido por BLE, permite etiquetar con P/R/T/M/Q y guarda vídeo y CSV con un mismo reloj. La placa clasifica y la app solo recibe, muestra y guarda. Tiene modo simulado. El firmware que envía gestos no existe todavía; el mensaje de 8 bytes del README es una propuesta.
+
+**Ejecutables (29/12/2026):** las cinco aplicaciones de escritorio están en [code/apps/](code/apps/README.md): `IoH-Captura` (prototipo 04), `IoH-Etiquetador`, `IoH-Analizador-Ventanas`, `IoH-Graficas` e `IoH-Video-Gestos`. Se regeneran con `code/apps/compilar/compilar.cmd` y Git los ignora. Los `.exe` anteriores de cada prototipo se conservan.
 
 ## Configuración y decisiones documentadas
 
@@ -59,6 +63,7 @@ El conjunto de `doc/pre-dataset/` contiene 15 capturas del 07/12/2026 que Diego 
 | [code/prototipos/04_ble_imu/](code/prototipos/04_ble_imu/README.md) | Nuevo panel con estado de guardado destacado. Ejecutable local `pc/IoH-Captura-04.exe`, compatible con firmware 03. |
 | [code/herramientas/graficar/](code/herramientas/graficar/) | Gráficas de movimiento y frecuencia de recepción, con comparación de tramos etiquetados. |
 | [code/herramientas/re-etiquetador/](code/herramientas/re-etiquetador/) | Editor gráfico de etiquetas. En Windows se abre con `abrir_re_etiquetador.cmd` y usa Python 3 con Tkinter. |
+| [code/herramientas/video_gestos/](code/herramientas/video_gestos/README.md) | App de vídeo en directo, gestos de la placa y etiquetado. Se abre con `abrir_video_gestos.cmd`; las pruebas y el formato del mensaje están en su README. |
 | [code/herramientas/analizar_ventanas/](code/herramientas/analizar_ventanas/README.md) | App local para distribuciones temporales y simulación de tamaños, solapamiento y proporción mínima de etiqueta; lanzador `abrir_analizador_ventanas.cmd`. |
 | [doc/experimental/protocolo-experimental.md](doc/experimental/protocolo-experimental.md) | Diseño previsto y decisiones pendientes del piloto. |
 | [doc/experimental/README.md](doc/experimental/README.md) | Resumen breve de los resultados de los experimentos 1 y 2. |
@@ -101,6 +106,9 @@ Dependencias: `numpy>=1.24,<3` y `matplotlib>=3.7,<4`. El menú busca CSV locale
 Firmware: abrir `code/prototipos/01_ble_imu/xiao/` en PlatformIO; configuración en `platformio.ini`, entorno `xiao_nrf52840_sense`. Compilar o cargar desde ese proyecto cuando la tarea lo requiera.
 
 ## Comprobaciones y límites
+
+- **29/12/2026, ejecutables de `code/apps`:** los cinco compilados con PyInstaller 6.20.0 en Windows. Captura: vista previa correcta y arranque real hasta el error de Bluetooth apagado. Etiquetador, analizador, gráficas y vídeo: ventana abierta y cerrada. Gráficas y exportación del analizador completas; los 15 CSV de `doc/pre-dataset` siguen intactos por SHA-256. La grabación de vídeo se probó en un ejecutable de prueba con los mismos módulos y opciones: 5 s simulados, 149 fotogramas y CSV guardados. Sin probar: conexión BLE con la XIAO, webcam real y teclado físico.
+- **29/12/2026, vídeo y gestos:** 17 pruebas automáticas correctas en Linux con Python 3.11 y cámara, placa y teclado simulados; 15 s a 1080p y 30 fps con imágenes sintéticas sin perder fotogramas. Sin probar en Windows, ni con la webcam, la placa o el teclado reales.
 
 - **11/12/2026, exportación para Edge Impulse:** ocho pruebas correctas sobre contexto variable, límites, huecos, gestos vecinos, anomalías, separación por jugador, remuestreo y exportación. Verificación completa del dataset: 177.485 filas del maestro iguales a las fuentes, 244.000 puntos exportados, 1.220 ventanas con 200 puntos y tiempo 0–1990 ms, gesto completo/contexto o pureza de actividad continua, 15 hashes de entrada intactos, hashes de resultados y CRC del ZIP correctos. Entrenamiento: 192 gestos originales con variantes; prueba: 131 gestos originales sin aumento. Enlaces locales comprobados; README sin revisión renderizada. Formato contrastado con documentación oficial; no se ha subido a Edge Impulse ni entrenado el clasificador.
 

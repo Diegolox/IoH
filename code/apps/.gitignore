@@ -1,0 +1,4 @@
+# Los .exe son grandes y se regeneran con compilar\compilar.cmd.
+*.exe
+registros/
+__pycache__/
