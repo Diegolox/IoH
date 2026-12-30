@@ -1,6 +1,6 @@
 # Estado del proyecto IoH
 
-Actualizado: **29/12/2026**. Las pruebas históricas se atribuyen a su documentación.
+Actualizado: **30/12/2026**. Las pruebas históricas se atribuyen a su documentación.
 
 ## Objetivo y situación actual
 
@@ -21,6 +21,8 @@ El re-etiquetador permite corregir con el ratón las etiquetas de los CSV de cap
 **Ejecutables (29/12/2026):** las cinco aplicaciones de escritorio están en [code/apps/](code/apps/README.md): `IoH-Captura` (prototipo 04), `IoH-Etiquetador`, `IoH-Analizador-Ventanas`, `IoH-Graficas` e `IoH-Video-Gestos`. Se regeneran con `code/apps/compilar/compilar.cmd` y Git los ignora. Los `.exe` anteriores de cada prototipo se conservan.
 
 **Graficador (29/12/2026):** `IoH-Graficas` abre ahora una ventana para marcar CSV y gráficas, verlas y guardarlas solo si se pide, en la carpeta elegida. La línea de comandos de `graficar.py` se mantiene y sigue guardando siempre. Uso en [code/herramientas/graficar/README.md](code/herramientas/graficar/README.md).
+
+**Artículo:** el documento de trabajo es `doc/paper/plantilla-paper-ioh.docx`. La metodología distingue los criterios PICOS, las cuatro inclusiones que los cumplen y las seis por interés parcial o metodológico, y explica los códigos de exclusión. Los recuentos de diez publicaciones y el reparto por etapas siguen siendo provisionales: faltan la revisión del autor de las decisiones señaladas en el Word, la confirmación de Shahar 2024 y la asignación retrospectiva de etapas de 28 exclusiones de noviembre. Se conserva copia anterior en `doc/paper/versiones_anteriores/plantilla-paper-ioh-antes-aclarar-cribado.docx`. Comprobadas la apertura estructural del DOCX y la conservación de las partes del paquete y de los párrafos ajenos a la edición; la paginación queda sin revisar por falta de LibreOffice en el entorno.
 
 ## Configuración y decisiones documentadas
 
@@ -72,7 +74,7 @@ El conjunto de `doc/pre-dataset/` contiene 15 capturas del 07/12/2026 que Diego 
 | [doc/experimental/experimento_1/README.md](doc/experimental/experimento_1/README.md) | Montaje, capturas, resultados y límites de la prueba del 21/11/2026. |
 | [doc/experimental/experimento_2/README.md](doc/experimental/experimento_2/README.md) | Preparación de dos tomas con el tercer jugador y pastillas de hielo y línea sobre plástico. |
 | [doc/state_of_art/README.md](doc/state_of_art/README.md) | PICOS y enlaces a cribado, síntesis, entregables y matriz de evidencia. |
-| [doc/state_of_art/borrador-articulo-ieee.md](doc/state_of_art/borrador-articulo-ieee.md) | Borrador del entregable 5 con siete publicaciones evaluadas. Pendientes el cierre del cribado y PRISMA, el mínimo de diez publicaciones, la revisión de Diego y la maquetación IEEE. |
+| [doc/paper/plantilla-paper-ioh.docx](doc/paper/plantilla-paper-ioh.docx) | Artículo en edición con diez publicaciones en el recuento provisional. Pendientes las confirmaciones del cribado señaladas en el Word y la revisión de la paginación. El borrador de `doc/state_of_art` es histórico. |
 | [doc/hardware/](doc/hardware/) | Hojas de componentes y comparativa de placas. |
 | [doc/doc_prof/](doc/doc_prof/) | Material metodológico del profesor. |
 | [3d/Correcciones_carcasa.md](3d/Correcciones_carcasa.md) | Cotas, correcciones, referencias y comprobaciones físicas pendientes. |
