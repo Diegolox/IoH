@@ -20,6 +20,8 @@ El re-etiquetador permite corregir con el ratón las etiquetas de los CSV de cap
 
 **Ejecutables (29/12/2026):** las cinco aplicaciones de escritorio están en [code/apps/](code/apps/README.md): `IoH-Captura` (prototipo 04), `IoH-Etiquetador`, `IoH-Analizador-Ventanas`, `IoH-Graficas` e `IoH-Video-Gestos`. Se regeneran con `code/apps/compilar/compilar.cmd` y Git los ignora. Los `.exe` anteriores de cada prototipo se conservan.
 
+**Graficador (29/12/2026):** `IoH-Graficas` abre ahora una ventana para marcar CSV y gráficas, verlas y guardarlas solo si se pide, en la carpeta elegida. La línea de comandos de `graficar.py` se mantiene y sigue guardando siempre. Uso en [code/herramientas/graficar/README.md](code/herramientas/graficar/README.md).
+
 ## Configuración y decisiones documentadas
 
 El [análisis del experimento 4](doc/experimental/experimento_4/README_analisis_experimento_4.md) establece 2 s con avance de 250 ms (87,5 % de solapamiento) como configuración inicial para conservar los gestos completos; no acredita el óptimo del clasificador. Incluye gráficas de duraciones, comparación con BeNe-league y élite universitaria/júnior, y simulación reproducida sobre las copias archivadas. Quedan pendientes validar la regla de etiquetas y el modelo frente a 1,5 s por jugador, y contrastar con una cohorte profesional explícita. El 80 % de ocupación no se adopta: a 2 s excluye tiro y recepción.
@@ -107,6 +109,7 @@ Firmware: abrir `code/prototipos/01_ble_imu/xiao/` en PlatformIO; configuración
 
 ## Comprobaciones y límites
 
+- **29/12/2026, ventana del graficador:** nueve pruebas automáticas correctas y las 19 del analizador, que comparte módulo. `IoH-Graficas.exe` regenerado: abre con y sin CSV y muestra la gráfica; por terminal, las gráficas por captura son iguales píxel a píxel a las anteriores. Marcado, vista, guardado y reemplazo se probaron con CSV reales en un ejecutable de prueba con los mismos módulos. CSV originales intactos por SHA-256. Sin probar: ratón físico y diálogos de Windows para elegir archivos y carpetas.
 - **29/12/2026, ejecutables de `code/apps`:** los cinco compilados con PyInstaller 6.20.0 en Windows. Captura: vista previa correcta y arranque real hasta el error de Bluetooth apagado. Etiquetador, analizador, gráficas y vídeo: ventana abierta y cerrada. Gráficas y exportación del analizador completas; los 15 CSV de `doc/pre-dataset` siguen intactos por SHA-256. La grabación de vídeo se probó en un ejecutable de prueba con los mismos módulos y opciones: 5 s simulados, 149 fotogramas y CSV guardados. Sin probar: conexión BLE con la XIAO, webcam real y teclado físico.
 - **29/12/2026, vídeo y gestos:** 17 pruebas automáticas correctas en Linux con Python 3.11 y cámara, placa y teclado simulados; 15 s a 1080p y 30 fps con imágenes sintéticas sin perder fotogramas. Sin probar en Windows, ni con la webcam, la placa o el teclado reales.
 

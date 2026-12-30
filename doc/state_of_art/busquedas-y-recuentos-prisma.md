@@ -1,10 +1,10 @@
 # Búsquedas del 28 de diciembre y recuentos para PRISMA
 
-28 de diciembre de 2026. Búsquedas y recuentos hechos por IA. Diego cerró la selección sin los cinco candidatos nuevos e incorporó Shahar 2025, *Ensemble Fusion*. Shahar 2024 se incluyó a partir de su commit c958944, pendiente de su confirmación. Quedan nueve publicaciones.
+28 de diciembre de 2026. Búsquedas y recuentos hechos por IA. El 28 de diciembre Diego descartó los cinco candidatos nuevos e incorporó Shahar 2025, *Ensemble Fusion*. Shahar 2024 se incluyó a partir de su commit c958944, pendiente de su confirmación. El 30 de diciembre Diego recuperó Mitchell 2013, uno de los cinco candidatos. Quedan diez publicaciones.
 
-## Por qué nueve estudios y no diez
+## Cómo se llega a diez estudios
 
-> El 28 de diciembre de 2026 se repitieron la primera consulta de IEEE Xplore y la consulta refinada de PubMed y se amplió la búsqueda con una consulta más general en PubMed, OpenAlex y búsquedas web. Ninguno de los registros examinados aportó un estudio nuevo de hockey sobre hielo o en línea que detectara los gestos objetivo con acelerometría, y los cinco candidatos más próximos se descartaron por tratar otra población o no detectar esos gestos. Al revisar las exclusiones previas se incorporaron por interés metodológico dos trabajos de hockey sobre hierba que clasifican pase, recepción y regate. La selección quedó así en nueve publicaciones en lugar de las diez recomendadas. Tres de ellas comparten datos, de modo que aportan como máximo siete muestras independientes. La búsqueda no puede considerarse exhaustiva, ya que no se consultó Scopus y en las consultas ampliadas solo se revisaron los títulos.
+> El 28 de diciembre de 2026 se repitieron la primera consulta de IEEE Xplore y la consulta refinada de PubMed y se amplió la búsqueda con una consulta más general en PubMed, OpenAlex y búsquedas web. Ninguno de los registros examinados aportó un estudio nuevo de hockey sobre hielo o en línea que detectara los gestos objetivo con acelerometría, y los cinco candidatos más próximos trataban otra población o no detectaban todos esos gestos. Para reunir las diez publicaciones recomendadas se incorporaron por interés metodológico tres trabajos de hockey sobre hierba. Dos procedían de las exclusiones previas y clasifican pase, recepción y regate. El tercero, uno de los cinco candidatos, reconoce el regate y el golpeo de bola con un acelerómetro en partidos reales. Tres de las diez comparten datos, de modo que aportan como máximo ocho muestras independientes. La búsqueda no puede considerarse exhaustiva, ya que no se consultó Scopus y en las consultas ampliadas solo se revisaron los títulos.
 
 ## Búsquedas
 
@@ -31,10 +31,10 @@ La consulta 2 de IEEE Xplore no se repitió. Sus 12 resultados son del 13 de nov
 | Publicaciones cribadas | 60 | |
 | Excluidas por título y resumen | 45 | 32 WF, 8 NR-1 y 5 SER |
 | Evaluadas a texto completo | 15 | |
-| Excluidas a texto completo | 6 | 5 NR-2 y 1 LR-1 |
-| **Incluidas** | **9** | 4 cumplen el PICOS y 5 entraron por interés parcial o metodológico |
+| Excluidas a texto completo | 5 | 4 NR-2 y 1 LR-1 |
+| **Incluidas** | **10** | 4 cumplen el PICOS y 6 entraron por interés parcial o metodológico |
 
-En total hay 51 excluidas. El reparto por etapa y código incluye la propuesta de IA para las 28 exclusiones de noviembre que se mantienen, pendiente de revisión por Diego.
+En total hay 50 excluidas. El reparto por etapa y código incluye la propuesta de IA para las 28 exclusiones de noviembre que se mantienen, pendiente de revisión por Diego.
 
 ## Los cuatro trabajos de Shahar
 
@@ -46,7 +46,7 @@ En total hay 51 excluidas. El reparto por etapa y código incluye la propuesta d
 | 29 | 2025, *Ensemble Fusion* | Los de 2024, sin indicar el número de jugadores | Incluido |
 
 - **Muestras.** Son dos captaciones, no cuatro. El artículo de *Hybrid Feature Selection* dice que sus datos proceden del trabajo de 2024. *Ensemble Fusion* dice que los suyos proceden de trabajos previos y parte de los mismos conjuntos de características. No hay que sumar sus jugadores ni contarlos como resultados independientes. Los PDF no aclaran si algún jugador de 2020 repitió en la captación de 43.
-- **Shahar 2024.** El PDF enumera las cuatro posiciones, pecho, cintura y ambas muñecas, y compara dos, tres y cuatro sensores (93,5 %, 93,7 % y 94,5 % de exactitud). No dice qué posiciones forman las combinaciones de dos y de tres, así que no permite saber dónde conviene colocarlos. La comparación por ubicación está en el de 2020. Diego lo incluía si trataba ese punto, pero su commit c958944 indica después usar todos los trabajos de Shahar. Si no lo confirma, serían 8 incluidas y 7 excluidas a texto completo.
+- **Shahar 2024.** El PDF enumera las cuatro posiciones, pecho, cintura y ambas muñecas, y compara dos, tres y cuatro sensores (93,5 %, 93,7 % y 94,5 % de exactitud). No dice qué posiciones forman las combinaciones de dos y de tres, así que no permite saber dónde conviene colocarlos. La comparación por ubicación está en el de 2020. Diego lo incluía si trataba ese punto, pero su commit c958944 indica después usar todos los trabajos de Shahar. Si no lo confirma, serían 9 incluidas y 6 excluidas a texto completo.
 
 ## Lo que conviene revisar
 
@@ -68,7 +68,8 @@ En total hay 51 excluidas. El reparto por etapa y código incluye la propuesta d
 | NR-2 | 12 y 24 | 2 |
 | LR-1 | 22 | 1 |
 
-- **Calidad.** La IA propone 5,5 sobre 8 para *Ensemble Fusion* y 4,5 para Shahar 2024 en la [matriz](matriz-de-evidencia-hockey-inercial.xlsx), hoja «Calidad y sesgo». Falta la revisión de Diego.
+- **Calidad.** La IA propone 5,5 sobre 8 para *Ensemble Fusion*, 4,5 para Shahar 2024 y 5,0 para Mitchell 2013 en la [matriz](matriz-de-evidencia-hockey-inercial.xlsx), hoja «Calidad y sesgo». Falta la revisión de Diego.
+- **Mitchell 2013.** El F1 global de 82,3 % incluye parado, andar, trotar y esprintar. En los gestos con bola acierta menos: 20 de 30 regates, 19 de 30 golpeos y 15 de 30 entradas (tabla 7 del artículo). Los datos se tomaron de la web de la revista y el PDF no está archivado.
 - **Consensus y Elicit.** Se cuentan las publicaciones aportadas, no el total de resultados, que no consta.
 - **Consultas ampliadas.** De los 87 resultados de PubMed, los 46 de OpenAlex y la web solo se cuentan los cinco candidatos registrados.
 - **Lectura.** Iizuka y Thiel se valoraron por el resumen. Leddy y Stoeve se leyeron con ayuda de IA.

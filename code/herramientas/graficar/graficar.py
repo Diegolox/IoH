@@ -210,12 +210,15 @@ def formato_hz(pc_time):
     return f"{hz:.2f} Hz" if hz is not None else "No estimable"
 
 
-def guardar_resumen(path, output, values, t, pc_time, labels):
+def guardar_resumen(path, output, values, t, pc_time, labels, figuras=None):
+    enlaces = (("Aceleración X/Y/Z", "aceleracion_xyz.png"), ("Magnitudes", "movimiento.png"),
+               ("Ejes de aceleración y giro", "ejes.png"), ("Frecuencia", "frecuencia_recepcion.png"))
+    enlaces = " · ".join(f"[{texto}]({archivo})" for texto, archivo in enlaces
+                         if figuras is None or archivo in figuras)
     lines = [
         f"# {nombre_corto(path)}", "",
         f"CSV de origen: `{path.name}`", "",
-        "[Aceleración X/Y/Z](aceleracion_xyz.png) · [Magnitudes](movimiento.png) · "
-        "[Ejes de aceleración y giro](ejes.png) · [Frecuencia](frecuencia_recepcion.png)", "",
+        *([enlaces, ""] if enlaces else []),
         f"- Duración en el reloj de la XIAO: **{t[-1]:.2f} s**",
         f"- Frecuencia media de recepción: **{formato_hz(pc_time)}**", "",
         "## Captura completa", "",

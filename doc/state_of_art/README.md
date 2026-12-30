@@ -24,15 +24,15 @@ Esta carpeta reúne la revisión bibliográfica del proyecto: qué se buscó, qu
 | [cribado-de-papers.md](cribado-de-papers.md) | **Decisiones de Diego** sobre cada artículo. Las que aún no ha revisado conservan la propuesta de la IA y están marcadas como pendientes. | 2 | Vigente |
 | [cribado-de-papers.csv](cribado-de-papers.csv) | Las mismas decisiones en tabla, con autores, DOI y origen. | 2 | Vigente |
 | [cribado-de-papers-ia.md](cribado-de-papers-ia.md) | **Propuesta de la IA**, criterio a criterio, con las cadenas de búsqueda y los resultados de cada base de datos. | 2 | Apoyo |
-| [busquedas-y-recuentos-prisma.md](busquedas-y-recuentos-prisma.md) | Búsquedas del 28 de diciembre, recuentos para el diagrama PRISMA y motivo por el que la selección se cierra en nueve publicaciones. Tres de ellas, Shahar 2024 y los dos trabajos de 2025, comparten datos de los mismos jugadores. La etapa y el código de cada exclusión son una propuesta de la IA, pendiente de revisión por Diego. | 2 | Vigente |
+| [busquedas-y-recuentos-prisma.md](busquedas-y-recuentos-prisma.md) | Búsquedas del 28 de diciembre, recuentos para el diagrama PRISMA y motivo por el que la selección se cierra en diez publicaciones. La décima, Mitchell 2013 (P10), se incluye por interés metodológico. Tres de las diez, Shahar 2024 y los dos trabajos de 2025, comparten datos de los mismos jugadores. La etapa y el código de cada exclusión son una propuesta de la IA, pendiente de revisión por Diego. | 2 | Vigente |
 | [matriz-de-evidencia-hockey-inercial.xlsx](matriz-de-evidencia-hockey-inercial.xlsx) | Datos extraídos de los artículos. La hoja «Calidad y sesgo» es el **entregable 4**. | 3 y 4 | Vigente |
-| [entregable-paso-3.md](entregable-paso-3.md) | Informe de extracción. Repite en texto casi todo el Excel, salvo la hoja «Calidad y sesgo» y los dos últimos estudios añadidos, P8 y P9. | 3 | Apoyo |
-| [resumen-ameno-papers.md](../paper/resumen-ameno-papers.md) | Resumen divulgativo de los nueve artículos incluidos y qué aporta cada uno a IoH. Está en `doc/paper`. Escrito por IA, pendiente de revisión por Diego. | Sin número | Apoyo |
+| [entregable-paso-3.md](entregable-paso-3.md) | Informe de extracción. Repite en texto casi todo el Excel, salvo la hoja «Calidad y sesgo» y los tres últimos estudios añadidos, P8, P9 y P10. | 3 | Apoyo |
+| [resumen-ameno-papers.md](../paper/resumen-ameno-papers.md) | Resumen divulgativo de los nueve primeros artículos incluidos (P1 a P9) y qué aporta cada uno a IoH. Falta Mitchell 2013 (P10). Está en `doc/paper`. Escrito por IA, pendiente de revisión por Diego. | Sin número | Apoyo |
 | [estado-del-arte.md](estado-del-arte.md) | Síntesis, gráficas, conclusiones y referencias. | Sin número | Vigente |
 | [comparacion-ubicacion-sensores.md](comparacion-ubicacion-sensores.md) | Qué dicen los siete primeros artículos (P1 a P7) sobre dónde colocar los sensores. | Sin número | Apoyo |
 | [comparacion-resolucion-datos.md](comparacion-resolucion-datos.md) | Qué dicen esos mismos siete sobre frecuencia de muestreo, bits y decimales. | Sin número | Apoyo |
 | [borrador-articulo-ieee.md](borrador-articulo-ieee.md) | Borrador antiguo del artículo. Ahora se escribe en [plantilla-paper-ioh.docx](../paper/plantilla-paper-ioh.docx). | 5 | Histórico |
-| [papers/](papers/) | PDF de los artículos, separados en `utiles` y `descartados`, y el CSV exportado de PubMed. | 2 | Apoyo |
+| [papers/](papers/) | PDF de los artículos, separados en `utiles` y `descartados`, y el CSV exportado de PubMed. Falta el PDF de Mitchell 2013 (P10), que Diego debe guardar en `utiles`. | 2 | Apoyo |
 | [figuras/](figuras/) | Imágenes que usan los documentos de esta carpeta. | Sin número | Apoyo |
 | [fuentes-notebooklm/](fuentes-notebooklm/) | Respuestas originales de NotebookLM, de las que parte la extracción. | 3 | Apoyo |
 | [notas/](notas/) | Preguntas y respuestas con las que se definió el PICOS. | 1 | Apoyo |

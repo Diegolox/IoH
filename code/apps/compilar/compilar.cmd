@@ -32,7 +32,7 @@ exit /b %errorlevel%
 
 :graficas
 call :entorno general || exit /b 1
-call :exe IoH-Graficas general --console --exclude-module IPython --paths "%CODE%\herramientas\graficar" "%AQUI%graficas.py"
+call :exe IoH-Graficas general --console --hide-console hide-early --exclude-module IPython --paths "%CODE%\herramientas\graficar" "%AQUI%graficas.py"
 exit /b %errorlevel%
 
 :video

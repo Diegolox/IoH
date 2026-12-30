@@ -1,5 +1,21 @@
 # Graficar registros IMU
 
+## Con ventana
+
+Abre [`IoH-Graficas.exe`](../../apps/README.md) o ejecuta `python ventana.py` en esta carpeta.
+
+1. Marca los CSV. La lista empieza con los de `doc/pre-dataset/`, sin marcar. Con
+   «Añadir CSV…» o «Añadir carpeta…» incorporas otros; «Quitar» no borra archivos.
+2. Marca las gráficas. Se ven a la derecha; las flechas y el desplegable cambian de una a otra.
+3. Si quieres guardarlas, elige la carpeta y pulsa «Guardar». El resumen con
+   estadísticas es opcional. Ver las gráficas no guarda nada y, si ya hay archivos
+   con ese nombre, la aplicación pregunta antes de reemplazarlos.
+
+Se guardan las gráficas completas, sin el zoom de la pantalla. Las pruebas se ejecutan
+con `python -m unittest test_ventana`.
+
+## Por línea de comandos
+
 Desde esta carpeta:
 
 ```powershell
@@ -16,7 +32,11 @@ python graficar.py captura.csv --sin-ventana
 python graficar.py --todos --sin-ventana --solo-frecuencia
 ```
 
+A diferencia de la ventana, este modo siempre guarda; sin `--salida`, junto a cada CSV.
+
 Cada CSV conserva su nombre de captura como nombre de la subcarpeta de salida.
+
+## Resultados
 
 | Figura | Qué permite revisar |
 | --- | --- |
