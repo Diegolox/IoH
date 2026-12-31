@@ -1,0 +1,14 @@
+\section{Conclusiones}\label{concl}
+
+Los cuatro estudios principales muestran que un acelerómetro, solo o combinado con otros sensores, permite reconocer al menos uno de los gestos de interés en hockey hielo. En el estudio con un único sensor en el stick y cinco participantes~\cite{Vleugels2021}, el porcentaje de aciertos cayó 23 puntos al evaluar a jugadores nuevos. Ninguno de los cuatro trabajos evaluó la recepción como gesto independiente. Al no localizarse estudios específicos en hockey línea, todavía no se puede afirmar que un jugador pueda contar de forma fiable sus pases, recepciones y tiros durante un partido.
+
+Para hockey línea se propone comenzar con una IMU en el stick, una frecuencia de muestreo de 100~Hz y ventanas de 2~s con un paso de 250~ms. Esta configuración queda pendiente de evaluación. Registrar simultáneamente el movimiento del stick y de ambas muñecas permitiría comprobar si añadir un segundo sensor mejora la detección lo suficiente para justificar su coste.
+
+\columna
+Para conocer el comportamiento del sistema con jugadores nuevos, conviene separarlos antes de generar las ventanas y presentar el recall y la precision por gesto y por jugador. La accuracy global puede ocultar dificultades con acciones concretas.
+
+Para validar el recuento habría que contrastar cada detección con el vídeo de entrenamientos y partidos, comprobar que el modelo distingue una recepción de un pase inmediato y verificar que cuenta cada gesto una sola vez.
+
+\destino{agradecimientos}{Agradecimientos}\section*{Agradecimientos}
+
+Se han utilizado ChatGPT, Gemini, Claude y NotebookLM como herramientas de apoyo en la búsqueda y organización de bibliografía, la extracción de datos y la revisión de la redacción. La selección de los estudios, la interpretación de sus resultados y el contenido final del artículo son responsabilidad del autor.

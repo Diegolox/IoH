@@ -1,0 +1,58 @@
+\section{Resultados}\label{result}
+
+\subsection{Estudios incluidos}
+
+De las diez publicaciones incluidas (Tabla~\ref{tab:estudios}), cuatro cumplieron los criterios PICOS. Todas estudiaron el hockey hielo~\cite{Tremblay2026}, \cite{Phillips2025}, \cite{Hardegger2015}, \cite{Vleugels2021}. Entre las complementarias, Léger et al.~\cite{Leger2022} estudiaron cómo responde el jugador al ajuste del stick durante el tiro. Las otras cinco analizaron el hockey hierba~\cite{Mitchell2013}, \cite{Shahar2020}, \cite{Shahar2024}, \cite{Shahar2025}, \cite{Shahar2025b}.
+
+La inclusión de Shahar et al.~\cite{Shahar2024} como estudio complementario está pendiente de confirmación. Se mantiene en las tablas y en el recuento de diez publicaciones.
+
+Las puntuaciones oscilaron entre 4 y 6,5 sobre 8. Solo cuatro publicaciones documentaron pruebas con jugadores ajenos al entrenamiento~\cite{Tremblay2026}, \cite{Phillips2025}, \cite{Vleugels2021}, \cite{Shahar2025b}. La puntuación valora el diseño y la información disponible, no el porcentaje de aciertos del modelo.
+
+\ifdefined\ampliada\input{tablas/estudios}\fi
+\input{secciones/calidad}
+\ifdefined\ampliada\input{tablas/sensores}\fi
+
+\subsection{Dónde y cuántos sensores}
+
+Los montajes variaron desde un acelerómetro hasta 17 IMU (Tabla~\ref{tab:sensores}). La \glos{accuracy}{accuracy} indica la proporción de ejemplos clasificados correctamente. Se comparan los montajes dentro de cada estudio porque cambian los jugadores, los gestos y las pruebas.
+
+En el estudio de Tremblay et al.~\cite{Tremblay2026}, pasar de 17 sensores a dos en las manos redujo la \glos{accuracy}{accuracy} del 95,0 al 93,5~\%. El modelo híbrido de Phillips~\cite{Phillips2025} obtuvo una accuracy del 81,7~\% con 17 sensores, del 81,2~\% con las dos manos y del 83,6~\% al añadir el esternón. En estas pruebas, el montaje con más sensores no obtuvo siempre el mejor resultado.
+
+Hardegger et al.~\cite{Hardegger2015} estudiaron dos sistemas distintos. GameTracker detectaba acciones durante un circuito preparado. Con el stick instrumentado se obtuvo un 100~\% de aciertos al aplicar una regla fija a 100 tiros seleccionados. Este último resultado se limita a esos tiros.
+
+En hockey hierba, Shahar et al.~\cite{Shahar2020} probaron cuatro ubicaciones individuales. La cintura obtuvo el mayor porcentaje de aciertos (89,8~\%), seguida de la muñeca izquierda (86,2~\%). Al combinar los cuatro sensores se alcanzó el 96,7~\%. El artículo no indica si los jugadores de prueba participaron en el entrenamiento.
+
+En un trabajo posterior, Shahar et al.~\cite{Shahar2024} pasaron del 93,5~\% con dos sensores al 94,5~\% con cuatro. También cambiaron la duración de los fragmentos analizados y no especificaron dónde colocaron los dos sensores. Por ello, no se puede atribuir la mejora únicamente al número de dispositivos.
+
+\ifdefined\ampliada\input{tablas/ventanas}\fi
+\input{tablas/gestos}
+\ifdefined\ampliada\else\input{tablas/jugadores}\fi
+\subsection{Frecuencia y ventana}\markboth{III. Resultados\quad / \quad Sensores, frecuencia y ventana}{}
+
+La \glos{frecuencia}{frecuencia de muestreo} indica cuántas medidas se toman por segundo. La \glos{ventana}{ventana} es el tramo de señal que se analiza en cada predicción (Tabla~\ref{tab:ventanas}). Las frecuencias de adquisición documentadas van de 16 a 400~Hz. Las ventanas de las configuraciones principales van desde los 0,6~s de GameTracker hasta los 7~s del mejor modelo individual de Mitchell et al.~\cite{Mitchell2013}.
+
+En los trabajos de Shahar et al.~\cite{Shahar2020}, \cite{Shahar2024} y \cite{Shahar2025} se utilizó un \glos{solape}{solape} del 50~\%, de modo que dos ventanas consecutivas compartían la mitad de sus muestras.
+
+\subsection{Qué gestos se reconocen}
+
+En hockey hielo, los estudios revisados reconocen pases, manejo del puck y distintos tipos de tiro. Ninguno clasifica la recepción del pase como una acción independiente. Las Tablas~\ref{tab:recall} y~\ref{tab:precision} recogen el \glos{recall}{recall} y la \glos{precision}{precision} de cada gesto.
+
+El recall indica qué proporción de los pases reales reconoce el modelo. La precision indica qué proporción de las acciones que identifica como pases lo son realmente. Phillips~\cite{Phillips2025} identificó el 93,5~\% de los pases reales, pero solo el 77,3~\% de las acciones clasificadas como pases lo eran. En el tiro de revés ocurrió lo contrario. El modelo acertó en el 97,9~\% de sus predicciones, aunque solo reconoció el 78,0~\% de los reveses. La medida \glos{f1}{F1} resume ambas proporciones mediante su media armónica.
+
+El \glos{slap}{slap} es un tiro con un armado amplio del palo. El \glos{snap}{snap} se ejecuta con un movimiento más corto y el \glos{onetimer}{one timer} es un tiro de primeras al recibir el disco. El modelo de Vleugels et al.~\cite{Vleugels2021} confunde el \glos{snap}{snap} y el tiro de muñeca. Detectar un tiro no garantiza que se identifique correctamente de qué tipo es. El modelo de Hardegger et al.~\cite{Hardegger2015} reconoce casi todos los \glos{slap}{slap}, aunque también confunde con ellos algunos tiros de muñeca. En el tiro de muñeca obtuvo una precision del 100~\% y un recall del 56,3~\%.
+
+En hockey hierba, Shahar et al.~\cite{Shahar2025b} sí evaluaron la recepción por separado. Mitchell et al.~\cite{Mitchell2013} agrupan el pase y el tiro en una única clase de golpeo de bola y no distinguen la recepción. 
+
+\ifdefined\ampliada\input{tablas/jugadores}\fi
+\subsection{Jugadores nuevos y juego real}
+
+La Tabla~\ref{tab:jugadores} distingue entre jugadores conocidos, cuyos datos se usaron para entrenar el modelo, y jugadores nuevos, reservados para la prueba.
+
+En el estudio de Vleugels et al.~\cite{Vleugels2021}, con cinco participantes y un solo sensor en el stick, la accuracy descendió del 99~\% con jugadores conocidos al 76~\% con jugadores nuevos. Se mantuvieron el sensor y las clases. Cambió el reparto de los jugadores.
+
+Tremblay et al.~\cite{Tremblay2026} y Phillips~\cite{Phillips2025} también evalúan sus modelos con jugadores no utilizados en el entrenamiento. En hockey hierba, Shahar et al.~\cite{Shahar2025b} reservan a un jugador para la prueba y entrenan con los demás, repitiendo el proceso para cada participante. 
+
+\columna
+Hardegger et al.~\cite{Hardegger2015} y Vleugels et al.~\cite{Vleugels2021} también buscaron eventos en grabaciones continuas. En este último trabajo, el sistema reconoció 23 de 24 tiros y confundió un regate con un tiro en secuencias preparadas.
+
+Mitchell et al.~\cite{Mitchell2013} registraron los datos durante partidos reales de hockey hierba, pero evaluaron el reconocimiento sobre fragmentos seleccionados y recortados después. Además, no consta que separasen entrenamiento y prueba por jugador o por partido. Disponer de datos de un partido real no demuestra, por sí solo, que el sistema pueda reconocer los gestos de forma continua durante el juego.

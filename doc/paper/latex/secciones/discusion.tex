@@ -1,0 +1,28 @@
+\section{Discusión}\label{disc}
+
+\subsection{Recomendaciones}
+
+Para hockey línea se propone probar primero una IMU en el stick. Vleugels et al.~\cite{Vleugels2021} reconocieron con este montaje varios tipos de tiro y el manejo del puck en hockey hielo. Queda por comprobar si también permite distinguir un pase de una recepción. Frente a un montaje con otra IMU en la muñeca, se reduce el coste, se evita sincronizar dos dispositivos y se transmiten menos datos. La posible mejora de autonomía habría que medirla durante un entrenamiento.
+
+Los resultados obtenidos con solo dos sensores en las manos~\cite{Tremblay2026}, \cite{Phillips2025} justifican comparar ese montaje con el sensor del stick. Sin embargo, un sensor dentro del guante y otro en la muñeca pueden registrar movimientos distintos.
+
+Como punto de partida, se propone muestrear a 100~Hz y analizar ventanas de 2~s con un \glos{paso}{paso} de 250~ms. El paso es el tiempo que separa el inicio de dos ventanas consecutivas. Así, cada ventana contendría 200 muestras por eje y se renovarían 25 en cada paso, con un solape del 87,5~\%. Hardegger et al.~\cite{Hardegger2015} trabajaron a 100~Hz y Vleugels et al.~\cite{Vleugels2021} redujeron a esa frecuencia las señales adquiridas a 400~Hz. La ventana y el paso se proponen para observar el movimiento anterior y posterior al contacto con el puck y actualizar la predicción cuatro veces por segundo. Queda por comprobar si con esta configuración se pueden distinguir dos acciones muy seguidas, como una recepción y un pase.
+
+Los jugadores de prueba deberían separarse antes de generar las ventanas. Si primero se crean ventanas solapadas y después se reparten al azar, el modelo puede evaluarse con muestras que ya ha visto. Tampoco deberían utilizarse datos de prueba para elegir la ventana, el paso o los parámetros del modelo.
+
+Conviene reservar por turnos a cada jugador para la prueba y entrenar con los demás~\cite{Vleugels2021}, \cite{Shahar2025b}. Así se pueden presentar resultados por gesto y por jugador. Publicar las señales, las etiquetas, el reparto de jugadores y el código permitiría comparar modelos en las mismas condiciones.
+
+\columna
+\subsection{Preguntas pendientes}
+
+Una de las principales incógnitas es la recepción. Los estudios de hockey hierba la incluyen~\cite{Shahar2020}, \cite{Shahar2025b}, mientras que los de hockey hielo no la distinguen. Un jugador puede recibir el puck y perderlo sin llegar a pasar ni a tirar. Si solo se registran pases y tiros, esa intervención desaparece de sus estadísticas.
+
+Para decidir si merece la pena añadir un sensor, se propone registrar simultáneamente el movimiento del stick y de ambas muñecas. Habría que comparar cada ubicación y sus combinaciones con el mismo modelo, las mismas ventanas y los mismos jugadores de prueba. El mejor resultado de la muñeca izquierda frente a la derecha en hockey hierba~\cite{Shahar2020} no permite elegir una muñeca sin conocer cómo sujeta el palo cada jugador.
+
+Si lo que interesa al jugador es saber cuántos pases ha realizado en un partido, un mismo pase que se reconoce en varias ventanas consecutivas debería contarse una sola vez. Sin embargo, al agrupar las predicciones también se podrían contar dos pases muy seguidos como uno solo. Para estudiarlo, se podría comparar cada detección con el instante en el que se observa el gesto en vídeo y registrar las acciones omitidas, las detecciones duplicadas y las falsas detecciones por minuto de juego. El total puede parecer correcto si un pase duplicado compensa otro omitido. Para evitarlo, cada acción anotada en vídeo debería emparejarse con una sola detección del mismo tipo dentro de un margen temporal definido antes de la prueba.
+
+\subsection{Limitaciones}\markboth{IV. Discusión\quad / \quad Huecos y limitaciones}{}
+
+En tres trabajos de Shahar et al.~\cite{Shahar2020}, \cite{Shahar2024}, \cite{Shahar2025} no consta que se separasen los jugadores. El reparto aleatorio descrito en~\cite{Shahar2025} tampoco permite descartar que se compartieran muestras entre entrenamiento y prueba.
+
+La propia revisión también presenta limitaciones. No se consultó Scopus y en parte de las búsquedas ampliadas solo se revisaron los títulos, por lo que se pudieron pasar por alto trabajos de interés. Además, exigir que se reconociese más de la mitad de las ejecuciones de al menos un gesto pudo dejar fuera estudios con peores resultados que ayudasen a entender las dificultades de su detección. Por último, varias publicaciones de hockey hierba comparten datos, por lo que las diez publicaciones no representan diez muestras independientes.

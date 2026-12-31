@@ -1,0 +1,41 @@
+\begin{table*}[!t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.06}
+\caption{Sensores, posición y resultados globales en hockey hielo y hierba}\label{tab:sensores}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}L{.14\linewidth}lcL{.285\linewidth}cc@{}}
+\toprule
+\textbf{Estudio} & \textbf{Modalidad} & \textbf{Sensores} & \textbf{Posición} & \textbf{Resultado (\%)} & \textbf{Prueba} \\
+\midrule
+Tremblay~\cite{Tremblay2026} & Hielo & 17 & Todo el cuerpo & 95,0\textsuperscript{\dag} & Nuevos \\
+ & Hielo & 2 & Las dos manos, dentro de los guantes & 93,5\textsuperscript{\dag} & Nuevos \\
+\addlinespace[1.6pt]
+Phillips~\cite{Phillips2025} & Hielo & 17 & Todo el cuerpo & 81,7\textsuperscript{\dag} & Nuevos \\
+ & Hielo & 3 & Las dos manos y esternón & 83,6\textsuperscript{\dag} & Nuevos \\
+ & Hielo & 2 & Las dos manos & 81,2\textsuperscript{\dag} & Nuevos \\
+\addlinespace[1.6pt]
+Hardegger~\cite{Hardegger2015} & Hielo & 3 & Las dos muñecas y torso & F1 70\textsuperscript{\S} & Conocidos \\
+ & Hielo & 1 IMU y otros & Stick, con sensores de manos y flexión & Véase texto\textsuperscript{\ddag} & — \\
+\addlinespace[1.6pt]
+Vleugels~\cite{Vleugels2021} & Hielo & 1 & Stick & 76 & Nuevos \\
+ & Hielo & 1 & Stick & 99 & Conocidos \\
+\midrule
+Mitchell~\cite{Mitchell2013} & Hierba & 1 móvil & Parte alta de la espalda & \glos{f1}{F1} 82,3 & No consta \\
+\addlinespace[1.6pt]
+Shahar~\cite{Shahar2020} & Hierba & 1 & Muñeca derecha & 63,8 & No consta \\
+ & Hierba & 1 & Pecho & 65,5 & No consta \\
+ & Hierba & 1 & Muñeca izquierda & 86,2 & No consta \\
+ & Hierba & 1 & Cintura & 89,8 & No consta \\
+ & Hierba & 4 & Pecho, cintura y ambas muñecas & 96,7 & No consta \\
+\addlinespace[1.6pt]
+Shahar~\cite{Shahar2024} & Hierba & 2 & No se especifican las posiciones & 93,5 & No consta \\
+ & Hierba & 3 & No se especifican las posiciones & 93,7 & No consta \\
+ & Hierba & 4 & Pecho, cintura y ambas muñecas & 94,5 & No consta \\
+\addlinespace[1.6pt]
+Shahar~\cite{Shahar2025} & Hierba & 4 & Pecho, cintura y ambas muñecas & 94,13 (\glos{mlp}{MLP}) & No consta \\
+\addlinespace[1.6pt]
+Shahar~\cite{Shahar2025b} & Hierba & 4 & Pecho, cintura y ambas muñecas\textsuperscript{\P} & 86,0 & Nuevos \\
+\bottomrule
+\end{tabular*}
+\nota{\textbf{Nota.} Los resultados sin otra indicación son \glos{accuracy}{accuracy} (\%). \textsuperscript{\dag}: \glos{recall}{recall} ponderada por el número de ejemplos de cada clase, equivalente a la accuracy en esta clasificación multiclase de una etiqueta por muestra. \textsuperscript{\S}: resultado de GameTracker. \textsuperscript{\ddag}: se evaluó una regla fija con sensores adicionales a la IMU. En \cite{Phillips2025} se muestra el modelo híbrido. En \cite{Mitchell2013} se indica F1, que no equivale a accuracy. En \cite{Shahar2024}, las posiciones de los conjuntos de dos y tres sensores no se especifican y cambia también la ventana. \textsuperscript{\P}: posiciones deducidas del conjunto de origen, no detalladas en \cite{Shahar2025b}. «No consta» indica que no se documenta la separación por jugador. Los resultados de distintos estudios no son directamente comparables.}
+\end{table*}

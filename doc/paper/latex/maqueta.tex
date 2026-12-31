@@ -1,0 +1,45 @@
+\usepackage[T1]{fontenc}
+\ifdefined\XeTeXversion
+\usepackage{lmodern}
+\DeclareFontFamily{TU}{ioh}{}
+\DeclareFontShape{TU}{ioh}{m}{n}{<-> "Times\space New\space Roman:mapping=tex-text"}{}
+\DeclareFontShape{TU}{ioh}{m}{it}{<-> "Times\space New\space Roman\space Italic:mapping=tex-text"}{}
+\DeclareFontShape{TU}{ioh}{b}{n}{<->s*[0.96]"Times\space New\space Roman\space Bold:mapping=tex-text"}{}
+\DeclareFontShape{TU}{ioh}{b}{it}{<-> "Times\space New\space Roman\space Bold\space Italic:mapping=tex-text"}{}
+\DeclareFontShape{TU}{ioh}{m}{sc}{<->ssub*ioh/m/n}{}
+\renewcommand{\encodingdefault}{TU}
+\renewcommand{\rmdefault}{ioh}
+\renewcommand{\bfdefault}{b}
+\fi
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,graphicx,array,booktabs,xcolor}
+\definecolor{tinta}{gray}{0}
+\definecolor{enlace}{gray}{0}
+\definecolor{gris}{gray}{0}
+\usepackage[unicode,hidelinks,bookmarksopen,bookmarksnumbered,pdfstartview=FitH]{hyperref}
+\urlstyle{same}
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+\addto\captionsspanish{\renewcommand{\abstractname}{Resumen}\renewcommand{\tablename}{Tabla}\renewcommand{\figurename}{Fig.}\renewcommand{\refname}{Referencias}}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\salto}{\ifdefined\ampliada\clearpage\fi}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\nota}[1]{\par\smallskip\noindent\begin{minipage}{\linewidth}\fontsize{8}{9.5}\selectfont #1\end{minipage}}
+\DeclareRobustCommand{\glos}[2]{\ifdefined\ampliada\hyperref[g:#1]{#2}\else#2\fi}
+\newcommand{\espaciotermino}{3pt}
+\newcommand{\termino}[2]{\par\vspace{\espaciotermino}\noindent\phantomsection\label{g:#1}\textbf{\color{tinta}#2}}
+\newcommand{\destino}[2]{\phantomsection\label{#1}\pdfbookmark[1]{#2}{nav.#1}}
+\newcommand{\ir}[2]{\par\smallskip\noindent\hyperref[#1]{#2\hfill\pageref*{#1}}}
+\DeclareMathSizes{11}{10}{8}{6}\DeclareMathSizes{11.5}{10}{8}{6}
+\DeclareMathSizes{10.5}{10}{8}{6}
+\DeclareMathSizes{9.5}{10}{8}{6}
+\DeclareMathSizes{9}{10}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10}{8}{6}
+\DeclareMathSizes{8}{10}{8}{6}
+\DeclareMathSizes{7}{10}{8}{6}
+\DeclareMathSizes{12}{10}{8}{6}
+\newcommand{\columna}{\ifdefined\ampliada\newpage\fi}
+\ifdefined\ampliada
+\pagestyle{plain}
+\fi
+\raggedbottom

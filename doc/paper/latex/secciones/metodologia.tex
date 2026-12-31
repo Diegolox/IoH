@@ -1,0 +1,38 @@
+\section{Metodología}\label{metodo}
+
+\subsection{Criterios de selección}
+Se definieron cinco criterios mediante el marco \glos{picos}{PICOS} para seleccionar los estudios principales.
+
+\noindent\textbf{P. Población.} Jugadores de hockey línea o hielo.
+
+\noindent\textbf{I. Intervención.} Acelerometría sola o combinada con otras señales para reconocer pases, recepciones, tiros de muñeca o regates.
+
+\noindent\textbf{C. Comparador.} Una referencia independiente, como vídeo o anotaciones manuales, para contrastar las predicciones. Se admitieron estudios con un único montaje.
+
+\noindent\textbf{O. Resultados.} Reconocimiento de más de la mitad de las ejecuciones de al menos un gesto de interés en varias secuencias etiquetadas y datos para cuantificar las falsas detecciones.
+
+\noindent\textbf{S. Diseño.} Experimentos con jugadores en condiciones controladas o de juego. Se excluyeron las simulaciones sin datos reales.
+
+Se consideraron complementarios los estudios que, sin cumplir todos los criterios, aportaban información sobre la instrumentación del tiro en hockey hielo o el reconocimiento de gestos con stick en hockey hierba. Se analizaron por separado para evitar atribuir sus resultados al hockey línea.
+
+\subsection{Búsqueda y selección}
+Las búsquedas se realizaron en noviembre de 2026 y se ampliaron el 28 de diciembre. Se consultaron IEEE Xplore y PubMed y se añadieron artículos localizados con Consensus y Elicit, además de búsquedas complementarias en PubMed y OpenAlex. La primera consulta de IEEE Xplore buscó en todos los metadatos la expresión \textit{hockey AND (acceleromet* OR inertial OR \glos{imu}{IMU} OR IMUs OR gyroscop* OR wearable* OR instrumented)}. Una segunda consulta añadió términos de gestos en texto completo y metadatos. En PubMed se combinaron términos de hockey, sensores y gestos en título y resumen, con el filtro de texto completo.
+
+A los 71 registros iniciales se sumaron cinco candidatos seleccionados por título en las búsquedas ampliadas de PubMed, OpenAlex y la web.
+
+Tras eliminar 16 duplicados quedaron 60 publicaciones. Se excluyeron 45 en el cribado inicial y 5 tras leer el texto completo. La Fig.~\ref{fig:prisma} detalla los motivos según el esquema \glos{prisma}{PRISMA}. La fase y el motivo de 28 exclusiones de noviembre corresponden a una propuesta automatizada pendiente de comprobación manual.
+
+\columna
+\begin{figure}[!htb]\phantomsection\label{diagrama}
+\centering
+\includegraphics[width=.98\linewidth]{figuras/prisma.png}
+\caption{Diagrama \glos{prisma}{PRISMA} de la selección de estudios.}\label{fig:prisma}
+\end{figure}
+\ifdefined\ampliada\else
+\input{tablas/sensores}
+\input{tablas/ventanas}
+\fi
+\subsection{Extracción y valoración de la calidad}
+Se registraron los sensores y su ubicación, la frecuencia de muestreo, la duración de los fragmentos analizados, los gestos y el método de evaluación. Se valoraron ocho aspectos de cada estudio, con un punto por cumplimiento completo, medio por cumplimiento parcial y cero en los demás casos. Se consideraron el uso de datos reales, la muestra, las métricas, el comparador, la reproducibilidad, las limitaciones, la generalización y la declaración de financiación y conflictos de interés.
+
+Se utilizó inteligencia artificial como apoyo en la búsqueda, la selección y la extracción. Los datos extraídos se revisaron manualmente.

@@ -1,0 +1,14 @@
+\section{Introducción}\label{intro}
+
+¿Cuántos pases da un jugador durante un partido de hockey línea? Mientras juega, difícilmente puede llevar la cuenta. Para saberlo suele necesitar que alguien anote cada acción o revisar después una grabación. Si un dispositivo registrase sus pases, recepciones y tiros, el propio jugador podría consultar estas estadísticas al terminar el partido.
+
+Dos enfoques permiten estudiar estas acciones. La visión por computador permite seguir el juego mediante cámaras, aunque puede perder información cuando un jugador queda oculto tras otro~\cite{Cust2019}. Otra posibilidad es medir el movimiento del jugador o de su equipamiento mediante sensores inerciales~\cite{Phillips2025}. Una unidad de medida inercial (\glos{imu}{IMU}) combina un acelerómetro y un giroscopio para registrar las aceleraciones y las velocidades angulares. Colocada en el palo (\glos{stick}{stick}), registra cómo se mueve al conducir, pasar o golpear el disco (\glos{puck}{puck}) sin necesidad de grabar imágenes de los demás jugadores.
+
+El paso de esas medidas al recuento de pases plantea dos problemas. Si se sabe cuándo comienza y termina una acción, el modelo debe decidir si se trata de un pase, un tiro u otro gesto. Esta tarea se denomina \glos{clasificacion}{clasificación}. En un partido, además, debe localizar cada gesto entre otros movimientos del stick. Esta segunda tarea es la \glos{deteccion}{detección}. Un modelo puede distinguir bien los pases de los tiros en fragmentos ya recortados y, aun así, contar dos veces el mismo pase durante el juego.
+
+\columna
+Existen revisiones previas sobre el uso de sensores inerciales en el deporte \cite{Camomilla2018}, \cite{Taborri2020} y sobre la \glos{clasificacion}{clasificación} de movimientos deportivos a partir de sus datos \cite{McGrath2021}, \cite{Kranzinger2023}. Sin embargo, abarcan varias disciplinas y no se centran en los gestos propios del hockey ni en las dificultades que plantea su reconocimiento.
+
+El objetivo de esta revisión es determinar qué configuración de bajo coste conviene probar para que un jugador de hockey línea pueda llevar su propio recuento. La búsqueda no identificó trabajos específicos de esta modalidad. El hockey hielo comparte con ella buena parte de los gestos y del equipamiento, aunque cambian los patines, la superficie y el disco. El hockey hierba aporta otra referencia para estudiar el movimiento del stick, con la diferencia de que se juega con una bola.
+
+Tras describir la selección de los estudios, se comparan los sensores, el tratamiento de la señal y los gestos reconocidos. Se presta especial atención a la \glos{generalizacion}{generalización}, es decir, a cómo funciona el modelo con jugadores cuyos datos no se usaron para entrenarlo. Por último, se propone una prueba en hockey línea y se indican los errores que habría que medir antes de utilizar el sistema en partidos.

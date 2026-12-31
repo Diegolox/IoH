@@ -1,0 +1,25 @@
+\ifdefined\ampliada
+\begingroup\small\phantomsection\label{calidad}
+\subsection*{Valoración de cada estudio} La puntuación recoge tanto las características de la evaluación como la información que publica cada trabajo.
+
+\textbf{Tremblay~\cite{Tremblay2026} · 6,5/8.} Destaca por los datos reales, el tamaño de la muestra, las métricas por gesto y la descripción de sus limitaciones. La valoración fue parcial en comparador, reproducibilidad y generalización: compara montajes sin un clasificador alternativo de referencia, restringe el acceso a los datos y prueba con jugadores nuevos dentro de un único entorno controlado.
+
+\textbf{Phillips~\cite{Phillips2025} · 6,5/8.} La muestra, las métricas por clase y la comparación de varios modelos bajo las mismas configuraciones respaldan su puntuación. Recibió medio punto en reproducibilidad por el repositorio privado y el filtrado propietario, en generalización por limitarse a un protocolo simulado y en financiación y conflictos por no localizarse una declaración explícita de estos últimos.
+
+\textbf{Hardegger~\cite{Hardegger2015} · 4,0/8.} Aporta datos reales, métricas de detección y una descripción de los problemas encontrados. La muestra de cuatro jugadores del mismo equipo y la falta de pruebas que demuestren la transferencia a otros jugadores limitaron la puntuación. El comparador y la reproducibilidad se valoraron parcialmente. Tampoco se localizaron declaraciones de financiación o conflictos.
+
+\textbf{Vleugels~\cite{Vleugels2021} · 5,0/8.} Utiliza datos reales, reconoce sus limitaciones y declara financiación y conflictos. La muestra de cinco jugadores no obtuvo puntuación en suficiencia. Los criterios de métricas, comparador, reproducibilidad y generalización recibieron medio punto: faltan métricas completas por gesto y un clasificador alternativo. El repositorio público remite a solicitar el conjunto de datos al autor y no muestra registros ni código del clasificador en la carpeta IMU. La prueba con jugadores no utilizados en el entrenamiento permite evaluar la transferencia a otras personas, aunque se realizó dentro de un grupo de solo cinco participantes.
+
+\textbf{Léger~\cite{Leger2022} · 5,5/8.} Describe el protocolo, compara distintos palos y declara limitaciones, financiación y conflictos. La muestra de diez jugadores y el acceso a los datos bajo solicitud justifican valoraciones parciales en muestra y reproducibilidad. Las métricas también recibieron medio punto por evaluar el ajuste del stick con tiros ya identificados. No se acreditó generalización fuera del escenario estudiado.
+
+\textbf{Mitchell~\cite{Mitchell2013} · 5,0/8.} Destaca por registrar partidos reales, presentar métricas estándar y comparar modelos y ventanas. La muestra se valoró parcialmente por disponer de solo 210 segmentos de hockey. También fueron parciales la reproducibilidad, la descripción de limitaciones y la información sobre conflictos. No consta separación por jugador ni validación externa que respalde la generalización.
+
+\textbf{Shahar~\cite{Shahar2020} · 5,0/8.} Trabaja con jugadores reales y compara clasificadores y combinaciones de sensores. La muestra, las métricas y la reproducibilidad se valoraron parcialmente: no queda claro cuántos eventos independientes se evaluaron. Faltan métricas por gesto y no se localizaron datos ni código públicos. Tampoco se documenta separación por jugador. Se declara financiación, pero no se localizó una declaración de conflictos.
+
+\textbf{Shahar~\cite{Shahar2024} · 4,5/8.} Aporta datos reales y compara conjuntos de características y números de sensores. La generalización no obtuvo puntuación porque no se documenta separación por jugador ni validación externa del modelo de hockey. Los demás criterios se valoraron parcialmente por las carencias en recuentos, métricas, descripción del método, reconocimiento de limitaciones e información sobre conflictos.
+
+\textbf{Shahar~\cite{Shahar2025} · 5,5/8.} Recibió la puntuación completa en datos reales, comparador, limitaciones y financiación y conflictos. La muestra y la reproducibilidad se valoraron parcialmente por la independencia incierta de las ventanas y el acceso restringido a los datos. La generalización entre jugadores queda como trabajo futuro.
+
+\textbf{Shahar~\cite{Shahar2025b} · 5,5/8.} Destaca por utilizar datos reales, presentar métricas por gesto y comparar varias configuraciones de características y fusiones. Los otros cinco criterios recibieron medio punto: no precisa participantes ni eventos, remite a trabajos previos para los datos y describe limitaciones de forma parcial. Aunque prueba dejando un jugador fuera, utiliza un único conjunto de datos y no se localizó una declaración de conflictos.
+\par\endgroup
+\fi

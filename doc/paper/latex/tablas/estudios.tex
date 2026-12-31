@@ -1,0 +1,25 @@
+\begin{table*}[!t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.06}
+\caption{Grupo, objetivo, modelo y calidad de los estudios incluidos}\label{tab:estudios}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}L{.14\linewidth}llL{.245\linewidth}L{.195\linewidth}c@{}}
+\toprule
+\textbf{Estudio} & \textbf{Modalidad} & \textbf{Grupo} & \textbf{Objetivo} & \textbf{Modelo} & \textbf{Calidad / 8} \\
+\midrule
+Tremblay~\cite{Tremblay2026} & Hielo & Principal & Clasificar acciones con menos sensores & \glos{fcn}{FCN} & 6,5 \\
+Phillips~\cite{Phillips2025} & Hielo & Principal & Comparar modelos y montajes & \glos{cnn}{CNN}, \glos{transformer}{Transformer} e híbrido & 6,5 \\
+Hardegger~\cite{Hardegger2015} & Hielo & Principal & Detectar eventos de juego & \glos{forest}{Random Forest} (GameTracker) & 4,0 \\
+Vleugels~\cite{Vleugels2021} & Hielo & Principal & Reconocer gestos y localizar jugadores & CNN & 5,0 \\
+\midrule
+Léger~\cite{Leger2022} & Hielo & Complementario & Evaluar el ajuste del stick & Fine \glos{knn}{KNN} & 5,5 \\
+\midrule
+Mitchell~\cite{Mitchell2013} & Hierba & Complementario & Reconocer actividades en partidos & Varios, entre ellos \glos{mlp}{MLP} y fusión & 5,0 \\
+Shahar~\cite{Shahar2020} & Hierba & Complementario & Comparar ubicaciones y sensores & Varios, entre ellos \glos{svm}{SVM} cúbico & 5,0 \\
+Shahar~\cite{Shahar2024} & Hierba & Complementario & Seleccionar características y comparar montajes & No especificado & 4,5 \\
+Shahar~\cite{Shahar2025} & Hierba & Complementario & Reducir características para clasificar gestos & \glos{knn}{1-NN}, MLP, CNN y \glos{lstm}{LSTM} & 5,5 \\
+Shahar~\cite{Shahar2025b} & Hierba & Complementario & Evaluar fusión con jugadores nuevos & SVM polinómico y votación & 5,5 \\
+\bottomrule
+\end{tabular*}
+\nota{\textbf{Modelos.} KNN clasifica por proximidad a los ejemplos conocidos y 1-NN usa el vecino más cercano. SVM separa clases mediante una frontera. MLP es una red de capas densas, CNN una red convolucional, FCN una red totalmente convolucional y LSTM una red recurrente con memoria.\par\textbf{Datos compartidos.} Los estudios de Shahar et al.~\cite{Shahar2024}, \cite{Shahar2025} y \cite{Shahar2025b} comparten datos del mismo conjunto de jugadores. En el último se deduce de los trabajos de origen. El artículo de 2024~\cite{Shahar2024} no identifica con claridad el clasificador final.}
+\end{table*}

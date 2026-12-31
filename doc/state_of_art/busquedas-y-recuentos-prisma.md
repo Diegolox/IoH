@@ -68,7 +68,7 @@ En total hay 50 excluidas. El reparto por etapa y código incluye la propuesta d
 | NR-2 | 12 y 24 | 2 |
 | LR-1 | 22 | 1 |
 
-- **Calidad.** La IA propone 5,5 sobre 8 para *Ensemble Fusion*, 4,5 para Shahar 2024 y 5,0 para Mitchell 2013 en la [matriz](matriz-de-evidencia-hockey-inercial.xlsx), hoja «Calidad y sesgo». Falta la revisión de Diego.
+- **Calidad.** Diego confirmó el 30/12/2026 las puntuaciones de Ensemble Fusion (5,5/8), Shahar 2024 (4,5/8) y Mitchell 2013 (5,0/8), recogidas en la [matriz](matriz-de-evidencia-hockey-inercial.xlsx), hoja «Calidad y sesgo».
 - **Mitchell 2013.** El F1 global de 82,3 % incluye parado, andar, trotar y esprintar. En los gestos con bola acierta menos: 20 de 30 regates, 19 de 30 golpeos y 15 de 30 entradas (tabla 7 del artículo). Los datos se tomaron de la web de la revista y el PDF no está archivado.
 - **Consensus y Elicit.** Se cuentan las publicaciones aportadas, no el total de resultados, que no consta.
 - **Consultas ampliadas.** De los 87 resultados de PubMed, los 46 de OpenAlex y la web solo se cuentan los cinco candidatos registrados.

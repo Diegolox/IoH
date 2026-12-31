@@ -1,0 +1,29 @@
+\documentclass[conference,a4paper,twocolumn]{IEEEtran}
+\input{maqueta}
+\title{Reconocimiento de gestos técnicos en hockey con sensores inerciales: revisión sistemática}
+\author{\IEEEauthorblockN{Diego López Esteban}
+\IEEEauthorblockA{Estudiante de máster de Ingeniería Electrónica\\Universidad de Zaragoza}}
+\hypersetup{pdftitle={Reconocimiento de gestos técnicos en hockey con sensores inerciales: revisión sistemática},pdfauthor={Diego López Esteban}}
+\begin{document}
+\maketitle
+\input{secciones/resumen}
+\ifdefined\ampliada
+\thispagestyle{plain}\newpage\input{indice}
+\clearpage
+\input{secciones/glosario}
+\clearpage
+\fi
+\input{secciones/introduccion}
+\salto
+\ifdefined\ampliada\else\input{tablas/estudios}\fi
+\input{secciones/metodologia}
+\salto
+\input{secciones/resultados}
+\salto
+\input{secciones/discusion}
+\salto
+\input{secciones/conclusiones}
+\salto
+\destino{biblio}{Referencias}
+\input{secciones/bibliografia}
+\end{document}

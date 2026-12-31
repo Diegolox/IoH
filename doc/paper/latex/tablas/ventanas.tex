@@ -1,0 +1,24 @@
+\begin{table*}[!t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.06}
+\caption{Frecuencia, ventana y modelo de cada estudio}\label{tab:ventanas}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}L{.155\linewidth}L{.17\linewidth}L{.225\linewidth}L{.18\linewidth}L{.18\linewidth}@{}}
+\toprule
+\textbf{Estudio} & \textbf{Frecuencia} & \textbf{Ventana} & \textbf{Solape} & \textbf{Modelo} \\
+\midrule
+Tremblay~\cite{Tremblay2026} & 240~Hz & 2,4~s (576 muestras) & No, gestos recortados & FCN \\
+Phillips~\cite{Phillips2025} & 240~Hz & 2,77~s (664 muestras) & No, gestos recortados & Híbrido CNN-Transformer \\
+Hardegger~\cite{Hardegger2015} & 100~Hz & 0,6~s & 1/8 de ventana\textsuperscript{\dag} & Random Forest \\
+Vleugels~\cite{Vleugels2021} & 400~Hz, reducidos a 100~Hz & 1,5~s (150 muestras) & No, gestos recortados\textsuperscript{\ddag} & CNN \\
+Léger~\cite{Leger2022} & 200~Hz & 1,0~s (199 muestras) & No, tiros ya identificados & KNN \\
+\midrule
+Mitchell~\cite{Mitchell2013} & 16 o 25~Hz, según el móvil & 7~s, en el mejor modelo & No consta & MLP y combinación de varios modelos \\
+Shahar~\cite{Shahar2020} & 200~Hz & 0,64~s & 50~\% & SVM cúbico \\
+Shahar~\cite{Shahar2024} & 128~Hz & 1,40, 0,90 y 1,10~s con 2, 3 y 4 sensores & 50~\% & No consta \\
+Shahar~\cite{Shahar2025} & 128~Hz & 1,1~s (141 muestras) & 50~\% & 1-NN y MLP \\
+Shahar~\cite{Shahar2025b} & No consta\textsuperscript{\S} & No consta\textsuperscript{\S} & No consta\textsuperscript{\S} & SVM polinómico y votación \\
+\bottomrule
+\end{tabular*}
+\nota{\textbf{Nota.} \textsuperscript{\dag}: un octavo de la ventana. El estudio no aclara si es el solape o el paso. \textsuperscript{\ddag}: en grabación continua usa otra ventana, con un solape del 16,67~\%. \textsuperscript{\S}: reutiliza datos de trabajos anteriores. En \cite{Shahar2025} son 128~Hz y 1,1~s.}
+\end{table*}

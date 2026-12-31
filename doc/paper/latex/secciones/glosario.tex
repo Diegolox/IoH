@@ -1,0 +1,65 @@
+\destino{glosario}{Glosario}
+\section*{Glosario}\markboth{Glosario}{}
+\begingroup
+\renewcommand{\espaciotermino}{1pt}
+\subsection*{Medida y reconocimiento de gestos}
+\termino{acel}{Acelerometría.} Medición de las aceleraciones de un cuerpo mediante un acelerómetro.
+\termino{imu}{IMU.} Unidad de medida inercial que registra aceleraciones y velocidades angulares.
+\termino{frecuencia}{Frecuencia de muestreo.} Número de muestras por segundo, expresado en hercios (Hz).
+\termino{ventana}{Ventana.} Tramo de la señal que se analiza para identificar un gesto.
+\termino{paso}{Paso.} Tiempo que transcurre entre el inicio de una ventana y el de la siguiente.
+\termino{solape}{Solape.} Parte de la señal que comparten dos ventanas consecutivas.
+\termino{clasificacion}{Clasificación.} Identificación del tipo de gesto que contiene un fragmento de señal.
+\termino{deteccion}{Detección.} Localización de un gesto en una grabación continua.
+\termino{generalizacion}{Generalización.} Capacidad de reconocer gestos en datos ajenos al entrenamiento.
+
+\subsection*{Material y tipos de tiro}
+\termino{stick}{Stick.} Palo con el que el jugador conduce, pasa o golpea el disco.
+\termino{puck}{Puck.} Disco de juego.
+\termino{slap}{Slap.} Tiro con un armado amplio del stick antes de golpear el disco.
+\termino{snap}{Snap.} Tiro rápido con un movimiento corto del stick.
+\termino{onetimer}{One timer.} Tiro de primeras al recibir un pase, sin detener el disco.
+
+\subsection*{Modelos de clasificación}
+\termino{knn}{KNN.} Clasifica un ejemplo según la clase de sus vecinos más próximos.
+\termino{svm}{SVM.} Busca una frontera que separe las clases con el mayor margen posible.
+\termino{forest}{Random Forest.} Conjunto de árboles de decisión que votan la clase del gesto.
+\termino{mlp}{MLP.} Red neuronal formada por capas de neuronas densamente conectadas.
+\termino{cnn}{CNN.} Red neuronal que aplica filtros para reconocer patrones locales en la señal.
+\termino{fcn}{FCN.} Red totalmente convolucional que prescinde de capas densas.
+\termino{lstm}{LSTM.} Red recurrente que conserva información de muestras anteriores mediante celdas de memoria.
+\termino{transformer}{Transformer.} Modelo que relaciona muestras de una secuencia mediante atención.
+
+\subsection*{Revisión bibliográfica}
+\termino{picos}{PICOS.} Marco de selección por población, intervención, comparador, resultados y diseño.
+\termino{prisma}{PRISMA.} Guía para documentar una revisión sistemática y el proceso de selección de publicaciones.
+\endgroup
+
+\newpage\destino{metricas}{Métricas por gesto}
+\section*{Métricas por gesto}\markboth{Métricas por gesto}{}
+\termino{notacion}{Notación por gesto.} Para evaluar el pase, se considera positivo cualquier ejemplo que sea un pase y negativo cualquier otro.
+
+\termino{tp}{TP (True Positive).} Verdadero positivo. El jugador realiza un pase y el modelo lo reconoce como tal.
+
+\termino{tn}{TN (True Negative).} Verdadero negativo. El jugador realiza otra acción y el modelo descarta que sea un pase.
+
+\termino{fp}{FP (False Positive).} Falso positivo. El modelo identifica como pase otra acción, por ejemplo, un tiro.
+
+\termino{fn}{FN (False Negative).} Falso negativo. El jugador realiza un pase y el modelo no lo reconoce como tal.
+\subsection*{Interpretación de las métricas}
+\termino{accuracy}{Accuracy.} Proporción de aciertos sobre el total de ejemplos evaluados. La fórmula corresponde al caso binario de distinguir el pase del resto de acciones. En la clasificación multiclase se divide el número de ejemplos con la clase correcta entre el total de ejemplos.
+
+\termino{recall}{Recall.} De todos los pases realizados, proporción que el modelo reconoce como pases.
+
+\termino{precision}{Precision.} De todas las acciones que el modelo identifica como pases, proporción que realmente lo son.
+
+\termino{f1}{F1.} Media armónica de \glos{precision}{precision} y \glos{recall}{recall}. En una media ponderada, cada clase pesa según su número de ejemplos.
+\subsection*{Cálculo}
+\begin{equation*}
+\begin{gathered}
+\mathrm{Accuracy} = \frac{\hyperref[g:tp]{\mathrm{TP}} + \hyperref[g:tn]{\mathrm{TN}}}{\hyperref[g:tp]{\mathrm{TP}} + \hyperref[g:tn]{\mathrm{TN}} + \hyperref[g:fp]{\mathrm{FP}} + \hyperref[g:fn]{\mathrm{FN}}}\\[9pt]
+\mathrm{Recall} = \frac{\hyperref[g:tp]{\mathrm{TP}}}{\hyperref[g:tp]{\mathrm{TP}} + \hyperref[g:fn]{\mathrm{FN}}}\\[9pt]
+\mathrm{Precision} = \frac{\hyperref[g:tp]{\mathrm{TP}}}{\hyperref[g:tp]{\mathrm{TP}} + \hyperref[g:fp]{\mathrm{FP}}}\\[9pt]
+\mathrm{F1} = \frac{2 \times \hyperref[g:tp]{\mathrm{TP}}}{2 \times \hyperref[g:tp]{\mathrm{TP}} + \hyperref[g:fp]{\mathrm{FP}} + \hyperref[g:fn]{\mathrm{FN}}}
+\end{gathered}
+\end{equation*}
